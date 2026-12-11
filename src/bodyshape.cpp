@@ -39,7 +39,7 @@
 //                  0x048AB43B), and two more hooks of the same kind (the copy job 0x048ADB00, the pose job 0x048AB3F0)
 //                  carry the lift into the copies hair, lashes and cloth are worked out from.
 // What keeps it safe:
-//   - Jason and Lucia only, never a model you became in Peds: adult bodies only. Size never goes below the character's
+//   - Jason and Lucia only, never a model you became in Model Changer: adult bodies only. Size never goes below the character's
 //     own, head and eye growth are capped, the game's head-scale control is never offered.
 //   - game build 1.0.2.1 only (build stamp, image size, every routine's first bytes); a routine another mod already
 //     changed is left alone, and only what needs it is switched off;
@@ -1827,7 +1827,7 @@ bool usable(std::string* why) {
     if (!supported(why)) return false;
     refreshWho();
     if (g_who < 0) {
-        if (why) *why = "Body Shape works on Jason and Lucia: go back to your story character (Peds > Restore Original Character).";
+        if (why) *why = "Body Shape works on Jason and Lucia: go back to your story character (Model Changer > Restore Original Character).";
         return false;
     }
     return true;
@@ -1915,6 +1915,7 @@ void facePage(ui::Menu& m, int sect) {
 
 int buildMenu() {
     load();
+    const int firstPage = ui::menuCount();  // every page made here keeps its values in bodyshape.ini, not Remember Options
     g_root = ui::create("Body Shape", "body_shape");
     for (int g = 0; g < G_COUNT; ++g) {
         g_groupMenu[g] = ui::create(kGroupName[g]);
@@ -2013,6 +2014,7 @@ int buildMenu() {
             util::notify("Body Shape: %s's own body is back", whoName(g_who));
         });
     };
+    for (int id = firstPage; id < ui::menuCount(); ++id) ui::get(id).remember = false;
     return g_root;
 }
 

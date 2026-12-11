@@ -406,6 +406,7 @@ void addItems(int menu) {
     ui::get(menu)
         .list("Weather", &g_sel, names, "Sets the weather at once, clouds and all, and it stays: the weather cycle waits.",
               [] { if (g_sel >= 0 && g_sel < int(g_main.size())) apply(g_main[size_t(g_sel)]); })
+        .quietRestore()  // the pick comes back; Keep This Weather (if it was on) puts it on again (Remember Options)
         .link("More Weather Types", more, "Every other weather type of the game: classic, seasonal and mission weathers.")
         .toggle("Keep This Weather", &g_keep,
                 "Also stops the game's weather updates, and puts the weather back at once if a mission or script "

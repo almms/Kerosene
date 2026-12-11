@@ -202,14 +202,19 @@ void tickNitro(double now) {
 }
 }  // namespace
 
-// Built once, linked from Vehicle Options.
-int buildMenu() {
+// Built once, linked from Vehicle.
+int buildMenu(const std::function<void(ui::Menu&)>& afterPaint) {
     static int s_id = -1;
     if (s_id >= 0) return s_id;
-    const int id = s_id = ui::create("Vehicle Mods", "vehicle_mods");
+    // 0.11.0: Vehicle > Vehicle Modifications, everything a mod shop changes: the paint on a page of its own (its rows
+    // keep their remembered values under vehicle_mods), the game's presets and the tracker (afterPaint: vehicles.cpp),
+    // nitrous and parts.
+    const int id = s_id = ui::create("Vehicle Modifications", "vehicle_mods");
+    const int paintM = ui::create("Paint", "vehicle_paint");
+    ui::get(paintM).rememberAs = "vehicle_mods";
     std::vector<std::string> presets;
     for (const Preset& p : kPresets) presets.emplace_back(p.name);
-    ui::get(id)
+    ui::get(paintM)
         .list("Paint Colour", &g_preset, presets,
               "Paints the vehicle you're in: the nearest of the game's own paints to this colour, on at once. Sets the "
               "Primary sliders too.", [] {
@@ -217,14 +222,21 @@ int buildMenu() {
             g_rgb[0] = p.r, g_rgb[1] = p.g, g_rgb[2] = p.b;
             paint(true, false, false);
         })
+        .quietRestore()  // the colours come back, but nothing is painted by itself at a start (Remember Options)
         .toggle("Live Paint", &g_live, "On: every change of a colour below goes on the car at once. Off: pick the colours, "
                 "then Apply Paint.")
         .integer("Primary Red", &g_rgb[0], 0, 255, 5, "%d", "The primary colour's red.", [] { live(true); })
+        .quietRestore()
         .integer("Primary Green", &g_rgb[1], 0, 255, 5, "%d", "The primary colour's green.", [] { live(true); })
+        .quietRestore()
         .integer("Primary Blue", &g_rgb[2], 0, 255, 5, "%d", "The primary colour's blue.", [] { live(true); })
+        .quietRestore()
         .integer("Secondary Red", &g_rgb[3], 0, 255, 5, "%d", "The secondary colour's red.", [] { live(false); })
+        .quietRestore()
         .integer("Secondary Green", &g_rgb[4], 0, 255, 5, "%d", "The secondary colour's green.", [] { live(false); })
+        .quietRestore()
         .integer("Secondary Blue", &g_rgb[5], 0, 255, 5, "%d", "The secondary colour's blue.", [] { live(false); })
+        .quietRestore()
         .action("Apply Paint", "Puts both colours on the vehicle you're in: each the nearest of the game's own paints (about "
                 "4,000 in 1.0.2.1), fitted the way the mod shop fits them.", [] { paint(true, true, true); })
         .action("Secondary Same As Primary", "Copies the primary colour to the secondary, and paints it.", [] {
@@ -249,7 +261,11 @@ int buildMenu() {
               [] {
             const size_t n = vmods::paints().size();
             return n ? util::fmt(i18n::tr("%zu paints").c_str(), n) : i18n::tr("not readable");
-        })
+        });
+    ui::get(id).link("Paint", paintM, "Custom paint in any colour, primary and secondary, live as you change it, from the game's "
+                     "own paints; 13 presets and Restore Original Paint.");
+    if (afterPaint) afterPaint(ui::get(id));
+    ui::get(id)
         .action("Nitrous", "Fits nitrous to the vehicle you're in (the mod shop's basic nitrous), or takes it off. Fire it "
                 "while you accelerate: L3 on a pad, the horn key on a keyboard. Value: what the vehicle has now.", [] {
             const Vehicle v = inVehicle();
@@ -286,7 +302,7 @@ int buildMenu() {
         .exp()
         .action("Upgrade Parts (Engine, Brakes, Gearbox)",
                 "Not yet: performance parts are mod items of each model's own kit, still to be mapped. Engine Power and "
-                "Top Speed Boost in Vehicle Options work on any vehicle.", {})
+                "Top Speed Boost in Vehicle > Performance work on any vehicle.", {})
         .na();
     return id;
 }

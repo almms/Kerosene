@@ -150,6 +150,9 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
     {
         gA.ticks = 0;
         addons::Module fake{fakeInfo, fakeInit, fakeShutdown, 0x7000, "fake.asi"};
+        auto homeHas = [](const char* label) { for (auto& it : ui::get(0).items) if (it.label == label) return true; return false; };
+        ui::rebuildMenu(0);
+        CHECK(!homeHas("Addons") && homeHas("Settings"), "no addon yet: the main menu has no Addons row (0.11.0)");
         CHECK(addons::load(fake), "a well-formed addon loads");
         CHECK(!addons::load(fake), "a second addon with the same id is rejected");
         addons::Module bad{fakeInfoBadAbi, fakeInit, nullptr, 0x7100, "bad.asi"};
@@ -166,8 +169,9 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
             for (size_t i = 0; i < it.size(); ++i) if (it[i].label == label) return int(i);
             return -1;
         };
+        ui::rebuildMenu(0);  // as opening the menu, or going back to it, does
         const int home = find(0, "Addons");
-        CHECK(home >= 0, "the main menu links to Addons");
+        CHECK(home >= 0 && find(0, "Settings") == home + 1, "with an addon loaded the main menu links to Addons, just above Settings");
         const int pageId = ui::get(0).items[home].target;
         ui::push(pageId);
         const int row = find(pageId, "Fake Addon");
@@ -239,7 +243,11 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
             return -1;
         };
         ui::push(pageId);
-        const int setId = ui::get(pageId).items[rowOf(pageId, "Addon Settings")].target;
+        const int setId = addons::settingsMenu();
+        { const int settingsPage = ui::get(0).items[find(0, "Settings")].target;
+          const int adv = ui::get(settingsPage).items[rowOf(settingsPage, "Advanced")].target;
+          CHECK(rowOf(adv, "Addon Settings") >= 0 && ui::get(adv).items[rowOf(adv, "Addon Settings")].target == setId &&
+                rowOf(pageId, "Addon Settings") < 0, "Addon Settings is in Settings > Advanced, not on the Addons page"); }
         ui::push(setId);
         CHECK(rowOf(setId, "Addons Enabled") >= 0 && rowOf(setId, "Rescan Addons") >= 0 && rowOf(setId, "Limits") >= 0 && rowOf(setId, "Fake Addon") >= 0,
               "Addon Settings has the master switch, rescan, a link to Limits and one row per addon");
@@ -405,7 +413,7 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
             addons::Module bad{failInfo, failInit, nullptr, 0x7500, "failing.asi"};
             CHECK(!addons::load(bad) && gFailInits == 1, "an addon whose init fails is not loaded");
             ui::push(pageId);
-            const int setId2 = ui::get(pageId).items[rowOf2(pageId, "Addon Settings")].target;
+            const int setId2 = addons::settingsMenu();
             ui::push(setId2);
             const int r = rowOf2(setId2, "Failing Addon");
             CHECK(r >= 0 && ui::get(setId2).items[r + 1].value() == "Failed" && ui::get(setId2).items[r + 2].value() == "init returned 1", "it is listed as Failed with the reason");
@@ -417,7 +425,7 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
         // The limits are settings: the Limits page changes them at once, and they are saved clamped.
         {
             ui::push(pageId);
-            const int setId3 = ui::get(pageId).items[rowOf2(pageId, "Addon Settings")].target;
+            const int setId3 = addons::settingsMenu();
             ui::push(setId3);
             const int limId = ui::get(setId3).items[rowOf2(setId3, "Limits")].target;
             ui::push(limId);
@@ -474,7 +482,7 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
             ui::pop(); ui::pop();
             // "Restart": switch it off and on (a fresh record runs init again).
             ui::push(pageId);
-            const int setId5 = ui::get(pageId).items[rowOf2(pageId, "Addon Settings")].target;
+            const int setId5 = addons::settingsMenu();
             ui::push(setId5);
             auto toggle = [&](const char* name, bool on) { auto& t = ui::get(setId5).items[rowOf2(setId5, name)]; *t.b = on; t.fn(); frames(3); };
             toggle("Saved Addon", false);
@@ -604,7 +612,7 @@ void addonsTest(int& pass, int& fail, void (*frames)(int), const std::vector<std
             CHECK(count(models::VEHICLES, "Data Addon: Garage", "apicar") == 1 && addons::dataLines(2).size() >= 1, "scenarios are listed too");
             // Files are read when the addon starts, so switch it off and on again.
             ui::push(pageId);
-            const int setId4 = ui::get(pageId).items[rowOf2(pageId, "Addon Settings")].target;
+            const int setId4 = addons::settingsMenu();
             ui::push(setId4);
             CHECK(locations::ids("Data Addon: Spots").size() == 1, "a place added with add_location is listed");
             { auto& t = ui::get(setId4).items[rowOf2(setId4, "Data Addon")]; *t.b = false; t.fn(); frames(2); }

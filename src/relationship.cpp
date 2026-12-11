@@ -189,7 +189,8 @@ int buildMenu() {
                       "at this point (the game's own changes stay inside it; Set Relationship can go past it).",
                [] { return status(); });
         m.integer("Relationship", &g_target, 0, 100, 1, "%d",
-                  "The value to set, from 0 to 100: higher is closer. Pick it, then Set Relationship.");
+                  "The value to set, from 0 to 100: higher is closer. Pick it, then Set Relationship.")
+            .noSave();  // read from the game each time the page opens (Remember Options)
         if (!ok) m.na();
         m.action("Set Relationship", "Sets Jason and Lucia's relationship to the value above, even outside the range "
                  "the story allows right now, with the matching grade. The game moves it again as you play (Lock: it "

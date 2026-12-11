@@ -3,8 +3,8 @@ Third-party material in Kerosene
 
 ViceHook (MIT) - https://github.com/0x000NULL/vicehook
   ViceHook.dll and, in the larp zip, bin\xinput1_4.dll (ViceHook's loader for larp) are built from the
-  larp-support branch of https://github.com/ACDevkit/vicehook: ViceHook 0.3.2 plus larp support
-  and SDL 3 pads, offered upstream as a pull request.
+  larp-support branch of https://github.com/ACDevkit/vicehook: ViceHook 0.3.2 plus larp support,
+  SDL 3 pads and console / reload keys you can change (reports 0.3.3), offered upstream as a pull request.
   Licence: ViceHook-LICENSE.txt. Its own third-party notes: ViceHook-NOTICE.md.
 
 SDL 3 (zlib) - https://libsdl.org, https://github.com/libsdl-org/SDL
@@ -100,6 +100,21 @@ Body Shape method (GPL-3.0-or-later) - Modmee Character Editor by Modmee, built 
   The names of the game's body controls (the Body Shape slider labels) come from SixNG by holdmysocks
   (crates/sixng-core/src/bodyshape.rs, GPL-3.0), the library behind OpenVI by TheoBIET (GPL-3.0).
 
+Fight Like Your Character, Wear Their Look and Match Body (0.11.0; research only, no code included)
+  - letilav0/VISE (MIT, https://github.com/letilav0/VISE): the ped config flag numbers of game build 1.0.2.1 (the four
+    that keep a ped from fighting as the player: 25, 131, 197, 724), the brawling-style natives, and the protagonist
+    switch (_CHANGE_PLAYER_TO_PED into the other lead, and the waits around it) that Match Body uses.
+  - Sweet-Victory/protagonist-swap-mod (GPL-3.0-or-later): a lead staying themselves to the game in another
+    character's look, and that a lead built from another model lacks its brawling style.
+  - VIper (GPL-3.0-or-later, https://github.com/viper-community/viper): the ped attribute list its Ped Shared Assets
+    copies, behind the attribute ranks Fight Like Your Character copies.
+  Kerosene's code (src/asplayer.cpp, src/wearlook.cpp, src/looks.cpp, src/game.cpp) is its own.
+
+Ped bodies (data) - DurtyFree/gta-vi-data-dumps, https://github.com/DurtyFree/gta-vi-data-dumps
+  src/ped_bodies.inc (0.11.0) is generated from its peds.json (game build 1.0.2.1) by tools/re/gen_ped_bodies.py: for
+  each human model in peds.txt, the body it's built on (its FragName) and its scale, so Match Body can put a woman's
+  look on Lucia and a man's on Jason. Its ped data also showed which brawling style and health config the leads use.
+
 Model names (MIT) - ViceViewerVI / OpenVI-CE public GTA VI name list.
   Kerosene\vehicles.txt and Kerosene\peds.txt.
 
@@ -119,3 +134,20 @@ GTA VI Landmarks Data (CC BY 4.0)
   Used for: the positions in Kerosene\locations.txt.
   Changes: reformatted for Kerosene, regions and categories added, only places with a position kept.
   License: https://creativecommons.org/licenses/by/4.0/
+
+Armour Vest - worldsmith by worldsmithh (GPL-3.0-or-later)
+  The Armour Vest (0.11.0, from SixEyedVixen's pull request #68) sets the player's armour profile the way worldsmith
+  does: the unnamed native 0x3A50383585BB93AA with joaat("standard_player_armour"), after the Wardrobe's Body Armor
+  vest is on. Only that call and its argument are used; Kerosene's code (src/player.cpp) is its own.
+  https://github.com/worldsmithh/WorldSmithTrainerVI
+
+Heat tier hashes - worldsmith by worldsmithh (core/src/wanted.rs, GPL-3.0-or-later)
+  Clear Heat recognizes a police record by its heat tier, one of the six criminal-status hashes worldsmith lists
+  (0xDCE6E966, 0xB846A9F9, 0x79899614, 0x622EEB4E, 0x5D81EFFB, 0x9326A70C). Only those values are used; no worldsmith
+  code is (worldsmith's own heat clear goes through natives, which didn't clear it on 1.0.2.1). The record layout was
+  found in game (Gamen0ut, pull request #62). https://github.com/worldsmithh/WorldSmithTrainerVI
+
+Character widths - Selawik by Microsoft (SIL Open Font License 1.1)
+  The menu measures text with each character's advance width (src/ui.cpp kAdvance, 0.11.0), taken from Selawik, the
+  open font Microsoft made to Segoe UI's metrics (Regular and Bold, interpolated for Semibold). Only those numbers are
+  used; no font file is shipped. https://github.com/microsoft/Selawik

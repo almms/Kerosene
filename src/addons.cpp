@@ -221,7 +221,7 @@ bool validId(const char* id) {
 void limitReached(Addon& a, const char* what) {
     if (contains(a.limitsSaid, what)) return;
     a.limitsSaid.push_back(what);
-    util::log("addon %s: the limit for %s is reached (Addons > Addon Settings > Limits)", a.info.id, what);
+    util::log("addon %s: the limit for %s is reached (Settings > Advanced > Addon Settings > Limits)", a.info.id, what);
 }
 
 AMenu* menuOf(Addon& a, KeroMenu m) { return m >= 1 && m <= a.menus.size() ? &a.menus[m - 1] : nullptr; }
@@ -336,7 +336,7 @@ void fault(Addon& a, const char* what, unsigned code) {
     if (!contains(g_cfg.off, a.info.id)) g_cfg.off.push_back(a.info.id);
     retire(a, State::Faulted);
     settingsm::save();
-    util::notify("Addon %s switched off after %d faults (Addons > Addon Settings)", a.info.name, int(a.faults.size()));
+    util::notify("Addon %s switched off after %d faults (Settings > Advanced > Addon Settings)", a.info.name, int(a.faults.size()));
 }
 
 void slow(Addon& a, const char* what, double seconds) {
@@ -350,7 +350,7 @@ void slow(Addon& a, const char* what, double seconds) {
 void rebuild(Addon* a, int mi, ui::Menu& m) {
     if (a->state != State::Active) {
         m.info(a->state == State::Disabled ? "This addon is switched off" : a->state == State::Faulted ? "This addon was switched off after repeated faults" : a->state == State::Rejected ? "This addon failed to start" : "This addon is no longer loaded",
-               "Switch it on in Addons > Addon Settings.");
+               "Switch it on in Settings > Advanced > Addon Settings.");
         return;
     }
     // An item's function runs only while the addon does: a row may still be on screen for the rest of the frame in
@@ -497,6 +497,7 @@ KeroMenu KEROSENE_CALL api_menu_create(void* ctx, const char* title) {
     a->menus.back().title = clip(title, KEROSENE_MAX_LABEL);
     a->menus.back().ui = ui::create(a->menus.back().title.c_str());
     ui::get(a->menus.back().ui).rebuild = [a, mi](ui::Menu& m) { rebuild(a, mi, m); };
+    ui::get(a->menus.back().ui).remember = false;  // an addon keeps its own values (Save Addon Values)
     return KeroMenu(mi + 1);
 }
 
@@ -987,16 +988,19 @@ void setMaster() {
 // ---- the pages -----------------------------------------------------------------------------------------------
 int g_settingsId = -1, g_limitsId = -1;
 
+// 0.11.0: the Addons page lists the addons' own pages; their settings are in Settings > Advanced > Addon Settings, and
+// the main menu shows Addons only while there's an addon (known()), so it fits on one screen for everyone else.
 void rebuildPage(ui::Menu& m) {
-    m.link("Addon Settings", g_settingsId, "Switch addons on and off, rescan for new ones, limits.");
     const std::vector<Addon*> list = listed();
     if (list.empty()) {
-        m.info("No addons loaded", "An addon is a plugin in the mods folder that uses Kerosene's addon API. It is found within a couple of minutes of the game starting.");
+        m.info("No addons loaded", "An addon is a plugin in the mods folder that uses Kerosene's addon API. It is found within a "
+               "couple of minutes of the game starting. Settings > Advanced > Addon Settings rescans for it.");
         return;
     }
     for (Addon* a : list) {
         if (a->state != State::Active || a->menus.empty() || !a->menus[0].visible) {
-            m.info(a->info.name, a->state == State::Active ? "This addon has no pages to show." : "This addon is not running.")
+            m.info(a->info.name, a->state == State::Active ? "This addon has no pages to show."
+                                                           : "This addon is not running: Settings > Advanced > Addon Settings switches it on and says why.")
                 .val([a] { return a->state == State::Active ? std::string(a->info.version) : i18n::tr(a->state == State::Disabled ? "off" : a->state == State::Faulted ? "faulted" : a->state == State::Rejected ? "failed" : "gone"); });
             continue;
         }
@@ -1037,10 +1041,16 @@ void rebuildSettings(ui::Menu& m) {
 }
 }  // namespace
 
+int settingsMenu() { return g_settingsId; }
+int known() { return int(listed().size()); }
+
 int buildMenu() {
     g_pageId = ui::create("Addons", "addons");
     g_settingsId = ui::create("Addon Settings", "addon_settings");
     g_limitsId = ui::create("Addon Limits", "addon_limits");
+    ui::get(g_pageId).remember = false;      // each addon's switch is saved by the addon code (settings.ini)
+    ui::get(g_settingsId).remember = false;  // saved in settings.ini by the addon code itself
+    ui::get(g_limitsId).remember = false;
     ui::get(g_pageId).rebuild = rebuildPage;
     ui::get(g_settingsId).rebuild = rebuildSettings;
     ui::get(g_limitsId).rebuild = rebuildLimits;

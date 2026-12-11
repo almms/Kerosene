@@ -5,6 +5,7 @@
 #include <cwchar>
 #include <cstdio>
 #include <string>
+#include <map>
 #include <sys/stat.h>
 #include <unistd.h>
 #define __declspec(x)
@@ -52,13 +53,36 @@ typedef union { struct { uint32_t LowPart; int32_t HighPart; }; long long QuadPa
 #define VK_OEM_COMMA 0xBC
 #define VK_OEM_MINUS 0xBD
 #define VK_OEM_PERIOD 0xBE
+// Key Bindings (0.11.0): Ctrl / Alt / Shift each side, Tab, Insert (ViceHook's reload), ` (its console), numpad 1 3 7.
+#ifndef VK_TAB
+#define VK_TAB 0x09
+#endif
+#ifndef VK_INSERT
+#define VK_INSERT 0x2D
+#endif
+#ifndef VK_OEM_3
+#define VK_OEM_3 0xC0
+#endif
+#ifndef VK_LCONTROL
+#define VK_LCONTROL 0xA2
+#define VK_RCONTROL 0xA3
+#define VK_LMENU 0xA4
+#define VK_RMENU 0xA5
+#endif
+#ifndef VK_NUMPAD1
+#define VK_NUMPAD1 0x61
+#define VK_NUMPAD3 0x63
+#define VK_NUMPAD7 0x67
+#endif
 extern double g_simTime;
 std::string simPath(const wchar_t* w);
 inline BOOL QueryPerformanceFrequency(LARGE_INTEGER* f){ f->QuadPart=1000000; return 1; }
 inline BOOL QueryPerformanceCounter(LARGE_INTEGER* c){ c->QuadPart=(long long)(g_simTime*1e6); return 1; }
-inline HWND GetForegroundWindow(){ return (HWND)1; }
+// The window in front: the game's (1, this process) unless a test puts another program's there (2: Discord).
+inline int& simOtherInFront() { static int v = 0; return v; }
+inline HWND GetForegroundWindow(){ return (HWND)(intptr_t)(simOtherInFront() ? 2 : 1); }
 inline DWORD GetCurrentProcessId(){ return 42; }
-inline DWORD GetWindowThreadProcessId(HWND, DWORD* p){ if(p)*p=42; return 1; }
+inline DWORD GetWindowThreadProcessId(HWND h, DWORD* p){ if(p)*p = h == (HWND)2 ? 7 : 42; return 1; }
 inline BOOL GetClientRect(HWND, RECT* r){ r->left=0;r->top=0;r->right=1920;r->bottom=1080; return 1; }
 // Window checks of the full-screen watch (0.9.2): one game window, no ViceHook overlay window in the simulator.
 typedef intptr_t LPARAM; typedef void* HMONITOR;
@@ -88,13 +112,19 @@ inline DWORD GetTickCount(){ return (DWORD)(g_simTime*1000); }
 inline BOOL DisableThreadLibraryCalls(HMODULE){ return 1; }
 // ViceHook.dll's getPadState, when a test hands one in (sim.cpp, KEROSENE_SIM_PAD); else no module is found.
 inline FARPROC& simGetPadState() { static FARPROC f = nullptr; return f; }
+// ViceHook.dll's gameInView (0.11.0), when a test hands one in.
+inline FARPROC& simGameInView() { static FARPROC f = nullptr; return f; }
+// ViceHook.dll's other exports a test hands in by name (0.11.0: getHookKey, setHookKey, requestPluginReload).
+inline std::map<std::string, FARPROC>& simVhExports() { static std::map<std::string, FARPROC> m; return m; }
 inline HMODULE GetModuleHandleW(const wchar_t* n){
     static const wchar_t kVh[] = L"ViceHook.dll";
-    if (n && simGetPadState()) { int i = 0; while (n[i] && n[i] == kVh[i]) ++i; if (!n[i] && !kVh[i]) return (HMODULE)0x7000; }
+    if (n && (simGetPadState() || !simVhExports().empty())) { int i = 0; while (n[i] && n[i] == kVh[i]) ++i; if (!n[i] && !kVh[i]) return (HMODULE)0x7000; }
     return nullptr; }
 inline HMODULE LoadLibraryW(const wchar_t*){ return nullptr; }
 inline FARPROC GetProcAddress(HMODULE m, const char* f){
-    return m == (HMODULE)0x7000 && f && std::string(f) == "getPadState" ? simGetPadState() : nullptr; }
+    if (m != (HMODULE)0x7000 || !f) return nullptr;
+    if (simVhExports().count(f)) return simVhExports()[f];
+    return std::string(f) == "getPadState" ? simGetPadState() : std::string(f) == "gameInView" ? simGameInView() : nullptr; }
 // Memory queries: the simulator only hands out real process memory, so any non-null address is "committed".
 typedef struct { void* BaseAddress; void* AllocationBase; DWORD AllocationProtect; size_t RegionSize; DWORD State, Protect, Type; } MEMORY_BASIC_INFORMATION;
 #define MEM_COMMIT 0x1000
@@ -125,6 +155,13 @@ inline size_t VirtualQuery(const void* p, MEMORY_BASIC_INFORMATION* mi, size_t) 
 #define VK_DIVIDE 0x6F
 #define VK_SCROLL 0x91
 #define VK_PAUSE 0x13
+// Punctuation keys (hotkeys, 0.11.0)
+#define VK_OEM_1 0xBA
+#define VK_OEM_PLUS 0xBB
+#define VK_OEM_2 0xBF
+#define VK_OEM_4 0xDB
+#define VK_OEM_6 0xDD
+#define VK_OEM_7 0xDE
 #include <cwctype>
 inline int _wcsnicmp(const wchar_t* a, const wchar_t* b, size_t n) {
     for (size_t i = 0; i < n; ++i) {

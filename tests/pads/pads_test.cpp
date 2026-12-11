@@ -8,6 +8,7 @@
 // Nothing here touches the game, ViceHook or your settings.
 #define VICEHOOK_BUILDING  // getGameBase is defined below, not imported from ViceHook.dll
 #include "../../src/pads.cpp"
+#include <algorithm>
 #include <cstdarg>
 #include <cstdio>
 #include <xinput.h>
@@ -281,20 +282,93 @@ int main(int argc, char** argv) {
         const bool realPad = lGet(0, &xs) == ERROR_SUCCESS;  // a real Xbox pad (or DS4Windows / Steam) in slot 1
         if (realPad) printf("   (an XInput pad is connected in slot 1: the checks that need it empty are skipped)\n");
         pads::g_lastKeep = 0;
+        pads::g_assumeInFront = true;  // the console running the test may not be in front
+
+        // What the layer reads itself, from its program (0.11.0). This test program has pads.cpp's table of readers in
+        // it, so as a layer it would "read" PlayStation pads: each case sets what was found by hand.
+        printf("-- what the layer reads itself\n");
+        CHECK(pads::programHas("PlayStation pad connected"), "the program's text is read: a reader's log line is found");
+        char absent[] = "rekram tnesba enesoreK";  // reversed, so the text itself is in no section of the program
+        std::reverse(absent, absent + std::strlen(absent));
+        CHECK(!pads::programHas(absent), "and a text that isn't there isn't found");
+        pads::g_darnerSettingsRead = true;  // never the tester's own darner settings: each case sets the text by hand
+        auto look = [](int readers) {
+            pads::g_readersFound = readers;
+            pads::g_lookNext = 0;
+            pads::layerLook(GetTickCount64());
+        };
+        look(1 << 0);  // larp's PlayStation reader: LarpCity, larp-amd, MiniXS, Vodka, larp-dilih, darner
+        CHECK(pads::g_layerOwn == pads::kSonyBits && !pads::emulable(pads::kDualSense) && !pads::emulable(pads::kDs4) &&
+                  pads::emulable(pads::kSwitchPro),
+              "larp's PlayStation reader in the layer: DualShock 4 and DualSense never emulated, a Switch Pro pad may be");
+        SetEnvironmentVariableA("LARP_DUALSENSE", " Off ");
+        look(1 << 0);
+        CHECK(pads::g_layerOwn == 0 && pads::emulable(pads::kDualSense), "LARP_DUALSENSE=off: the layer's reader is off, so they may be");
+        SetEnvironmentVariableA("LARP_DUALSENSE", nullptr);
+        pads::g_darnerSettings = "DARNER_MODS=1\r\nDARNER_DUALSENSE = 0\r\n";
+        look(1 << 0);
+        CHECK(pads::g_layerOwn == 0, "darner with DARNER_DUALSENSE=0 in darner-settings.txt: the same");
+        SetEnvironmentVariableA("DARNER_DUALSENSE", "1");
+        look(1 << 0);
+        CHECK(pads::g_layerOwn == pads::kSonyBits, "the environment comes before the settings file (DARNER_DUALSENSE=1: on)");
+        SetEnvironmentVariableA("DARNER_DUALSENSE", nullptr);
+        pads::g_darnerSettings.clear();
+        look((1 << 0) | (1 << 2));  // darner: larp's PlayStation reader and its generic one
+        CHECK(pads::g_layerOwn == pads::kPadBits && !pads::emulable(pads::kSwitchPro),
+              "darner's generic reader too: Switch Pro pads never emulated either");
+        pads::g_darnerSettings = "DARNER_GENERIC_PADS=0\n";
+        look((1 << 0) | (1 << 2));
+        CHECK(pads::g_layerOwn == pads::kSonyBits && pads::emulable(pads::kSwitchPro), "DARNER_GENERIC_PADS=0: a Switch Pro pad may be");
+        pads::g_darnerSettings.clear();
+        look(1 << 1);  // foxhound's reader
+        CHECK(pads::g_layerOwn == pads::kSonyBits, "foxhound's own reader: DualShock 4 and DualSense never emulated");
+        SetEnvironmentVariableA("VICTORY_HID_PADS", "0");
+        look(1 << 1);
+        CHECK(pads::g_layerOwn == 0, "foxhound with VICTORY_HID_PADS=0: they may be");
+        SetEnvironmentVariableA("VICTORY_HID_PADS", nullptr);
+        {
+            // SDL3.dll in the process (a copy of fake_layer.dll by that name stands in for it): SDL reads every kind.
+            wchar_t sdl[MAX_PATH];
+            wcscpy(sdl, dll);
+            wcscpy(wcsrchr(sdl, L'\\') + 1, L"SDL3.dll");
+            HMODULE sdlMod = CopyFileW(dll, sdl, FALSE) ? LoadLibraryW(sdl) : nullptr;
+            look(0);
+            CHECK(sdlMod && pads::g_layerOwn == pads::kPadBits && !pads::emulable(pads::kSwitchPro),
+                  "SDL3.dll in the layer: no kind emulated (SDL reads DualShock 4, DualSense and Switch Pro pads)");
+            pads::g_emuForce = true;
+            CHECK(pads::emulable(pads::kSwitchPro) && pads::emulable(pads::kDualSense), "pad_emulation=2: every kind may be");
+            pads::g_emuForce = false;
+            if (sdlMod) FreeLibrary(sdlMod);
+            DeleteFileW(sdl);
+        }
+        look(0);
+        CHECK(pads::g_layerOwn == 0 && pads::emulable(pads::kDualSense) && pads::emulable(pads::kSwitchPro),
+              "a layer with none of them (VIctory, larp or GIMZZY's build without SDL3.dll): every kind may be");
+        pads::g_lookNext = ~0ULL;  // the rest decides from what the game gets
+
         pads::g_hidKind = pads::kDualSense;
         // The layer reads the pad itself: GameInput shows the presses.
         pads::g_hidButtons = 0x1000;  // A held
         g_layerButtons = 0x4;         // GameInput's A
         for (int i = 0; i < 5; ++i) pads::emuTick();
         CHECK(pads::g_xiPatched >= 3, "the layer's XInputGetState, GetCapabilities and SetState imports have stubs");
-        CHECK(pads::g_emuMode == pads::kEmuNative, "a pad the layer reads itself: no emulation");
+        CHECK(pads::g_emuMode == pads::kEmuUndecided && !pads::emulable(pads::kDualSense),
+              "a pad the layer reads itself (the game gets its presses): that kind is the layer's, no emulation");
         CHECK(lGet(0, &xs) == (realPad ? ERROR_SUCCESS : ERROR_DEVICE_NOT_CONNECTED), "and the layer's XInput passes through");
-        // The layer doesn't: GameInput shows nothing.
-        pads::g_emuMode = pads::kEmuUndecided;
-        pads::g_emuHits = pads::g_emuMisses = 0;
+        // The layer doesn't: GameInput shows nothing. One long press isn't enough (a layer holding its input back, as
+        // LarpCity does while it prewarms its pipelines, looks the same): three presses over two seconds.
+        pads::g_layerSeen = 0;
+        pads::emuResetCounts();
         g_layerButtons = 0;
         pads::g_xinputPad = realPad;
         for (int i = 0; i < 60; ++i) pads::emuTick();
+        CHECK(pads::g_emuMode != pads::kEmuOn, "one long press: not emulated yet");
+        for (int i = 0; i < 90 && pads::g_emuMode != pads::kEmuOn; ++i) {
+            pads::g_hidButtons = (i % 8 < 6) ? 0x1000 : 0;
+            pads::emuTick();
+            Sleep(35);
+        }
+        pads::g_hidButtons = 0x1000;
         if (!realPad) {
             CHECK(pads::g_emuMode == pads::kEmuOn && pads::g_emu && pads::g_emu->slot == 0,
                   "a pad the layer doesn't read: shown to it as an Xbox pad in slot 1");
@@ -326,6 +400,36 @@ int main(int argc, char** argv) {
             CHECK(lGet(0, &got) == ERROR_SUCCESS && got.Gamepad.wButtons == 0x4000, "menu open: d-pad, A and B left out, X kept");
             Sleep(450);
             CHECK(lGet(0, &got) == ERROR_SUCCESS && got.Gamepad.wButtons == (0x2000 | 0x0002 | 0x4000), "menu closed: every button");
+            // A layer that reads the pad itself too (larp-dilih reads PlayStation pads beside an XInput pad): with the
+            // menu open the emulated pad holds A back, so an A that still reaches the game came from the layer's own
+            // reading. Two such presses: emulation off, and that kind is the layer's for the run.
+            g_layerButtons = 0x4;
+            for (int press = 0; press < 2; ++press) {
+                pads::keepFromGame();
+                pads::g_hidButtons = 0;
+                pads::emuTick();
+                pads::keepFromGame();
+                pads::g_hidButtons = 0x1000;
+                pads::emuTick();
+                Sleep(320);
+            }
+            CHECK(pads::g_emuMode == pads::kEmuUndecided && pads::g_emu->slot == 0xFFFFFFFFu && !pads::emulable(pads::kDualSense),
+                  "the layer hands the game an A the emulated pad held back (menu open): emulation off, the kind is the layer's");
+            pads::g_layerSeen = 0;
+            g_layerButtons = 0;
+            Sleep(450);
+            // A pad the layer reads itself beside one it doesn't: no Xbox pad (larp's forks and foxhound would drop their
+            // own reading of the first for it).
+            pads::emuStart("test");
+            pads::g_latest.push_back(pads::Latest{2, pads::kSwitchPro, st, GetTickCount64()});
+            pads::g_layerOwn = pads::kSonyBits;
+            pads::emuWrite(GetTickCount64());
+            CHECK(lGet(0, &got) == ERROR_DEVICE_NOT_CONNECTED,
+                  "a Switch Pro pad beside a DualSense the layer reads itself: no Xbox pad while both are connected");
+            pads::g_latest.erase(pads::g_latest.begin());
+            pads::emuWrite(GetTickCount64());
+            CHECK(lGet(0, &got) == ERROR_SUCCESS, "the Switch Pro pad alone: shown as an Xbox pad");
+            pads::g_layerOwn = 0;
             // A real XInput pad turns up: the emulation stops at once.
             pads::g_xinputPad = true;
             pads::emuTick();

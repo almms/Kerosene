@@ -2,8 +2,8 @@ KEROSENE CUSTOM THEMES
 ======================
 
 Put a theme file (anything.ini) in this folder, open the menu, and pick it in
-Menu Settings > Accent Color, under the built-in themes. That's it.
-- New files are found every time you open the menu (or use Menu Settings > Reload Themes).
+Settings > Appearance > Accent Color, under the built-in themes. That's it.
+- New files are found every time you open the menu (or use Settings > Appearance > Reload Themes).
 - While a theme is selected, saving its file applies the change within a second, so you
   can edit it with the game running.
 - Images are PNG files in this folder (or a subfolder: banner_image = mytheme\banner.png).
@@ -28,6 +28,7 @@ COLOURS  (#RRGGBB, #RRGGBBAA, or r,g,b / r,g,b,a with 0-255)
   text, text_selected, text_dim, text_muted, text_shadow
   toggle_on, toggle_off, toggle_track
   badge_exp, badge_na         EXP and N/A badges
+  badge_new                   NEW tags and the dots that lead to them (0.11.0; leave it out: the theme's accent)
   selection_color             selected row highlight (default: accent)
   border_color                frame around the whole menu (needs border_width)
   glow_color                  glow around the whole menu (needs glow_size; its alpha sets the strength)
@@ -52,7 +53,8 @@ IMAGES  (PNG)
   footer_image                stretched over the footer
 
 ON / OFF  (1 or 0)
-  snow, candy_cane            the Christmas effects (Menu Settings > Snow turns snow off everywhere)
+  snow, candy_cane            the Christmas effects (Settings > Appearance > Snow turns snow off everywhere);
+                              the built-in Christmas theme also has its lights, holly and icicles (Kerosene\xmas)
   row_stripes = 1             every-other-row shading
   banner_lines = 1            the accent lines across the bottom of the banner
   show_site = 1               "kerosene.gg" in the banner

@@ -228,7 +228,7 @@ typedef struct KeroseneApiV1 {
     /* A place for Teleport > Locations. x, y, z are game coordinates (z 0: find the ground). region and district may be NULL;
      * category is shown as "<your name>: <category>". The same can be a locations.txt in your data folder (Kerosene's
      * format: id|x|y|z|region|district|category|flags|name|area). A themes folder in your data folder adds themes to
-     * Menu Settings > Accent Color, named "<your name>: <theme name>". */
+     * Settings > Appearance > Accent Color, named "<your name>: <theme name>". */
     int32_t(KEROSENE_CALL* add_location)(void* ctx, const char* name, float x, float y, float z, const char* region, const char* district, const char* category);
 
     /* A heading on a page: shown as "---- label ----". An empty label gives a plain separator line. */

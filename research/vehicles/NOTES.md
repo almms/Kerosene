@@ -207,3 +207,25 @@ Source: oakboat/gta6master (MIT) src/vehicle_spawn.cpp `submit_vehicle_unlock`; 
 ## In the menu (2026-12-09 00:35, larp, src/nokey.cpp, src/fuel.cpp)
 Built and hot-reloaded (ViceHook `reload`). All four checked in game: Vehicle Spawner > No Key Needed (a spawned Coquette D10
 started, no "Clone Key"), Vehicle Options > Unlock (No Key), Refuel (gauge full) and Infinite Fuel (stays full; off: drops again).
+
+## Police siren on any vehicle (2026-12-10, larp, Gamen0ut #70; Vehicle > Vehicle Modifications > Police Siren since 0.11.0, src/siren.cpp)
+- No native sets a siren in this build: SET_VEHICLE_SIREN (GTA V 0xF4924635A19EB37D) "is not in this game build". The
+  siren natives left are IS_VEHICLE_SIREN_ON, IS_VEHICLE_SIREN_AUDIO_ON, SET_VEHICLE_ACT_AS_IF_HAS_SIREN_ON (did nothing
+  for the siren), SET_SIREN_WITH_NO_DRIVER, SET_VEHICLE_HAS_MUTED_SIRENS, SET_SIREN_BYPASS_MP_DRIVER_CHECK.
+- A police car's siren runs with the horn, and turning it on and off called none of those natives (traced): it's engine
+  code, and it comes with the car's parts.
+- Police Gauntlet (gauntlet4 0x1E4C5B339626C217, kit 672D55BC, 143 parts) -> its parts put on a plain Gauntlet (54 it
+  lacked) with the game's add (vmods::addPart, lab `vgrab` / `vgive`): the plain one became the police one, siren
+  included. Then only the four parts every police preset shares (4FD248B1, E98F6CA0, ECEABCD5, 8B99F1D5) on a plain
+  off-road car: the horn runs a siren, lights and sound, and the look doesn't change. Also on a sedan and a motorbike.
+- Item definitions: heap objects in one block (here 0x100000000, about 2.3 GB, read-write), +0x00 a type pointer into
+  the game's image (7FFC351D2310 with the image at 7FFC2EDF0000), +0x08 low 16 bits 0xFFFF (the rest varies:
+  00000002474EFFFF for ECEABCD5), +0x20 the hash. A sedan's own parts are another type. The four are found by a scan
+  around the car's own definitions (302 MB, 2.3 s at 8 MB a frame), then kept.
+- Under larp VirtualQuery costs about 3 ms a call: vmods::parts (a VirtualQuery per pointer) took about 1 s for 145 parts,
+  so a menu row status reading it froze the game at 1 FPS. siren.cpp reads with guarded copies.
+- Kerosene 0.11.0 (the port of #70): the definitions are looked up in the game's mod item catalog first (g_ModItemCatalog
+  +0x18 offsets into g_ItemDatabaseBase, the table the paint list reads; an entry's hash is at +0x20 as in a definition).
+  It's used only when the catalog's entry for one of the car's own parts is the address the car holds; else #70's
+  search. Not yet seen in game which way it goes: the `siren: definitions found in ... (the item catalog | a memory
+  search)` log line says.

@@ -88,6 +88,19 @@ void rememberSpot() {
 
 void undo() { undoTeleport(); }
 
+// Teleport to Waypoint and Undo Last Teleport on their hotkeys (0.11.0, akarakalp's #92; no key until you pick one).
+void tickHotkeys() {
+    if (ui::textInputActive() || ui::capturingKey()) return;
+    if (ui::hotkeyPressed(ui::Hotkey::Waypoint)) waypoint();
+    else if (ui::hotkeyPressed(ui::Hotkey::UndoTeleport)) undo();
+}
+
+std::vector<locations::Place> list() {
+    std::vector<locations::Place> out;
+    for (const Mark& m : g_marks) out.push_back({m.name, m.pos});
+    return out;
+}
+
 void forgetLastSpot() {
     if (!g_undo.empty()) g_undo.pop_back();
 }
@@ -108,12 +121,46 @@ void load() {
     util::log("bookmarks: %zu loaded", g_marks.size());
 }
 
+// 0.11.0: Teleport, one page for every way to move yourself (was Teleport & Bookmarks plus Locations on the main menu):
+// the waypoint and Undo first, the named places, your saved spots on a page of their own, coordinates.
 int buildMenu() {
+    const int teleportM = ui::create("Teleport", "teleport");
     g_listMenu = ui::create("Saved Locations", "saved_locations");
     g_markMenu = ui::create("Bookmark", "bookmark");
 
+    ui::get(teleportM)
+        .action("Teleport to Waypoint", "Puts you on the ground at the waypoint (or on the water) once it has loaded.", [] { waypoint(); })
+        .action("Undo Last Teleport", "Go back to where you were before your last teleport (waypoint, bookmark, coordinates, "
+                "Go to Ped, Move Player to Camera, teleport gun). Press again to keep going back, up to 10 jumps.",
+                [] { undoTeleport(); })
+        .val([] {
+            if (g_undo.empty()) return std::string("none");
+            const float d = game::dist(game::coords(game::mover()), g_undo.back().pos);
+            return d < 1000.f ? util::fmt("%.0f m back", d) : util::fmt("%.1f km back", d / 1000.f);
+        })
+        .link("Locations", locations::menuId(), "1,400+ named places in Leonida: search, nearest, by region or category, interiors.")
+        .link("Saved Locations", g_listMenu, "Your own spots, by name (bookmarks.txt): save where you stand or where the freecam "
+              "is, then go back, rename or overwrite them.")
+        .val([] { return g_marks.empty() ? std::string() : util::fmt("%zu", g_marks.size()); })
+        .action("Go to Coordinates...", "Type X Y Z for that exact spot, or just X Y to land on the ground there (spaces or commas).", [] {
+            ui::textInput("Coordinates X Y Z (or X Y):", "", [](const std::string& s) {
+                Vector3 p;
+                const int n = parseXYZ(s, &p);
+                if (!n) return util::notify("Type two or three numbers, e.g. 120.5 -340 21");
+                const std::string label = n == 3 ? util::fmt("%.0f, %.0f, %.0f", p.x, p.y, p.z) : util::fmt("%.0f, %.0f", p.x, p.y);
+                if (n == 3) return teleportTo(p, 0.f, false, label);
+                teleport::Request r;
+                r.to = p;
+                r.mode = teleport::Mode::Ground;
+                r.label = label;
+                teleport::go(r);
+            });
+        })
+        .info("Current Position", "Where you are now.", [] {
+            Vector3 p = game::coords(game::mover());
+            return util::fmt("%.1f  %.1f  %.1f", p.x, p.y, p.z);
+        });
     ui::get(g_listMenu).rebuild = [](ui::Menu& m) {
-        m.link("Locations", locations::menuId(), "1,400+ named places in Leonida: search, nearest, by region or category.");
         m.action("Save Current Location...", "Name it, and it's saved to bookmarks.txt (vehicle position when driving).", [] {
              ui::textInput("Name this location:", util::fmt("Spot %zu", g_marks.size() + 1), [](const std::string& s) {
                  Entity e = game::mover();
@@ -132,34 +179,10 @@ int buildMenu() {
                     util::notify("Saved \"%s\"", g_marks.back().name.c_str());
                     ui::refresh();
                 });
-            })
-            .action("Teleport to Waypoint", "Puts you on the ground at the waypoint (or on the water) once it has loaded.", [] { waypoint(); })
-            .action("Undo Last Teleport", "Go back to where you were before your last teleport (waypoint, bookmark, coordinates, "
-                    "Go to Ped, Move Player to Camera, teleport gun). Press again to keep going back, up to 10 jumps.",
-                    [] { undoTeleport(); })
-            .val([] {
-                if (g_undo.empty()) return std::string("none");
-                const float d = game::dist(game::coords(game::mover()), g_undo.back().pos);
-                return d < 1000.f ? util::fmt("%.0f m back", d) : util::fmt("%.1f km back", d / 1000.f);
-            })
-            .action("Go to Coordinates...", "Type X Y Z for that exact spot, or just X Y to land on the ground there (spaces or commas).", [] {
-                ui::textInput("Coordinates X Y Z (or X Y):", "", [](const std::string& s) {
-                    Vector3 p;
-                    const int n = parseXYZ(s, &p);
-                    if (!n) return util::notify("Type two or three numbers, e.g. 120.5 -340 21");
-                    const std::string label = n == 3 ? util::fmt("%.0f, %.0f, %.0f", p.x, p.y, p.z) : util::fmt("%.0f, %.0f", p.x, p.y);
-                    if (n == 3) return teleportTo(p, 0.f, false, label);
-                    teleport::Request r;
-                    r.to = p;
-                    r.mode = teleport::Mode::Ground;
-                    r.label = label;
-                    teleport::go(r);
-                });
-            })
-            .info("Current Position", "Where you are now.", [] {
-                Vector3 p = game::coords(game::mover());
-                return util::fmt("%.1f  %.1f  %.1f", p.x, p.y, p.z);
             });
+        if (g_marks.empty())
+            m.info("No saved locations yet", "Save Current Location above keeps where you stand; Save Camera Location where the "
+                   "freecam is.");
         Vector3 here = game::coords(game::mover());
         for (size_t i = 0; i < g_marks.size(); ++i) {
             int idx = int(i);
@@ -208,7 +231,7 @@ int buildMenu() {
                 return util::fmt("%.2f  %.2f  %.2f", mk.pos.x, mk.pos.y, mk.pos.z);
             });
     };
-    return g_listMenu;
+    return teleportM;
 }
 
 }  // namespace bookmarks

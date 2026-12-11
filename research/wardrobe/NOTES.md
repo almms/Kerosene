@@ -292,3 +292,54 @@ each look Kerosene put on) plus the keyed extras and the look pieces that were o
 Later the same day: outfits are ten slots for any model (`slot.N = model|outfit`), shown on every Outfits page; one of
 another model makes you that model (game::setPlayerModel) or swaps the NPC for a new ped of it where it stood, then
 dresses it. Per-model entries from earlier builds move into free slots when an Outfits page opens.
+
+## 0.11.0 (2026-12-11): the catalog audited piece by piece, and what lies outside it
+
+Reports (user, #76, #89): Jason's "Bras & Bikini Tops" held his long-sleeve tops; Net Sleeveless (untagged) showed for
+Jason; ~200 pieces showed as "Item XXXXXXXX". What the game's own data says (decoded with tools/re, details in
+AUDIT-0.11.0-categories.md and tools/re/wardrobe_audit/):
+- **Text.** The base game's English text (data.rpf/8410e9bb60b98d7e.rpf) misses the story pack's: its own English
+  archive is story000.rpf/4c1f373f979f756c.rpf (1,227 tables, 253,786 strings; the 13 sibling archives are the other
+  languages, Simplified Chinese 0405099303746447). With it 125 of 194 unnamed pieces have names; 69 have no label at all.
+  Wardrobe pieces only carry labels 00DCA6E6 / 1E32A1BB (name; for tattoos 00DCA6E6 is the stage, 1E32A1BB the design)
+  and 73186832 (colour / variant).
+- **Shops** (catalog_shop_sp): 27 shop types, 453 store menus, in Jason / Lucia pairs (clothing, barber vs salon, two
+  tattoo parlours, Lucia's nail salon). No tagged piece is sold to the other character, so "sold only to X" decides
+  the 1,405 untagged pieces. Section names are text keys ("Base Layers", "Swim Shorts", "Long Nails").
+- **Awards / unlocks / prices / ranks**: rank 1's award E3A29974 unlocks the starting set (25,015 items); award
+  370622CB locks 304 pieces that 001414A1 unlocks again (a story milestone). catalog_unlocks_sp is only an index.
+- **Other classes**: 89AAD2B0 is `phone_mod` (44 named phone cases in slot 851847C4, not body presets as noted above);
+  A9BB2DF5 `container` (15 bags whose model is a MetaPed item); the rest are weapon finishes, loot, food, tools, tokens.
+- **Outside the catalog**: kit_settings' item table (6620474a/b3378752) lists 1,232 MetaPed items (1,289 item/pack
+  keys) that aren't catalog items, and its story outfit sets (3709d052) 99 more (45 clothing, 54 base-look parts). They
+  load by key (item, pack, (gender << 4) | 1, 0, LOD 0x0F, 0xFF), which Kerosene builds itself (wardrobe.cpp extraKey):
+  the game's key builder only knows catalog items. NPC outfits proper live in `.#kit` files in
+  packs/base/data/character_kits_streamed.rpf (not extracted yet), cutscene-only pieces in packs/base/models/metapeds_cutscene_*.rpf.
+In game to check: an Extra Pieces kit hat on Jason (`wardrobe: ... key ... changed`), a phone case (`phone case ... equip -> 1`).
+
+## The game's text in every language (0.11.0, for the locale files)
+
+Text archives (vicerpf `convert` -> one JSON per table, keys are joaat label hashes). Base game in `data.rpf`, story
+pack in `pack/story000/story000.rpf` (open it with `--exe game_scarlett_master.exe`, two folders up):
+
+| Language | data.rpf | story000.rpf |
+|---|---|---|
+| English | 8410e9bb60b98d7e | 4c1f373f979f756c |
+| Simplified Chinese | 41ae4b784153eee6 | 0405099303746447 |
+| Traditional Chinese | 0e8470e5b16f8949 | 05a2dcbe4c0a0b53 |
+| French | e545f7a2abc3d827 | bb0a680f74cbc517 |
+| German | fca18b796e4f082d | d1b5e9e495077cef |
+| Italian | 171e842fc8904b0a | 8fefaa5512dd40a1 |
+| Spanish (Spain) | cc84237a2f2ac362 | 1dfdafd547a8b675 |
+| Spanish (Latin America) | 0c8f5ad65275e37d | 39cfba6b4cf5028e |
+| Brazilian Portuguese | 661a07b6b851a2b6 | 4e7045bf72e7a731 |
+| Polish | 7d7a577c510459de | eaa7edd666888de9 |
+| Russian | 8a9c24ad5a127dc9 | ec97d654b1df3e44 |
+| Japanese | b02ce5b0b8c589ea | d297daa4fe93e1f8 |
+| Korean | b2e07982db85140e | 5141cd1de39048d8 |
+
+Wardrobe names per language: `gen_wardrobe2.py ... --zh <that language's merged text JSON>` with the `（…）` separator
+and the 短甲/长甲 nail words swapped for the language's (the output's `zh` field is then that language). It reproduces
+the shipped English and Chinese names exactly (6,311 of 6,311). Vehicle names: the label is joaat(model name). Weapon
+names: the weapon table `8756a159d58e61f7.json` in the text archive (the same English name elsewhere in the text can
+be another sense: "Driver" the chauffeur, not the golf club).

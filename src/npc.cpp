@@ -87,7 +87,7 @@ void swapAppearance(int dir) {
         return util::notify("No other outfit variant of %s is known", peds::nameOf(key).c_str());
     Ped old = g_sel;
     std::string pretty = models::prettyName(name);
-    jobs::post(("Re-dressing as " + pretty).c_str(), [old, next, pretty] {
+    jobs::post(util::fmt("Re-dressing as %s", pretty.c_str()).c_str(), [old, next, pretty] {
         if (!game::exists(old)) return;
         Vector3 pos = game::coords(old);
         float h = game::heading(old);
@@ -124,8 +124,15 @@ void reloadScenarios() {
 
 int buildMenu() {
     loadScenarios();
+    // 0.11.0: the inspector's page is picking a ped (scan, next, aimed, marker) and who's picked; what to do with them is
+    // on Actions (freeze, clone, delete, bring, weapons, outfits), Tasks (flee, attack, scenarios...) and Clothing. The
+    // split pages keep their rows' remembered values under npc_inspector, and show who's picked too.
     int id = ui::create("NPC Inspector", "npc_inspector");
-    g_menuId = id;
+    const int actionsM = ui::create("Actions", "npc_actions");
+    const int tasksM = ui::create("Tasks", "npc_tasks");
+    ui::get(actionsM).rememberAs = "npc_inspector";
+    ui::get(tasksM).rememberAs = "npc_inspector";
+    g_menuId = tasksM;  // the Scenario list (reloadScenarios)
     std::vector<std::string> sets(game::kWeaponSetNames, game::kWeaponSetNames + game::kWeaponSetCount);
     std::vector<std::string> scen;
     for (auto& s : g_scenarios) scen.push_back(s.first);
@@ -145,8 +152,16 @@ int buildMenu() {
         })
         .toggle("3D Selection Marker", &g_marker, "Floating marker above the selected ped, with its name and distance.")
         .info("Selected", "The ped your commands go to.", [] { return selName(); })
-        .toggle("Lock Tasks", &g_lockTasks, "Stop ambient reactions from cancelling the commands below.")
-        // ---- control ----
+        .link("Actions", actionsM, "Freeze, clone, delete or bring the selected ped, go to it or play as it, give it weapons, "
+              "change its outfit.")
+        .link("Tasks", tasksM, "Make the selected ped flee, attack, put its hands up, cower, wander, or play a scenario.")
+        .link("Clothing", wardrobe::pedClothingMenu(),
+              "Put any piece from the wardrobe catalog on the selected ped (tops, pants, shoes, hats, glasses, hair...), take "
+              "pieces off again, or take everything off. Each piece is loaded by the game and goes on where the ped stands.",
+              [] { if (game::exists(g_sel)) wardrobe::pedClothingFor(g_sel, ""); })
+        .exp();
+    ui::get(actionsM)
+        .info("Selected", "The ped your commands go to.", [] { return selName(); })
         .action("Freeze", "Pin the selected ped in place.", [] { if (needSel()) ENTITY::FREEZE_ENTITY_POSITION(g_sel, TRUE); })
         .action("Unfreeze", "Release a frozen ped.", [] { if (needSel()) ENTITY::FREEZE_ENTITY_POSITION(g_sel, FALSE); })
         .action("Clone", "Create a copy of the selected ped next to it (same model).", [] {
@@ -172,16 +187,16 @@ int buildMenu() {
         .action("Bring to Me", "Move the selected ped in front of you.", [] {
             if (needSel()) game::teleport(g_sel, game::offset(game::me(), 0.f, 2.0f, 0.f));
         })
-        .action("Play As Selected Ped", "Take over the selected ped and play as them (not story characters, a story scene's "
-                "cast, your bodyguards, animals or anyone in a vehicle: Peds > Copy Nearest NPC copies them). Peds > Restore Original Character brings you back; they stay in the world.", [] {
-            if (needSel()) peds::playAs(g_sel);
-        })
         .action("Go to Ped", "Move yourself next to the selected ped.", [] {
             if (!needSel()) return;
             bookmarks::rememberSpot();
             game::teleport(game::mover(), game::offset(g_sel, 0.f, -2.0f, 0.f));
         })
         // ---- weapons ----
+        .action("Play As Selected Ped", "Take over the selected ped and play as them (not story characters, a story scene's "
+                "cast, your bodyguards, animals or anyone in a vehicle: Model Changer > Copy Nearest NPC copies them). Model Changer > Restore Original Character brings you back; they stay in the world.", [] {
+            if (needSel()) peds::playAs(g_sel);
+        })
         .list("Weapon Set", &g_weaponSet, sets, "Which of the game's weapon sets to hand over.")
         .action("Give Weapons", "Give the selected ped the weapon set above (replaces what it carries).", [] {
             if (!needSel()) return;
@@ -189,6 +204,12 @@ int buildMenu() {
             util::notify("Gave the %s set", game::kWeaponSetNames[g_weaponSet]);
         })
         // ---- behaviour ----
+        .action("Next Outfit", "Swap the selected ped for the same character in its next outfit variant (_00 -> _01).",
+                [] { swapAppearance(+1); })
+        .action("Previous Outfit", "Swap the selected ped for its previous outfit variant.", [] { swapAppearance(-1); });
+    ui::get(tasksM)
+        .info("Selected", "The ped your commands go to.", [] { return selName(); })
+        .toggle("Lock Tasks", &g_lockTasks, "Stop ambient reactions from cancelling the commands below.")
         .action("Flee From You", "The selected ped runs away from you.", [] {
             if (!needSel()) return;
             hold(g_sel);
@@ -240,16 +261,7 @@ int buildMenu() {
         }).exp()
         .action("Play Animation",
                 "Not possible yet: GTA VI 1.0.2.1 has no animation task native (no TASK_PLAY_ANIM among the 6,829 known). "
-                "Use the behaviour commands and scenarios above.", {}).na()
-        // ---- appearance ----
-        .action("Next Outfit", "Swap the selected ped for the same character in its next outfit variant (_00 -> _01).",
-                [] { swapAppearance(+1); })
-        .action("Previous Outfit", "Swap the selected ped for its previous outfit variant.", [] { swapAppearance(-1); })
-        .link("Clothing", wardrobe::pedClothingMenu(),
-              "Put any piece from the wardrobe catalog on the selected ped (tops, pants, shoes, hats, glasses, hair...), take "
-              "pieces off again, or take everything off. Each piece is loaded by the game and goes on where the ped stands.",
-              [] { if (game::exists(g_sel)) wardrobe::pedClothingFor(g_sel, ""); })
-        .exp();
+                "Use the behaviour commands and scenarios above.", {}).na();
     return id;
 }
 

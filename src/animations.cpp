@@ -128,7 +128,7 @@ int buildMenu() {
         if (g_group < 0 || g_group >= kGroupCount) return;
         m.title = i18n::name("category", kGroups[g_group], kGroups[g_group]);
         m.action("Stop Animation", "End the current animation.", [] { stop(); });
-        m.action("Search in " + m.title, "Filter by name.", [] { search(ui::currentMenu()); });
+        m.action(util::fmt("Search in %s", i18n::tr(m.title).c_str()), "Filter by name.", [] { search(ui::currentMenu()); });
         if (!m.filter.empty()) m.action("Clear Search", "Show the whole group.", [] { ui::get(ui::currentMenu()).filter.clear(); ui::refresh(); });
         addItems(m, g_group, m.filter);
     };

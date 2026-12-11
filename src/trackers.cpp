@@ -7,7 +7,7 @@
 // model's presets at random, and Police & Service rows apply a police preset, so many spawns were tracked.
 // research/vehicles/tracker_presets.py lists them (tracker_presets.inc).
 //
-// What Kerosene does with every vehicle it makes (and Vehicle Options > Remove Tracker with the one you're in):
+// What Kerosene does with every vehicle it makes (and Vehicle Modifications > Remove Tracker with the one you're in):
 //   1. look: the tracker slot through the game's own part reader (vmods), and the car's mod items (vpresets);
 //   2. take it off with the game's own remove-part native, as the game's scripts do (Pay 'n' Spray):
 //      0xBAF45734DD937C4E (vehicle, item) with each tracker item and the slot name "tracker";
@@ -38,7 +38,7 @@ bool cleanPreset(uint32_t p) { return inSorted(std::begin(kCleanPresets), std::e
 struct Job {
     Vehicle v;
     bool fixed = false;     // a police / captured version: never change its preset
-    bool loud = false;      // say how it went (Vehicle Options > Remove Tracker)
+    bool loud = false;      // say how it went (Vehicle Modifications > Remove Tracker)
     std::string label;
     int step = 0;           // 0 look, 1 look after taking it off, 2 late look
     double at = 0;          // when the next step runs

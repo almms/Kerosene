@@ -201,8 +201,9 @@ void toggleRow(ui::Menu& m) {
     m.toggle("Noclip", &g_want,
              "Fly through anything, on foot or in a vehicle (the vehicle comes with you). You and your vehicle turn "
              "see-through; switch it off and you're released right where you are. WASD move (where the camera looks), "
-             "Space/E up, Ctrl/Q down, Shift fast, Alt slow. Pad: left stick, triggers. Hotkey: Menu Settings > Hotkeys.",
+             "Space/E up, Ctrl/Q down, Shift fast, Alt slow. Pad: left stick, triggers. Hotkey: Settings > Hotkeys.",
              [] { setActive(g_want); })
+        .noSave()  // never switched on by itself at a game start (Remember Options)
         .real("Noclip Speed", &g_speed, 0.1f, 10.0f, 0.1f, "%.1fx", "Base speed 10 m/s times this. Shift x4, Alt x0.25.", [] { savePrefs(); })
         .integer("Noclip Transparency", &g_transp, 0, 100, 10, "%d%%", "How see-through you and your vehicle are while flying. 0: solid.", [] {
             savePrefs();
@@ -211,7 +212,7 @@ void toggleRow(ui::Menu& m) {
 }
 
 void tick(double now, float dt) {
-    if (ui::keyPressed(ui::hotkey(ui::Hotkey::Noclip)) && !ui::textInputActive() && !ui::capturingKey()) {
+    if (ui::hotkeyPressed(ui::Hotkey::Noclip)) {
         setActive(!g_want);
         if (!freecam::active()) util::notify(g_want ? "Noclip on" : "Noclip off");
     }

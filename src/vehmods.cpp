@@ -46,6 +46,8 @@ using PartGetFn = void(__fastcall*)(uint32_t*, uint32_t, uint32_t);
 uint64_t g_base = 0;
 int g_state = 0;
 
+bool pointerLike(uint64_t p) { return p >= 0x10000ull && (p >> 47) == 0; }
+
 bool readable(uint64_t p, size_t n) {
     if (p < 0x10000 || p + n < p) return false;
     MEMORY_BASIC_INFORMATION mi;
@@ -138,21 +140,70 @@ uint32_t kit(const Info& info) {
     return k;
 }
 
+namespace {
+// Reads the fitted items in one guarded pass (no C++ objects here: __try can't unwind them). 0.11.0, from Gamen0ut's
+// Police Siren (#70): peek's VirtualQuery per pointer costs about 3 ms a call under larp, so a car's 145 parts took a
+// second that way; heap pointers the game's own component holds are read directly, a fault ending the read.
+int guardedParts(uint64_t comp, uint64_t* defs, uint32_t* hashes, int cap) {
+    __try {
+        const uint32_t n = *reinterpret_cast<const uint32_t*>(comp + 0x304);
+        const uint64_t arr = *reinterpret_cast<const uint64_t*>(comp + 0x308);
+        if (n > uint32_t(cap) || (n && !pointerLike(arr))) return -1;
+        for (uint32_t i = 0; i < n; ++i) {
+            const uint64_t d = reinterpret_cast<const uint64_t*>(arr)[i];
+            if (!pointerLike(d)) return -1;
+            defs[i] = d;
+            hashes[i] = *reinterpret_cast<const uint32_t*>(d + 0x20);
+        }
+        return int(n);
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return -1;
+    }
+}
+
+// Every catalog entry is one of the game's item definitions (+0x19 is 1 for a mod item, +0x20 its hash): the address
+// of the one with each hash, or 0.
+bool guardedFindItems(const uint32_t* hashes, int n, uint64_t* out) {
+    __try {
+        const uint64_t cat = *reinterpret_cast<const uint64_t*>(g_base + kModItemCatalogRva);
+        const uint64_t db = *reinterpret_cast<const uint64_t*>(g_base + kItemDatabaseBaseRva);
+        if (!pointerLike(cat) || !pointerLike(db)) return false;
+        const uint32_t count = *reinterpret_cast<const uint32_t*>(cat + 0x14);
+        const uint64_t offsetsAt = *reinterpret_cast<const uint64_t*>(cat + 0x18);
+        if (count == 0 || count > 262144 || !pointerLike(offsetsAt)) return false;
+        const auto* offsets = reinterpret_cast<const uint32_t*>(offsetsAt);
+        for (uint32_t i = 0; i < count; ++i) {
+            const uint32_t off = offsets[i];
+            if (!off) continue;
+            const auto* e = reinterpret_cast<const uint8_t*>(db + off);
+            if (e[0x19] != 1) continue;
+            const uint32_t h = *reinterpret_cast<const uint32_t*>(e + 0x20);
+            for (int k = 0; k < n; ++k) if (h == hashes[k] && !out[k]) out[k] = db + off;
+        }
+        return true;
+    } __except (EXCEPTION_EXECUTE_HANDLER) {
+        return false;
+    }
+}
+}  // namespace
+
 // The parts fitted now: CVehicleModComponent +0x304 count, +0x308 array of item defs, each def's hash at +0x20 (the
 // layout the game's apply-preset routine 0x03815BE0 walks).
 bool parts(const Info& info, std::vector<Part>* out) {
     out->clear();
-    const uint64_t c = info.compC1E;
-    uint32_t n = 0;
-    uint64_t arr = 0;
-    if (!check() || !c || !peek(c + 0x304, &n, 4) || n > 1024 || !peek(c + 0x308, &arr, 8)) return false;
-    if (n && !arr) return false;
-    for (uint32_t i = 0; i < n; ++i) {
-        Part p;
-        if (!peek(arr + 8ull * i, &p.def, 8) || !p.def || !peek(p.def + 0x20, &p.hash, 4)) return false;
-        out->push_back(p);
-    }
+    if (!check() || !info.compC1E) return false;
+    constexpr int kCap = 1024;
+    std::vector<uint64_t> defs(kCap);
+    std::vector<uint32_t> hashes(kCap);
+    const int n = guardedParts(info.compC1E, defs.data(), hashes.data(), kCap);
+    if (n < 0) return false;
+    for (int i = 0; i < n; ++i) out->push_back({defs[size_t(i)], hashes[size_t(i)]});
     return true;
+}
+
+bool findItems(const uint32_t* hashes, int n, uint64_t* out) {
+    for (int k = 0; k < n; ++k) out[k] = 0;
+    return check() && guardedFindItems(hashes, n, out);
 }
 
 bool addPart(const Info& info, uint64_t def) {
@@ -175,7 +226,6 @@ bool addPart(const Info& info, uint64_t def) {
 }
 
 namespace {
-bool pointerLike(uint64_t p) { return p >= 0x10000ull && (p >> 47) == 0; }
 bool paintSlot(uint32_t s) { return s == 0xFDB508CBu || s == 0x96853611u || s == 0x5A3D8325u || s == 0x32A87BF6u; }
 uint8_t toByte(int32_t v) { return uint8_t(v < 0 ? 0 : v > 255 ? 255 : v); }
 
@@ -296,6 +346,10 @@ bool parts(const Info&, std::vector<Part>* out) {
     return false;
 }
 bool addPart(const Info&, uint64_t) { return false; }
+bool findItems(const uint32_t*, int n, uint64_t* out) {
+    for (int k = 0; k < n; ++k) out[k] = 0;
+    return false;
+}
 const std::vector<PaintItem>& paints() {
     static const std::vector<PaintItem> none;
     return none;

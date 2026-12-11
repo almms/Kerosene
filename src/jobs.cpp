@@ -19,7 +19,7 @@ std::string g_current;
 
 bool post(const char* label, std::function<void()> fn) {
     if (g_queue.size() >= 32) {
-        util::notify("Busy: %s is still running", g_current.empty() ? "a job" : g_current.c_str());
+        util::notify("Busy: %s is still running", i18n::tr(g_current.empty() ? "a job" : g_current.c_str()).c_str());
         return false;
     }
     g_queue.push_back({label ? label : "job", std::move(fn)});

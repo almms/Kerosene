@@ -226,7 +226,7 @@ void draw() {
     ui::text(num, xr, cy, big, 0xFFFFFFFF, 2);
     // Unit label sits on the number's baseline.
     ui::text(kUnitLabels[g_units], xr + W(0.008f), y + 0.0437f, 0.0135f, ui::accent2(), 0);
-    ui::text("PEAK " + inUnits(g_peak), x + W(0.012f), y + 0.062f, 0.0125f, 0xA59CBDFF, 0);
+    ui::text(util::fmt("PEAK %s", inUnits(g_peak).c_str()), x + W(0.012f), y + 0.062f, 0.0125f, 0xA59CBDFF, 0);
 }
 
 }  // namespace speedometer

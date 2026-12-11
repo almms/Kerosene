@@ -683,9 +683,12 @@ bool dress(const Ped&, const std::vector<uint32_t>& items, std::string* why) {
     if (simDress) simDress(items);
     return true;
 }
+// A ped other than the one simLook stands for (a hidden ped Kerosene makes to read a look): its look, when a test gives one.
+std::function<bool(const Ped&, std::vector<Component>*)> simLookOf;
 bool look(const Ped& p, std::vector<Component>* out, std::string* why) {
     std::vector<uint32_t> cats;
     out->clear();
+    if (simOn && simLookOf && simLookOf(p, out)) return true;
     if (!read(p, &cats, why)) return false;
     for (size_t i = 0; i < cats.size(); ++i) out->push_back({cats[i], i < simDefs.size() && simDefs[i] ? simDefs[i] : cats[i]});
     return true;

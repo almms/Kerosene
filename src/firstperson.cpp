@@ -343,7 +343,7 @@ void set(bool want) {
 
 void tick(double now) {
     loadSettings();
-    if (ui::keyPressed(ui::hotkey(ui::Hotkey::FirstPerson)) && !ui::textInputActive() && !ui::capturingKey()) set(!g_on);
+    if (ui::hotkeyPressed(ui::Hotkey::FirstPerson)) set(!g_on);
 #if defined(_WIN32) && defined(_MSC_VER)
     if (g_faulted) return;
     finishRestore(now);
@@ -407,18 +407,18 @@ void rows(ui::Menu& m) {
     std::string why;
     const bool ok = supported(&why);
     m.toggle("First Person", &g_on,
-             ok ? "The game's own first-person view, which GTA VI has but doesn't offer: your character's eyes, with the "
-                  "game's own head hiding and aiming. Off goes back to the view you had. Pauses in the freecam and Ghost "
-                  "Observer, and in vehicles unless First Person In Vehicles is on. Hotkey: see Menu Settings > Hotkeys. "
-                  "Game build 1.0.2.1 only." +
-                  std::string(ui::layer() == ui::Layer::Larp
-                      ? " larp has its own first person (F7, and its F10 menu); use one of the two: while larp's is on, "
-                        "this one can't turn it off."
+             ok ? i18n::tr("The game's own first-person view, which GTA VI has but doesn't offer: your character's eyes, with the "
+                           "game's own head hiding and aiming. Off goes back to the view you had. Pauses in the freecam and Ghost "
+                           "Observer, and in vehicles unless First Person In Vehicles is on. Hotkey: see Settings > Hotkeys. "
+                           "Game build 1.0.2.1 only.") +
+                  (ui::layer() == ui::Layer::Larp
+                      ? " " + i18n::tr("larp has its own first person (F7, and its F10 menu); use one of the two: while larp's is on, "
+                                       "this one can't turn it off.")
                       : ui::layer() == ui::Layer::Vodka
-                      ? " Vodka has its own first person (F7, and its F10 menu); use one of the two: while Vodka's is on, "
-                        "this one can't turn it off."
-                      : "")
-                : "Not available: " + why + ".",
+                      ? " " + i18n::tr("Vodka has its own first person (F7, and its F10 menu); use one of the two: while Vodka's is on, "
+                                       "this one can't turn it off.")
+                      : std::string())
+                : util::fmt("Not available: %s.", i18n::tr(why).c_str()),
              [] { const bool want = g_on; g_on = !want; set(want); });
     if (!ok) m.na();
     m.toggle("First Person In Vehicles", &g_inVehicles,

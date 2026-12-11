@@ -1,7 +1,7 @@
 # Kerosene addons
 
 An **addon** adds its own pages and options to Kerosene's menu. It's a separate `.asi` file, made by you or someone
-else, that sits next to `Kerosene.asi`; its pages show under **Addons** on the main menu, beside Kerosene's own. Addons
+else, that sits next to `Kerosene.asi`; its pages show under **Addons** on the main menu (above Settings, once an addon is loaded), beside Kerosene's own. Addons
 work in Kerosene 0.10.0 and later (addon API 1.1). The addon API, its examples and its test are by
 [NaVAWU](https://github.com/NaVAWU) ([pull request #30](https://github.com/ACDevkit/Kerosene/pull/30)).
 
@@ -23,7 +23,8 @@ This page has three parts: [using addons](#using-addons) (installing one, switch
    - Nerr: `Nerr-Windows-x64\runtime\mods` (not Nerr's `runtime\mods\Menyoo` folder)
    - Vodka: the `mods` folder beside `vodka.exe`
    - MiniXS: `%LOCALAPPDATA%\larp\mods`
-2. Start the game, or press **Insert** in game: ViceHook reloads every plugin, the new one included. (ViceHook only
+2. Start the game, or press **Insert** in game (ViceHook's reload key, unless you moved it in Kerosene's Settings > Hotkeys >
+   Reload Plugins): ViceHook reloads every plugin, the new one included. (ViceHook only
    loads plugins at those two moments, so a file copied in while the game runs waits until then.)
 3. Open the menu and go to **Addons**. Each addon is listed by name: select it to open its pages. A corner message
    (*Addon loaded: ...*) also says when one starts.
@@ -33,7 +34,7 @@ to forget its settings. Updating Kerosene (with `install.bat` or by hand) leaves
 
 ### Addon Settings
 
-**Addons > Addon Settings** has everything about addons. Your choices are saved in `Kerosene\settings.ini`.
+**Settings > Advanced > Addon Settings** has everything about addons. Your choices are saved in `Kerosene\settings.ini`.
 
 | Row | What it does |
 |---|---|
@@ -46,7 +47,7 @@ to forget its settings. Updating Kerosene (with `install.bat` or by hand) leaves
 | one row per addon | Switches it on or off. **Status** below it says *Active*, *Off*, *Faulted* (switched off after crashing), *Failed* (it refused to start) or *Gone* (its file was unloaded); **Last error** says what went wrong |
 
 An addon you switch off stays off, even after a restart, until you switch it on again. Switching it on starts it
-fresh. *Menu Settings > Turn Everything Off* tells addons to switch their effects off too.
+fresh. *Settings > Turn Everything Off* tells addons to switch their effects off too.
 
 ### If an addon doesn't show up
 
@@ -192,7 +193,7 @@ api->add_info(c, more, "Running For", "How long the addon has run.", showTime, n
 // A function that runs every frame.
 api->register_tick(c, onTick, nullptr);
 
-// Be told when the player uses Menu Settings > Turn Everything Off.
+// Be told when the player uses Settings > Turn Everything Off.
 api->subscribe(c, KEROSENE_EVENT_EFFECTS_OFF, onEffectsOff, nullptr);
 
 // Add a car to Kerosene's Vehicle Spawner: it shows under "<your addon's name>: My Cars".
@@ -311,7 +312,7 @@ this off with *Addon Settings > Save Addon Values*; then every row starts from y
 ### Vehicles, peds, scenarios, locations and themes
 
 An addon can add models to the spawner and the model changer, scenarios to the NPC Inspector, places to Locations and
-themes to *Menu Settings > Accent Color*, in two ways: files in its data folder (`mods\Kerosene\addons\<id>\`), or
+themes to *Settings > Appearance > Accent Color*, in two ways: files in its data folder (`mods\Kerosene\addons\<id>\`), or
 `add_data` and `add_location` calls. The files use the same formats as Kerosene's own:
 
 - `vehicles.txt` and `peds.txt`: `category|model name` or `category|model name|0xKEY`
@@ -319,7 +320,7 @@ themes to *Menu Settings > Accent Color*, in two ways: files in its data folder 
 - `locations.txt`: `id|x|y|z|region|district|category|flags|name|area` (the format of Kerosene's own `locations.txt`).
   Ids are prefixed with your addon id, so they can't clash; `add_location` does the same from code.
 - `themes\*.ini`: theme files as described in `themes\README.txt`, with their images next to them. They appear in
-  *Menu Settings > Accent Color* as *`<addon name>: <theme name>`*; up to 50 per addon.
+  *Settings > Appearance > Accent Color* as *`<addon name>: <theme name>`*; up to 50 per addon.
 
 Models and places appear under the category *`<addon name>: <category>`* (*Other* when there is none), so they never
 mix with Kerosene's own or replace them. Kerosene checks every added model like its own and hides the ones the game

@@ -16,8 +16,8 @@ rem   - runs the new release's own install.bat for each of those copies, so the 
 rem     them. Your settings, bookmarks, outfits, saved NPCs and themes stay (they aren't in the zip), and what it
 rem     replaces is saved in the Kerosene-backup folder, as install.bat always does;
 rem   - never installs an older version over a newer one, and changes nothing when everything is up to date.
-rem  It runs from a copy in %TEMP%\Kerosene-update (the update replaces this file) and deletes its downloads when
-rem  it's done. Nothing about you or your PC is sent anywhere: it only downloads.
+rem  Downloads go to %LOCALAPPDATA%\Kerosene\update, through curl.exe (part of Windows 10 1803 and newer, and
+rem  Windows 11), and are deleted when it's done. Nothing about you or your PC is sent anywhere: it only downloads.
 rem
 rem  Options (double-clicking needs none):
 rem    update.bat "D:\Games\larp"   only the Kerosene for this folder (the one you start the game from, or the mods
@@ -30,25 +30,12 @@ rem ============================================================================
 setlocal EnableExtensions DisableDelayedExpansion
 set "VER={VERSION}"
 if "%VER:~0,1%"=="{" set "VER=dev"
-set "UTMP=%TEMP%\Kerosene-update"
-
-rem ---- Run from a copy in %TEMP%: the update replaces this file, and Windows keeps reading a batch file from disk
-rem      while it runs it. The copy is run inside a block, which Windows has read whole before it starts.
-if /i "%~1"=="/fromtemp" goto from_temp
-if not exist "%UTMP%\" mkdir "%UTMP%" 2>nul
-if /i "%~f0"=="%UTMP%\update.bat" goto in_place
-copy /y "%~f0" "%UTMP%\update.bat" >nul 2>&1 || goto in_place
-(
-  call "%UTMP%\update.bat" /fromtemp "%~dp0." %*
-  exit /b
-)
-:in_place
+set "UTMP=%LOCALAPPDATA%\Kerosene\update"
+if not defined LOCALAPPDATA set "UTMP=%USERPROFILE%\AppData\Local\Kerosene\update"
+rem This file, and its folder. The update can replace this file while it runs (in the Kerosene folder): see
+rem :install_next and :end for how it carries on reading the same file until it's done.
+set "SELF=%~f0"
 for %%I in ("%~dp0.") do set "HERE=%%~fI"
-goto start
-:from_temp
-set "HERE=%~f2"
-shift
-shift
 
 :start
 set "YES="
@@ -80,6 +67,11 @@ set "WORK=%UTMP%\work"
 if exist "%WORK%\" rd /s /q "%WORK%" 2>nul
 mkdir "%WORK%" 2>nul
 if not exist "%WORK%\" goto no_work
+
+rem Downloads use Windows' own curl.exe.
+set "CURL=%SystemRoot%\System32\curl.exe"
+if not exist "%CURL%" set "CURL="
+if not defined CURL for %%C in (curl.exe) do set "CURL=%%~$PATH:C"
 
 rem The installer that finds Kerosene's copies: the one beside this file (in the zip), or the copy in the Kerosene
 rem folder (Kerosene\updater\install.bat, beside Kerosene\update.bat). Only one that knows /list and /which counts.
@@ -256,10 +248,16 @@ set "RC=2"
 goto end
 
 :end
-if exist "%WORK%\" rd /s /q "%WORK%" 2>nul
 if not defined NOPAUSE echo.
 if not defined NOPAUSE pause
-endlocal & exit /b %RC%
+rem Read whole before it runs: the new update.bat (if the update brought one for this file) goes in place last.
+(
+  if exist "%WORK%\update-new.bat" copy /y "%WORK%\update-new.bat" "%SELF%" >nul 2>&1
+  if exist "%WORK%\" rd /s /q "%WORK%" 2>nul
+  rd "%UTMP%" 2>nul
+  endlocal
+  exit /b %RC%
+)
 
 
 rem =================================================================================================
@@ -328,9 +326,49 @@ rem ---- The newest release with both zips and its SHA-256 list (REL_*): GitHub,
 rem Releases are listed (not just "latest", which leaves out pre-releases), and the highest version wins.
 :release
 for %%V in (VER FROM VD_URL VD_SIZE VD_NAME LARP_URL LARP_SIZE LARP_NAME SUMS_URL SUMS_SIZE SUMS_NAME) do set "REL_%%V="
-powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; try { [Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}; function K($v) { $m=[regex]::Match([string]$v,'^v?(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)(\d*))?$'); if (-not $m.Success) { return $null }; $t=$m.Groups[4].Value.ToLowerInvariant(); $r=9; if ($t -eq 'alpha') { $r=1 } elseif ($t -eq 'beta') { $r=2 } elseif ($t -eq 'rc') { $r=3 } elseif ($t) { $r=0 }; $n=0; if ($m.Groups[5].Value) { $n=[int]$m.Groups[5].Value }; '{0:D6}.{1:D6}.{2:D6}.{3}.{4:D6}' -f [int]$m.Groups[1].Value,[int]$m.Groups[2].Value,[int]$m.Groups[3].Value,$r,$n }; $feed=$env:KEROSENE_UPDATE_FEED; $src=@(@{n='GitHub';u='https://api.github.com/repos/ACDevkit/Kerosene/releases?per_page=20'},@{n='git.kerosene.gg (the mirror)';u='https://git.kerosene.gg/api/v1/repos/ACDevKit/Kerosene/releases?limit=20'}); if ($feed) { $src=@(@{n='GitHub';u=(Join-Path $feed 'github.json')},@{n='git.kerosene.gg (the mirror)';u=(Join-Path $feed 'forgejo.json')}) }; foreach ($s in $src) { try { if ($feed) { $j=(Get-Content -Raw -LiteralPath $s.u | ConvertFrom-Json) } else { $j=Invoke-RestMethod -Uri $s.u -UseBasicParsing -TimeoutSec 30 -UserAgent 'Kerosene-updater' -Headers @{Accept='application/json'} }; $best=$null; foreach ($r in @($j)) { if ($r.draft) { continue }; $v=([string]$r.tag_name) -replace '^v',''; $k=K $v; if (-not $k) { continue }; $as=@{}; foreach ($x in @($r.assets)) { if ($x.name) { $as[([string]$x.name).ToLowerInvariant()]=$x } }; $vd=$as[('kerosene-'+$v+'-victory-darner.zip').ToLowerInvariant()]; $lp=$as[('kerosene-'+$v+'-larp.zip').ToLowerInvariant()]; $sm=$as[('kerosene-'+$v+'-sha256sums.txt').ToLowerInvariant()]; if (-not ($vd -and $lp -and $sm)) { continue }; $ok=$true; foreach ($x in @($vd,$lp,$sm)) { if (-not $feed -and -not ([string]$x.browser_download_url).StartsWith('https://')) { $ok=$false } }; if (-not $ok) { continue }; if ((-not $best) -or ([string]::CompareOrdinal($k,$best.k) -gt 0)) { $best=@{k=$k;v=$v;vd=$vd;lp=$lp;sm=$sm} } }; if ($best) { 'REL_VER='+$best.v; 'REL_FROM='+$s.n; 'REL_VD_URL='+$best.vd.browser_download_url; 'REL_VD_SIZE='+$best.vd.size; 'REL_VD_NAME='+$best.vd.name; 'REL_LARP_URL='+$best.lp.browser_download_url; 'REL_LARP_SIZE='+$best.lp.size; 'REL_LARP_NAME='+$best.lp.name; 'REL_SUMS_URL='+$best.sm.browser_download_url; 'REL_SUMS_SIZE='+$best.sm.size; 'REL_SUMS_NAME='+$best.sm.name; exit 0 } } catch {} }" > "%WORK%\release.txt" 2>nul
+call :release_from GitHub "https://api.github.com/repos/ACDevkit/Kerosene/releases?per_page=20" github.json
+if defined REL_VER exit /b 0
+call :release_from "git.kerosene.gg (the mirror)" "https://git.kerosene.gg/api/v1/repos/ACDevKit/Kerosene/releases?limit=20" forgejo.json
+exit /b 0
+
+rem %1 the server's name   %2 its list of releases   %3 that list's file in KEROSENE_UPDATE_FEED (the tests)
+:release_from
+set "KS_JSON=%WORK%\releases.json"
+set "KS_FROM=%~1"
+if exist "%KS_JSON%" del /f /q "%KS_JSON%" >nul 2>&1
+if defined KEROSENE_UPDATE_FEED goto release_feed
+call :curl "%~2" "%KS_JSON%" json
+goto release_read
+:release_feed
+copy /y "%KEROSENE_UPDATE_FEED%\%~3" "%KS_JSON%" >nul 2>&1
+:release_read
+if not exist "%KS_JSON%" exit /b 0
+powershell -NoProfile -Command "function K($v) { $m=[regex]::Match([string]$v,'^v?(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)(\d*))?$'); if (-not $m.Success) { return $null }; $t=$m.Groups[4].Value.ToLowerInvariant(); $r=9; if ($t -eq 'alpha') { $r=1 } elseif ($t -eq 'beta') { $r=2 } elseif ($t -eq 'rc') { $r=3 } elseif ($t) { $r=0 }; $n=0; if ($m.Groups[5].Value) { $n=[int]$m.Groups[5].Value }; '{0:D6}.{1:D6}.{2:D6}.{3}.{4:D6}' -f [int]$m.Groups[1].Value,[int]$m.Groups[2].Value,[int]$m.Groups[3].Value,$r,$n }; $feed=$env:KEROSENE_UPDATE_FEED; try { $j=([IO.File]::ReadAllText($env:KS_JSON) | ConvertFrom-Json) } catch { exit }; $best=$null; foreach ($r in @($j)) { if ($r.draft) { continue }; $v=([string]$r.tag_name) -replace '^v',''; $k=K $v; if (-not $k) { continue }; $as=@{}; foreach ($x in @($r.assets)) { if ($x.name) { $as[([string]$x.name).ToLowerInvariant()]=$x } }; $vd=$as[('kerosene-'+$v+'-victory-darner.zip').ToLowerInvariant()]; $lp=$as[('kerosene-'+$v+'-larp.zip').ToLowerInvariant()]; $sm=$as[('kerosene-'+$v+'-sha256sums.txt').ToLowerInvariant()]; if (-not ($vd -and $lp -and $sm)) { continue }; $ok=$true; foreach ($x in @($vd,$lp,$sm)) { if (-not $feed -and -not ([string]$x.browser_download_url).StartsWith('https://')) { $ok=$false } }; if (-not $ok) { continue }; if ((-not $best) -or ([string]::CompareOrdinal($k,$best.k) -gt 0)) { $best=@{k=$k;v=$v;vd=$vd;lp=$lp;sm=$sm} } }; if ($best) { 'REL_VER='+$best.v; 'REL_FROM='+$env:KS_FROM; 'REL_VD_URL='+$best.vd.browser_download_url; 'REL_VD_SIZE='+$best.vd.size; 'REL_VD_NAME='+$best.vd.name; 'REL_LARP_URL='+$best.lp.browser_download_url; 'REL_LARP_SIZE='+$best.lp.size; 'REL_LARP_NAME='+$best.lp.name; 'REL_SUMS_URL='+$best.sm.browser_download_url; 'REL_SUMS_SIZE='+$best.sm.size; 'REL_SUMS_NAME='+$best.sm.name }" > "%WORK%\release.txt" 2>nul
 for /f "usebackq tokens=1,* delims==" %%A in (`findstr /b /l /c:"REL_" "%WORK%\release.txt"`) do set "%%A=%%B"
 exit /b 0
+
+rem ---- curl.exe: %1 an https address, %2 where to save it, %3 json for a list of releases. CURL_RC: curl's exit code --
+:curl
+set "CURL_RC=1"
+set "CURL_X="
+if not defined CURL echo    curl.exe isn't on this PC (Windows 10 1803 and newer have it). Use install.bat from the newest zip.
+if not defined CURL exit /b 1
+:curl_again
+if exist "%~2" del /f /q "%~2" >nul 2>&1
+if /i "%~3"=="json" goto curl_json
+"%CURL%" -fsSL %CURL_X% --proto =https --proto-redir =https --connect-timeout 20 --retry 2 --max-time 900 -A "Kerosene-updater" -o "%~2" "%~1" 2>"%WORK%\curl.txt"
+set "CURL_RC=%ERRORLEVEL%"
+goto curl_done
+:curl_json
+"%CURL%" -fsSL %CURL_X% --proto =https --proto-redir =https --connect-timeout 20 --retry 2 --max-time 60 -A "Kerosene-updater" -H "Accept: application/json" -o "%~2" "%~1" 2>"%WORK%\curl.txt"
+set "CURL_RC=%ERRORLEVEL%"
+:curl_done
+if "%CURL_RC%"=="0" exit /b 0
+rem 35: Windows couldn't check whether the certificate was revoked (often an antivirus or a proxy in the way). The
+rem certificate itself is still checked, and every download is checked against the release's SHA-256 list.
+if "%CURL_RC%"=="35" if not defined CURL_X set "CURL_X=--ssl-no-revoke" & goto curl_again
+if exist "%~2" del /f /q "%~2" >nul 2>&1
+exit /b 1
 
 rem ---- Ask installer %1 which copies there are (C_KIND/ZIP/ARG/MODS/VER 1..N; a copy already listed isn't added) --
 :find
@@ -402,7 +440,7 @@ if "%~1"=="-" set "CMP=new" & exit /b 0
 if "%~1"=="?" exit /b 0
 set "KS_A=%~1"
 set "KS_B=%REL_VER%"
-for /f "delims=" %%R in ('powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "function K($v) { $m=[regex]::Match([string]$v,'^v?(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)(\d*))?$'); if (-not $m.Success) { return $null }; $t=$m.Groups[4].Value.ToLowerInvariant(); $r=9; if ($t -eq 'alpha') { $r=1 } elseif ($t -eq 'beta') { $r=2 } elseif ($t -eq 'rc') { $r=3 } elseif ($t) { $r=0 }; $n=0; if ($m.Groups[5].Value) { $n=[int]$m.Groups[5].Value }; '{0:D6}.{1:D6}.{2:D6}.{3}.{4:D6}' -f [int]$m.Groups[1].Value,[int]$m.Groups[2].Value,[int]$m.Groups[3].Value,$r,$n }; $a=K $env:KS_A; $b=K $env:KS_B; if ((-not $a) -or (-not $b)) { 'older' } else { $c=[string]::CompareOrdinal($a,$b); if ($c -lt 0) { 'older' } elseif ($c -eq 0) { 'same' } else { 'newer' } }" 2^>nul') do set "CMP=%%R"
+for /f "delims=" %%R in ('powershell -NoProfile -Command "function K($v) { $m=[regex]::Match([string]$v,'^v?(\d+)\.(\d+)\.(\d+)(?:-([A-Za-z]+)(\d*))?$'); if (-not $m.Success) { return $null }; $t=$m.Groups[4].Value.ToLowerInvariant(); $r=9; if ($t -eq 'alpha') { $r=1 } elseif ($t -eq 'beta') { $r=2 } elseif ($t -eq 'rc') { $r=3 } elseif ($t) { $r=0 }; $n=0; if ($m.Groups[5].Value) { $n=[int]$m.Groups[5].Value }; '{0:D6}.{1:D6}.{2:D6}.{3}.{4:D6}' -f [int]$m.Groups[1].Value,[int]$m.Groups[2].Value,[int]$m.Groups[3].Value,$r,$n }; $a=K $env:KS_A; $b=K $env:KS_B; if ((-not $a) -or (-not $b)) { 'older' } else { $c=[string]::CompareOrdinal($a,$b); if ($c -lt 0) { 'older' } elseif ($c -eq 0) { 'same' } else { 'newer' } }" 2^>nul') do set "CMP=%%R"
 exit /b 0
 
 rem ---- What was found, and what happens to each -----------------------------------------------------------
@@ -451,7 +489,7 @@ echo    Checked: it matches the release's SHA-256.
 set "KS_ZIP=%WORK%\%KS_NAME%"
 set "KS_DIR=%WORK%\%~1"
 set "GOT="
-for /f "delims=" %%R in ('powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "function Say($t) { ([string]$t) -replace '[\x00-\x1F\x21\x22\x25\x26\x3C\x3E\x5E\x7C]',' ' }; try { if (Test-Path -LiteralPath $env:KS_DIR) { Remove-Item -LiteralPath $env:KS_DIR -Recurse -Force }; Expand-Archive -LiteralPath $env:KS_ZIP -DestinationPath $env:KS_DIR -Force; 'ok' } catch { Say ('failed: '+$_.Exception.Message) }" 2^>nul') do set "GOT=%%R"
+for /f "delims=" %%R in ('powershell -NoProfile -Command "function Say($t) { ([string]$t) -replace '[\x00-\x1F\x21\x22\x25\x26\x3C\x3E\x5E\x7C]',' ' }; try { if (Test-Path -LiteralPath $env:KS_DIR) { Remove-Item -LiteralPath $env:KS_DIR -Recurse -Force }; Expand-Archive -LiteralPath $env:KS_ZIP -DestinationPath $env:KS_DIR -Force; 'ok' } catch { Say ('failed: '+$_.Exception.Message) }" 2^>nul') do set "GOT=%%R"
 if not "%GOT%"=="ok" echo    Couldn't unpack it. %GOT%
 if not "%GOT%"=="ok" set "RC=1" & exit /b 1
 if not exist "%KS_DIR%\install.bat" goto fetch_bad
@@ -459,7 +497,7 @@ if not exist "%KS_DIR%\mods\Kerosene.asi" goto fetch_bad
 rem The zip must hold the version the release says it is.
 set "KS_ASI=%KS_DIR%\mods\Kerosene.asi"
 set "ZV="
-for /f "delims=" %%R in ('powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "function KV($a) { $t=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($a)); $m=[regex]::Match($t,'KEROSENE-VERSION:([0-9A-Za-z.+-]+):'); if ($m.Success) { return $m.Groups[1].Value }; $m=[regex]::Match($t,'\x00v(\d+\.\d+\.\d+(?:-[A-Za-z]+\d*)?)\x00'); if ($m.Success) { return $m.Groups[1].Value }; '?' }; try { KV $env:KS_ASI } catch { '?' }" 2^>nul') do set "ZV=%%R"
+for /f "delims=" %%R in ('powershell -NoProfile -Command "function KV($a) { $t=[Text.Encoding]::ASCII.GetString([IO.File]::ReadAllBytes($a)); $m=[regex]::Match($t,'KEROSENE-VERSION:([0-9A-Za-z.+-]+):'); if ($m.Success) { return $m.Groups[1].Value }; $m=[regex]::Match($t,'\x00v(\d+\.\d+\.\d+(?:-[A-Za-z]+\d*)?)\x00'); if ($m.Success) { return $m.Groups[1].Value }; '?' }; try { KV $env:KS_ASI } catch { '?' }" 2^>nul') do set "ZV=%%R"
 if /i not "%ZV%"=="%REL_VER%" echo    Its Kerosene.asi is version %ZV%, not %REL_VER%: not used.
 if /i not "%ZV%"=="%REL_VER%" set "RC=1" & exit /b 1
 if /i "%~1"=="vd" set "Z_VD=%KS_DIR%"
@@ -484,7 +522,18 @@ rem %1 where to save KS_URL (KS_SIZE: its size; KS_SUMS: the SHA-256 list to che
 :get
 set "KS_OUT=%~1"
 set "GOT="
-for /f "delims=" %%R in ('powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -Command "$ProgressPreference='SilentlyContinue'; try { [Net.ServicePointManager]::SecurityProtocol=[Net.ServicePointManager]::SecurityProtocol -bor 3072 } catch {}; function Say($t) { ([string]$t) -replace '[\x00-\x1F\x21\x22\x25\x26\x3C\x3E\x5E\x7C]',' ' }; $u=[string]$env:KS_URL; $o=$env:KS_OUT; $p=$o+'.part'; try { if (Test-Path -LiteralPath $p) { Remove-Item -LiteralPath $p -Force }; if ($u.StartsWith('https://')) { Invoke-WebRequest -Uri $u -OutFile $p -UseBasicParsing -UserAgent 'Kerosene-updater' -TimeoutSec 900 } elseif ($env:KEROSENE_UPDATE_FEED) { Copy-Item -LiteralPath $u -Destination $p -Force } else { Say ('failed: not an https address: '+$u); exit }; $len=(Get-Item -LiteralPath $p).Length; if ($env:KS_SIZE -and ([long]$env:KS_SIZE -gt 0) -and ($len -ne [long]$env:KS_SIZE)) { Remove-Item -LiteralPath $p -Force; Say ('failed: got '+$len+' bytes, the release lists '+$env:KS_SIZE+' (the download was cut short)'); exit }; if ($env:KS_SUMS) { $want=$null; foreach ($l in [IO.File]::ReadAllLines($env:KS_SUMS)) { $m=[regex]::Match($l.Trim(),'^([0-9a-fA-F]{64})\s+\*?(.+)$'); if ($m.Success -and ($m.Groups[2].Value.Trim() -eq $env:KS_NAME)) { $want=$m.Groups[1].Value.ToLowerInvariant() } }; if (-not $want) { Remove-Item -LiteralPath $p -Force; Say ('failed: '+$env:KS_NAME+' is not in the release''s SHA-256 list'); exit }; $got=(Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLowerInvariant(); if ($got -ne $want) { Remove-Item -LiteralPath $p -Force; Say 'failed: its SHA-256 does not match the release''s list (a damaged download, or not the release''s file)'; exit } }; Move-Item -LiteralPath $p -Destination $o -Force; 'ok' } catch { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue; Say ('failed: '+$_.Exception.Message) }" 2^>nul') do set "GOT=%%R"
+if exist "%KS_OUT%.part" del /f /q "%KS_OUT%.part" >nul 2>&1
+if defined KEROSENE_UPDATE_FEED goto get_feed
+call :curl "%KS_URL%" "%KS_OUT%.part"
+if "%CURL_RC%"=="0" goto get_check
+echo    Download failed: %KS_NAME%
+if exist "%WORK%\curl.txt" for /f "usebackq delims=" %%L in ("%WORK%\curl.txt") do echo    %%L
+set "RC=1"
+exit /b 1
+:get_feed
+copy /y "%KS_URL%" "%KS_OUT%.part" >nul 2>&1
+:get_check
+for /f "delims=" %%R in ('powershell -NoProfile -Command "function Say($t) { ([string]$t) -replace '[\x00-\x1F\x21\x22\x25\x26\x3C\x3E\x5E\x7C]',' ' }; $o=$env:KS_OUT; $p=$o+'.part'; try { if (-not (Test-Path -LiteralPath $p)) { Say 'failed: nothing was downloaded'; exit }; $len=(Get-Item -LiteralPath $p).Length; if ($env:KS_SIZE -and ([long]$env:KS_SIZE -gt 0) -and ($len -ne [long]$env:KS_SIZE)) { Remove-Item -LiteralPath $p -Force; Say ('failed: got '+$len+' bytes, the release lists '+$env:KS_SIZE+' (the download was cut short)'); exit }; if ($env:KS_SUMS) { $want=$null; foreach ($l in [IO.File]::ReadAllLines($env:KS_SUMS)) { $m=[regex]::Match($l.Trim(),'^([0-9a-fA-F]{64})\s+\*?(.+)$'); if ($m.Success -and ($m.Groups[2].Value.Trim() -eq $env:KS_NAME)) { $want=$m.Groups[1].Value.ToLowerInvariant() } }; if (-not $want) { Remove-Item -LiteralPath $p -Force; Say ('failed: '+$env:KS_NAME+' is not in the release''s SHA-256 list'); exit }; $got=(Get-FileHash -Algorithm SHA256 -LiteralPath $p).Hash.ToLowerInvariant(); if ($got -ne $want) { Remove-Item -LiteralPath $p -Force; Say 'failed: its SHA-256 does not match the release''s list (a damaged download, or not the release''s file)'; exit } }; Move-Item -LiteralPath $p -Destination $o -Force; 'ok' } catch { Remove-Item -LiteralPath $p -Force -ErrorAction SilentlyContinue; Say ('failed: '+$_.Exception.Message) }" 2^>nul') do set "GOT=%%R"
 if "%GOT%"=="ok" exit /b 0
 if not defined GOT set "GOT=failed: PowerShell didn't answer"
 echo    Download %GOT%
@@ -506,8 +555,16 @@ if /i "%Z%"=="any" set "ZD=%Z_LARP%"
 if /i "%Z%"=="any" if not defined ZD set "ZD=%Z_VD%"
 echo.
 echo  ---- %KN% ------------------------------------------------------------
-cmd /d /c call "%ZD%\install.bat" /y /nopause "%A%"
-set "IRC=%ERRORLEVEL%"
+rem The installer may replace this very file (when it's the Kerosene folder's update.bat), while Windows still reads
+rem it line by line. So this block, read whole before it runs, keeps the new one aside and puts this one back;
+rem :end puts the new one in place.
+(
+  copy /y "%SELF%" "%WORK%\update-running.bat" >nul 2>&1
+  cmd /d /c call "%ZD%\install.bat" /y /nopause "%A%"
+  call set "IRC=%%ERRORLEVEL%%"
+  fc /b "%SELF%" "%WORK%\update-running.bat" >nul 2>&1 || copy /y "%SELF%" "%WORK%\update-new.bat" >nul 2>&1
+  fc /b "%SELF%" "%WORK%\update-running.bat" >nul 2>&1 || copy /y "%WORK%\update-running.bat" "%SELF%" >nul 2>&1
+)
 title Kerosene updater
 rem Installed only if the copy there is now the release's, byte for byte.
 fc /b "%ZD%\mods\Kerosene.asi" "%M%\Kerosene.asi" >nul 2>&1 || set "IRC=1"

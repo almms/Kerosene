@@ -206,7 +206,8 @@ goto vd_go
 rem ---- [2] Paste the folder ------------------------------------------------------------------------------------
 :vd_paste
 echo.
-echo  Paste the folder you start the game from, then press Enter.
+echo  Drag the file you start the game with onto this window, then press Enter: darner.exe,
+echo  OceanDrive.exe, victory.exe or foxhound.exe. Or paste the folder it is in:
 echo.
 echo    darner                          the folder with darner.exe in it
 echo                                    for example: C:\Games\GTA6.Xbox.v1.0.2.1
@@ -216,11 +217,10 @@ echo                                    %DAR%\mods
 echo.
 echo  How: open the folder in File Explorer, click the address bar at the top (it shows the folder's
 echo  path), press Ctrl+C, then click in this window, press Ctrl+V (or right-click) and press Enter.
-echo  Or drag the folder (or darner.exe) onto this window and press Enter.
 echo  Nothing is changed until you press Enter. An empty line quits.
 echo.
 set "P="
-set /p "P= Folder: "
+set /p "P= File or folder: "
 if not defined P goto cancelled
 set "P=%P:"=%"
 if not defined P goto cancelled
@@ -284,6 +284,7 @@ if %NC%==1 goto larp_found_one
 goto larp_choose
 
 :larp_given
+call :file_dir WANT
 call :is_larp "%WANT%" && goto larp_go
 call :is_vodka "%WANT%" && goto larp_given_vodka
 call :is_bandaid "%WANT%" && goto larp_given_bandaid
@@ -321,6 +322,8 @@ goto larp_go
 :larp_none
 echo  Couldn't find larp's, Nerr's, Vodka's, MiniXS's or bandaid's folder by itself.
 if defined YES set "RC=1" & goto end
+echo  Easiest: open your emulator's launcher or start the game, then run install.bat again and press 1
+echo  (a running emulator is found by itself). Or show it where your game is:
 goto larp_ask
 
 :larp_choose
@@ -356,7 +359,9 @@ goto end
 
 :larp_ask
 echo.
-echo  Paste the folder you start the game from, then press Enter.
+echo  Drag the file you start the game with onto this window, then press Enter: its launcher
+echo  (vodka-launcher.exe, larp-launcher.exe, Nerr Launcher.exe), larp.exe or vodka.exe, or
+echo  series-x.cmd / play.cmd. Or paste the folder it is in:
 echo.
 echo    larp, GIMZZY's build, larp-amd   the folder with a "bin" folder and series-x.cmd
 echo                                     (play.cmd in GIMZZY's build)
@@ -367,16 +372,17 @@ echo    bandaid                          its folder (the one with series-x.cmd a
 echo.
 echo  How: open the folder in File Explorer, click the address bar at the top (it shows the folder's
 echo  path), press Ctrl+C, then click in this window, press Ctrl+V (or right-click) and press Enter.
-echo  Or drag the folder (or its .exe) onto this window and press Enter.
 echo  Nothing is changed until you press Enter. An empty line quits.
 echo.
 set "P="
-set /p "P= Folder: "
+set /p "P= File or folder: "
 if not defined P goto cancelled
 set "P=%P:"=%"
 if not defined P goto cancelled
 echo.
 call :is_minixs "%P%" && goto minixs_given
+rem A file dragged in (a launcher, larp.exe, vodka.exe, series-x.cmd, play.cmd): the folder it is in.
+call :file_dir P
 call :is_larp "%P%" && goto larp_go
 call :is_vodka "%P%" && goto larp_given_vodka
 call :is_bandaid "%P%" && goto larp_given_bandaid
@@ -717,11 +723,14 @@ echo.
 echo    [1] Find my game for me   (recommended)
 echo        Looks for your emulator on this PC, shows you what it found and asks before
 echo        installing.
+if exist "%SRC%\bin\xinput1_4.dll" echo        Not found? Open your emulator's launcher or start the game, then run this again and
+if exist "%SRC%\bin\xinput1_4.dll" echo        press 1: an emulator that is running is found by itself.
 echo.
-echo    [2] I'll paste the folder
-echo        You paste the folder you start the game from (the one with its .exe), and Kerosene
-echo        goes where that emulator loads mods from. Use this if [1] can't find your game or
-echo        finds the wrong one.
+echo    [2] I'll show you where my game is
+echo        Drag the file you start the game with onto this window and press Enter: its launcher,
+echo        its .exe, or series-x.cmd / play.cmd. Or paste the folder it is in. Kerosene then goes
+echo        where that emulator loads mods from. Use this if [1] can't find your game or finds the
+echo        wrong one.
 echo.
 echo    [Q] Quit
 echo.
@@ -825,7 +834,7 @@ if "%RC%"=="1" exit /b 1
 :nerr_notes
 echo    Nerr: Kerosene is in its runtime folder. Start the game from Nerr Launcher as usual.
 echo    In game, open the menu with F5 (Nerr keeps F1 to F4 for its panels, F7 for Menyoo, F9 for the mouse).
-echo    Ghost Observer is on Home there; change keys in Kerosene's Menu Settings, Hotkeys.
+echo    Ghost Observer is on Home there; change keys in Kerosene's Settings, Hotkeys.
 if /i "%SRC%"=="%NROOT%" echo    You extracted the zip into Nerr's own folder: the bin and mods folders it made there aren't used.
 set "NM="
 findstr /r /i /c:"^ *load_mods *= *on" /c:"^ *load_mods *= *1" /c:"^ *load_mods *= *true" "%R%\options.ini" >nul 2>&1 && set "NM=1"
@@ -1173,10 +1182,23 @@ set /a NC+=1
 set "CAND%NC%=%NEW%"
 exit /b 0
 
-rem ---- larp running now? Its path names its folder. ------------------------------------------------
+rem ---- %1 names a variable holding a path: a file (a launcher, an .exe, a .cmd dragged in) becomes the folder it is
+rem      in; a folder or anything else stays as it is. ------------------------------------------------------------
+:file_dir
+call set "FD=%%%~1%%"
+if not defined FD exit /b 0
+if not exist "%FD%" exit /b 0
+if exist "%FD%\" exit /b 0
+for %%I in ("%FD%") do set "FD=%%~dpI"
+if "%FD:~-1%"=="\" set "FD=%FD:~0,-1%"
+set "%~1=%FD%"
+exit /b 0
+
+rem ---- larp, a larp launcher (larp-dilih's larp-launcher.exe) or Nerr's launcher running now? Its path names its
+rem      folder. ---------------------------------------------------------------------------------------------------
 :larp_running
 if defined KEROSENE_LARP_SEARCH exit /b 0
-for /f "delims=" %%P in ('powershell -NoProfile -NonInteractive -Command "(Get-Process -Name 'larp*','bandaid*' -ErrorAction SilentlyContinue).Path" 2^>nul') do call :larp_running_one "%%P"
+for /f "delims=" %%P in ('powershell -NoProfile -NonInteractive -Command "(Get-Process -Name 'larp*','bandaid*','Nerr*' -ErrorAction SilentlyContinue).Path" 2^>nul') do call :larp_running_one "%%P"
 exit /b 0
 :larp_running_one
 call :is_larp "%~dp1." && call :add_larp && exit /b 0

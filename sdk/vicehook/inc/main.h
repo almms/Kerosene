@@ -34,7 +34,8 @@ VH_API BOOL nativeExists(uint64_t id);
 
 // ---- Keyboard and pad -----------------------------------------------------
 // Called on the script thread for each key transition while the game window
-// has focus. Same signature as Script Hook V's KeyboardHandler. Pad buttons
+// has focus (pad buttons also while it's in plain view: see gameInView). Same
+// signature as Script Hook V's KeyboardHandler. Pad buttons
 // (see getPadState: XInput, and SDL 3 under larp) arrive here too, as VK_GAMEPAD_A ... VK_GAMEPAD_VIEW
 // (winuser.h): A B X Y, the shoulders, the triggers, the d-pad, Menu and View.
 // No keys reach plugins while ViceHook's console is open.
@@ -63,6 +64,23 @@ typedef struct VhPad {
     SHORT thumbLX, thumbLY, thumbRX, thumbRY;
 } VhPad;
 VH_API BOOL getPadState(VhPad* out);
+// TRUE while a window of the game's process is in front, or another program is in front (Discord on a second
+// monitor) but the game is in plain view: nothing of another program covers it. Pads reach keyboardHandler then
+// too, and the overlay stays on the game; keyboard keys only with the game in front. Newer than ViceHook 0.3.2: look
+// it up with GetProcAddress(GetModuleHandleW(L"ViceHook.dll"), "gameInView").
+VH_API BOOL gameInView();
+// ViceHook's own keys (0.3.3): VH_KEY_CONSOLE (` unless changed) opens the console, VH_KEY_RELOAD (Insert unless
+// changed) reloads every plugin. Their presses never reach keyboardHandler. getHookKey: the key's virtual-key code, 0
+// for none, -1 for an unknown `which`. setHookKey: vk 0 takes the key away; saved in ViceHook.ini beside ViceHook.dll
+// ([keys] console_key, reload_key), so it holds from the next start's first frame too. FALSE for a mouse or pad
+// button, or the other one's key. requestPluginReload: the plugins reload after this frame's scripts (the calling
+// plugin too). Newer than ViceHook 0.3.2: look them up with GetProcAddress(GetModuleHandleW(L"ViceHook.dll"), ...).
+#define VH_KEY_CONSOLE 0
+#define VH_KEY_RELOAD 1
+#define VH_KEY_COUNT 2
+VH_API int getHookKey(int which);
+VH_API BOOL setHookKey(int which, int vk);
+VH_API void requestPluginReload();
 
 // ---- Overlay drawing ------------------------------------------------------
 // GTA VI has no script drawing natives, so ViceHook draws a 2D overlay on top

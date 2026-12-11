@@ -82,10 +82,12 @@ struct Held {
     Ped ped;
     int index;
     double readyAt;   // simulator: when its files are in
+    uint64_t donor;   // simulator: another model's look (Wear Their Look), 0 the ped's own
 };
 
 // The ped's object, its model (number and record, checked against each other) and the hash its looks are filed under.
-struct Target { uint64_t ped = 0, record = 0; uint32_t number = 0, filed = 0; };
+// self: the record of the ped's own model (the same as record, except for another model's look: Wear Their Look, 0.11.0).
+struct Target { uint64_t ped = 0, record = 0, self = 0; uint32_t number = 0, filed = 0; };
 
 // The looks of a model, read once (the look table doesn't change while the game runs).
 struct Known { uint32_t number = 0, filed = 0; std::vector<uint32_t> ids; };
@@ -237,6 +239,20 @@ Result gameTarget(const Ped& p, Target* t, std::string* why) {
     if (r < 0) { if (why) *why = "the game's model lookup faulted (switched off for this session)"; util::log("looks: model lookup faulted; switched off"); return Result::Faulted; }
     if (!r || !info || t->record != info) { if (why) *why = "its model isn't one the game can read the looks of"; return Result::NoLooks; }
     if (readable(t->record + kFiledOff, 4)) memcpy(&t->filed, reinterpret_cast<const void*>(t->record + kFiledOff), 4);
+    t->self = info;
+    return Result::Done;
+}
+// Wear Their Look (0.11.0): the ped p, and the looks of another model (`donor`). The look is built for the donor's model
+// and put on p by the same whole-look dressing, the way the Protagonist Swap Mod dresses a lead in another character's look.
+Result gameTargetFor(const Ped& p, uint64_t donor, Target* t, std::string* why) {
+    t->ped = guardedResolve(p.a, p.b);
+    if (!t->ped) { if (why) *why = g_faulted ? "fault reading the ped (switched off)" : "the game has no ped there"; return g_faulted ? Result::Faulted : Result::NoPed; }
+    t->self = modelInfo(t->ped);
+    if (!t->self) { if (why) *why = "the ped's model can't be read"; return Result::NoPed; }
+    const int r = guardedModel(donor, &t->number, &t->record);
+    if (r < 0) { if (why) *why = "the game's model lookup faulted (switched off for this session)"; util::log("looks: model lookup faulted; switched off"); return Result::Faulted; }
+    if (!r) { if (why) *why = "that model isn't loaded in the game's model list"; return Result::NoLooks; }
+    if (readable(t->record + kFiledOff, 4)) memcpy(&t->filed, reinterpret_cast<const void*>(t->record + kFiledOff), 4);
     return Result::Done;
 }
 int gameKey(const Target& t, int index, uint8_t* key16) { return guardedLook(t.number, uint32_t(index), key16); }
@@ -253,7 +269,7 @@ int gameResident(const Held& h) { return guardedResident(h.key); }
 int gamePed(const Ped& p, const Target& t, uint64_t* ped) {
     *ped = guardedResolve(p.a, p.b);
     if (g_faulted) return -1;
-    return *ped && modelInfo(*ped) == t.record ? 1 : 0;
+    return *ped && modelInfo(*ped) == t.self ? 1 : 0;
 }
 int gameDress(uint64_t ped, const Held& h) { return guardedDress(ped, h.key); }
 }  // namespace
@@ -265,6 +281,7 @@ double simLoadSeconds = 0.3;                    // how long a look's files take 
 int simRefuseAsks = 0;                          // the next asks for the files the game turns away
 int simRefusals = 0;                            // the next dress calls the game says not yet to, with the files in
 int simDresses = 0, simAsks = 0, simDressCalls = 0;
+uint64_t simLastDonor = 0;  // the model whose look the last dressing put on (0: the ped's own)
 std::function<void(const Ped&, int)> simDress;  // what putting look N on does to the ped's look
 namespace {
 bool gameCheck(std::string* why) {
@@ -278,6 +295,16 @@ Result gameTarget(const Ped& p, Target* t, std::string*) {
     t->number = 1;
     const auto it = simLooks.find(t->record);
     t->filed = it != simLooks.end() && it->second > 0 ? 0xF11ED000u : 0;
+    t->self = t->record;
+    return Result::Done;
+}
+Result gameTargetFor(const Ped& p, uint64_t donor, Target* t, std::string*) {
+    t->ped = p.a;
+    t->self = game::modelOf(p);
+    t->record = donor;
+    t->number = 2;
+    const auto it = simLooks.find(donor);
+    t->filed = it != simLooks.end() && it->second > 0 ? 0xF11ED000u ^ uint32_t(donor) : 0;
     return Result::Done;
 }
 int gameKey(const Target& t, int index, uint8_t* key16) {
@@ -298,13 +325,14 @@ int gameRequest(Held& h, std::string* why) {
 int gameResident(const Held& h) { return h.readyAt > 0 && util::now() >= h.readyAt ? 1 : 0; }
 int gamePed(const Ped& p, const Target& t, uint64_t* ped) {
     *ped = p.a;
-    return game::exists(p) && game::modelOf(p) == t.record ? 1 : 0;
+    return game::exists(p) && game::modelOf(p) == t.self ? 1 : 0;
 }
 int gameDress(uint64_t, const Held& h) {
     ++simDressCalls;
     if (h.readyAt <= 0 || util::now() < h.readyAt) return 2;
     if (simRefusals > 0) { --simRefusals; return 0; }
     ++simDresses;
+    simLastDonor = h.donor;
     if (simDress) simDress(h.ped, h.index);
     return 1;
 }
@@ -393,10 +421,35 @@ int count(const Ped& p, std::string* why) {
     return list(p, &v, why) ? int(v.size()) : -1;
 }
 
+namespace {
+Result wearTarget(const Ped& p, const Target& t, uint64_t donor, int index, std::string* why);
+}
 Result wear(const Ped& p, int index, std::string* why) {
     Target t;
     const Result r = target(p, &t, why);
     if (r != Result::Done) return r;
+    return wearTarget(p, t, 0, index, why);
+}
+// Wear Their Look (0.11.0): look `index` of another model on p (Jason or Lucia), who stays who they are.
+Result wearFrom(const Ped& p, uint64_t donor, int index, std::string* why) {
+    if (!gameCheck(why)) return g_faulted ? Result::Faulted : Result::Unsupported;
+    if (!game::exists(p)) { if (why) *why = "no ped"; return Result::NoPed; }
+    Target t;
+    const Result r = gameTargetFor(p, donor, &t, why);
+    if (r != Result::Done) return r;
+    return wearTarget(p, t, donor, index, why);
+}
+int countOf(const Ped& p, uint64_t donor, std::string* why) {
+    if (!gameCheck(why) || !game::exists(p)) return -1;
+    Target t;
+    const Result r = gameTargetFor(p, donor, &t, why);
+    if (r == Result::NoLooks) return 0;
+    if (r != Result::Done) return -1;
+    std::vector<uint32_t> v;
+    return ids(t, &v, why) ? int(v.size()) : -1;
+}
+namespace {
+Result wearTarget(const Ped& p, const Target& t, uint64_t donor, int index, std::string* why) {
     std::vector<uint32_t> known;
     if (!ids(t, &known, why)) return Result::NotLoaded;
     if (known.empty()) { if (why) *why = "this model has no looks of its own"; return Result::NoLooks; }
@@ -407,6 +460,7 @@ Result wear(const Ped& p, int index, std::string* why) {
     Held h{};
     h.ped = p;
     h.index = index;
+    h.donor = donor;
     const uint32_t id = known[size_t(index)];
 
     // The look's key. Reading it can fault the first time after a model change and work a moment later (the PR's
@@ -495,5 +549,7 @@ Result wear(const Ped& p, int index, std::string* why) {
     if (why) *why = "the game didn't take it (the ped may be too far away to change)";
     return Result::Refused;
 }
+
+}  // namespace
 
 }  // namespace looks

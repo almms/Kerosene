@@ -282,32 +282,32 @@ void reset() {
     weather::reset();
 }
 
-int buildWorld() {
+// 0.11.0: World holds Time & Weather (on the main menu before), and its own rows are grouped: Clear Area with its
+// settings on one page, the population on another (their remembered values stay under "world").
+int buildWorld(int timeM) {
     int id = ui::create("World", "world");
-    ui::get(id)
-        .list("Clear Radius", &g_clearR, names(kClearNames), "How far around you Clear Area and Keep Area Clear reach.")
-        .list("Clear What", &g_clearWhat, names(kClearWhatNames),
-              "Everything: peds, vehicles, and (with Experimental Options on) the game's own area clear for fires, "
-              "projectiles and debris. Peds: people only. Vehicles: vehicles and the people in them.")
+    const int clearM = ui::create("Clear Area", "world_clear");
+    const int popM = ui::create("Traffic & Peds", "world_population");
+    ui::get(clearM).rememberAs = "world";
+    ui::get(popM).rememberAs = "world";
+    ui::get(clearM)
         .action("Clear Area",
                 "Removes the peds and vehicles around you, also the ones you spawned with Kerosene. Keeps you, your "
                 "bodyguards, anyone riding with you and your current and last vehicle. The notification says how many "
                 "went. New ones keep arriving: set the densities to None to keep it empty.",
                 [] { clearNow(); })
+        .list("Clear Radius", &g_clearR, names(kClearNames), "How far around you Clear Area and Keep Area Clear reach.")
+        .list("Clear What", &g_clearWhat, names(kClearWhatNames),
+              "Everything: peds, vehicles, and (with Experimental Options on) the game's own area clear for fires, "
+              "projectiles and debris. Peds: people only. Vehicles: vehicles and the people in them.")
+        .toggle("Keep Area Clear", &g_keepClear,
+                "Clears the area again every 1.5 s while you move (same radius and keeps as Clear Area), silently.")
+        .noSave()  // it keeps deleting the people and cars around you: never on by itself at a start (Remember Options)
         .toggle("Spare Story Missions", &g_spareMission,
                 "Leaves a story mission's own characters and vehicles alone, so Clear Area can't break a mission. If "
                 "Clear Area keeps everything, switch this off (and tell us: ViceHook.log has a 'world: clear' line).")
-        .exp()
-        .toggle("Keep Area Clear", &g_keepClear,
-                "Clears the area again every 1.5 s while you move (same radius and keeps as Clear Area), silently.")
-        .toggle("Freeze Traffic & Peds", &g_freeze,
-                "Freezes every ped and vehicle around you (rescanned every second, 80 m). Switching it off unfreezes them all. "
-                "Not your bodyguards or anyone in your vehicle.",
-                [] { if (!g_freeze) unfreezeAll(); })
-        .toggle("Riot Mode", &g_riot,
-                "Arms the peds around you and sets them on each other (not your bodyguards). Off: they calm down (tasks cleared).",
-                [] { if (!g_riot) stopRiot(); })
-        .toggle("Riot Includes You", &g_riotPlayer, "Rioters may target you too.")
+        .exp();
+    ui::get(popM)
         .list("Traffic Density", &g_traffic, names(kDensityNames),
               "How many new cars the game creates (moving and parked), held every frame. Cars already there stay: use "
               "Clear Area. Above Normal the game may cap it.")
@@ -321,7 +321,21 @@ int buildWorld() {
         .toggle("No Random Police", &g_noCops,
                 "No ambient police are created (patrols). Police sent after a wanted level still come.",
                 [] { PED::SET_CREATE_RANDOM_COPS(g_noCops ? FALSE : TRUE); })
-        .exp()
+        .exp();
+    ui::get(id)
+        .link("Time & Weather", timeM, "Slow motion, the time of day, every weather type of the game, rain, wind and snow.")
+        .link("Clear Area", clearM, "Remove the peds and vehicles around you, how far and which, or keep the area clear.")
+        .toggle("Freeze Traffic & Peds", &g_freeze,
+                "Freezes every ped and vehicle around you (rescanned every second, 80 m). Switching it off unfreezes them all. "
+                "Not your bodyguards or anyone in your vehicle.",
+                [] { if (!g_freeze) unfreezeAll(); })
+        .noSave()  // Freeze Traffic and Riot Mode never start by themselves (Remember Options)
+        .toggle("Riot Mode", &g_riot,
+                "Arms the peds around you and sets them on each other (not your bodyguards). Off: they calm down (tasks cleared).",
+                [] { if (!g_riot) stopRiot(); })
+        .noSave()
+        .toggle("Riot Includes You", &g_riotPlayer, "Rioters may target you too.")
+        .link("Traffic & Peds", popM, "How many cars and people the game creates, peds fleeing from you, no random police.")
         .list("Gravity", &g_gravity, names(kGravity), "World gravity level. Turn Everything Off sets it back to Normal.",
               [] { MISC::SET_GRAVITY_LEVEL(g_gravity); })
         .exp()
@@ -354,15 +368,20 @@ int buildTime() {
     int id = ui::create("Time & Weather", "time_weather");
     ui::get(id)
         .list("Slow Motion Preset", &g_speedPreset, names(kSpeedNames), "Game speed presets.", [] { g_speed = kSpeeds[g_speedPreset]; })
+        .noSave()  // the game speed and the clock always start as the game has them (Remember Options)
         .real("Game Speed", &g_speed, 0.1f, 1.0f, 0.05f, "%.2fx", "Fine control of game speed (MISC::SET_TIME_SCALE, held every frame).")
+        .noSave()
         .integer("Time of Day", &g_hour, 0, 23, 1, "%02d:00", "Scrub the clock: the game follows as you scroll.",
                  [] { CLOCK::SET_CLOCK_TIME(g_hour, g_minute, 0, FALSE); })
+        .noSave()
         .integer("Minute", &g_minute, 0, 55, 5, ":%02d", "Fine-tune the minute.", [] { CLOCK::SET_CLOCK_TIME(g_hour, g_minute, 0, FALSE); })
+        .noSave()
         .action("Morning 07:00", "", [] { g_hour = 7; g_minute = 0; CLOCK::SET_CLOCK_TIME(7, 0, 0, FALSE); })
         .action("Noon 12:00", "", [] { g_hour = 12; g_minute = 0; CLOCK::SET_CLOCK_TIME(12, 0, 0, FALSE); })
         .action("Sunset 19:00", "", [] { g_hour = 19; g_minute = 0; CLOCK::SET_CLOCK_TIME(19, 0, 0, FALSE); })
         .action("Midnight 00:00", "", [] { g_hour = 0; g_minute = 0; CLOCK::SET_CLOCK_TIME(0, 0, 0, FALSE); })
-        .toggle("Freeze Clock", &g_clockFrozen, "Stops time from passing.", [] { CLOCK::PAUSE_CLOCK(g_clockFrozen ? TRUE : FALSE, FALSE); });
+        .toggle("Freeze Clock", &g_clockFrozen, "Stops time from passing.", [] { CLOCK::PAUSE_CLOCK(g_clockFrozen ? TRUE : FALSE, FALSE); })
+        .noSave();
     weather::addItems(id);
     return id;
 }

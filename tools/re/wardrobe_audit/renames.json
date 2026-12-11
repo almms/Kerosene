@@ -1,0 +1,4214 @@
+{
+ "009AF4D0": {
+  "name": "Flower",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Flower"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "012EB1E9": {
+  "name": "Sakura Branch",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Sakura Branch"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "023CB8C1": {
+  "name": "Lips",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Lips"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "02A95F3B": {
+  "name": "Rose",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Rose"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "03025214": {
+  "name": "Sailor Knot",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Sailor Knot"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0356053F": {
+  "name": "Mocha Gel",
+  "variant": "Short",
+  "was": [
+   "Mocha Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "037E300B": {
+  "name": "Feather",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Feather"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "03FC7FC1": {
+  "name": "Body Armor",
+  "variant": "Earthy Green #2",
+  "was": [
+   "Body Armor",
+   "Earthy Green"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "04DB3EFD": {
+  "name": "Flames",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Flames"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "05D775B1": {
+  "name": "Sad Jester",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Sad Jester"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0703E410": {
+  "name": "Leaves",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Leaves"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "075EB3A2": {
+  "name": "Martini",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Martini"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "07D29494": {
+  "name": "Anchor",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Anchor"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "08683747": {
+  "name": "Cherries",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Cherries"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "08CE2FD9": {
+  "name": "Brown Tortoiseshell",
+  "variant": "Short",
+  "was": [
+   "Brown Tortoiseshell",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "092396E0": {
+  "name": "Snake",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0925823D": {
+  "name": "Rose",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Rose"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0C4CE88B": {
+  "name": "Black Stars",
+  "variant": "Short",
+  "was": [
+   "Black Stars",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "0D7D648C": {
+  "name": "Lotus",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Lotus"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0E5568F5": {
+  "name": "Cherub",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Cherub"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0EA92D24": {
+  "name": "Skull & Crossbones",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Skull & Crossbones"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "0F85E4FE": {
+  "name": "Silver Stars",
+  "variant": "Long",
+  "was": [
+   "Silver Stars",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "1102753A": {
+  "name": "Winged Skull",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Winged Skull"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "11071BA2": {
+  "name": "Sin Miedo",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Sin Miedo"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "11CF6789": {
+  "name": "Abstract Silver",
+  "variant": "Long",
+  "was": [
+   "Abstract Silver",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "131916E3": {
+  "name": "Pink & Gold Paisley",
+  "variant": "Long",
+  "was": [
+   "Pink & Gold Paisley",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "14491965": {
+  "name": "Seahorse",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Seahorse"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1537F67F": {
+  "name": "Sailor Knot",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Sailor Knot"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "166A4846": {
+  "name": "White Tiger French Tips",
+  "variant": "Long",
+  "was": [
+   "White Tiger French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "1681DC8F": {
+  "name": "Sakura Branch",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Sakura Branch"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "16977595": {
+  "name": "Gentleman Skull",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Gentleman Skull"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "16AA589B": {
+  "name": "Reaper Head",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Reaper Head"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1828048E": {
+  "name": "Skull & Crossbones",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Skull & Crossbones"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "19393658": {
+  "name": "Dagger Through Hearts",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Dagger Through Hearts"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1AA9A667": {
+  "name": "Eris Basics Windbreaker",
+  "variant": "White & Black #2",
+  "was": [
+   "Eris Basics Windbreaker",
+   "White & Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "1AE720C5": {
+  "name": "Spider Web",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Spider Web"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1AF9A087": {
+  "name": "Scorpion",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Scorpion"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1B4B89D4": {
+  "name": "Patriot Beer",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Patriot Beer"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1CA9B704": {
+  "name": "Brown Tortoiseshell",
+  "variant": "Long",
+  "was": [
+   "Brown Tortoiseshell",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "1D0AC77C": {
+  "name": "Eagle",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Eagle"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1E1DC398": {
+  "name": "Dotted Fan",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Dotted Fan"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "1E61AB1C": {
+  "name": "Angel Wings",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Angel Wings"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "20989039": {
+  "name": "Swallow",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Swallow"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "213FF7C6": {
+  "name": "Flames",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Flames"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "217152B4": {
+  "name": "Skull & Crossbones",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Skull & Crossbones"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "226E8A8F": {
+  "name": "Palm Tree",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Palm Tree"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "22CC56F4": {
+  "name": "Black Stars",
+  "variant": "Long",
+  "was": [
+   "Black Stars",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "22F3EC5E": {
+  "name": "Cherries",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Cherries"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "230011E1": {
+  "name": "Gorilla",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Gorilla"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "24F54586": {
+  "name": "Reaper & Raven",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Reaper & Raven"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "26738173": {
+  "name": "Parrot",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Parrot"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "27297D1B": {
+  "name": "French Manicure",
+  "variant": "Long",
+  "was": [
+   "French Manicure",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "2780D3FA": {
+  "name": "Cobra",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Cobra"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "27CFCA85": {
+  "name": "Stars",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Stars"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "28191972": {
+  "name": "Bulldog",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Bulldog"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "285EF9CC": {
+  "name": "Feather",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Feather"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "28B99765": {
+  "name": "Ombré Blue & Clouds",
+  "variant": "Long",
+  "was": [
+   "Ombré Blue & Clouds",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "29EA2812": {
+  "name": "Skull & Crossbones",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Skull & Crossbones"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2A323994": {
+  "name": "Tribal Butterfly",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Tribal Butterfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2A434C52": {
+  "name": "Body Armor",
+  "variant": "Black #2",
+  "was": [
+   "Body Armor",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "2AA95170": {
+  "name": "Man's Ruin",
+  "variant": "#2",
+  "was": [
+   "Man's Ruin",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "2AFBB0EB": {
+  "name": "Black & White Moons",
+  "variant": "Short",
+  "was": [
+   "Black & White Moons",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "2B05E43E": {
+  "name": "Celestial",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Celestial"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2B57BBA7": {
+  "name": "Mother's Nature",
+  "variant": "#2",
+  "was": [
+   "Mother's Nature",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "2CB625BA": {
+  "name": "Cherub",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Cherub"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2D1E7D52": {
+  "name": "Butterfly",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Butterfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2D6D4FCC": {
+  "name": "Twin Tigers",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Twin Tigers"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2DCA0E79": {
+  "name": "Tiger",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Tiger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2DE7915B": {
+  "name": "Scorpion",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Scorpion"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2E594B0B": {
+  "name": "Angel Wings",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Angel Wings"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2EEC8A83": {
+  "name": "Four Suits",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Four Suits"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "2FDC6715": {
+  "name": "Dotted Fan",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Dotted Fan"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3096BC7C": {
+  "name": "Gold French Tips",
+  "variant": "Long",
+  "was": [
+   "Gold French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "30A99802": {
+  "name": "Red Heart French Tips",
+  "variant": "Short",
+  "was": [
+   "Red Heart French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "318C5A7D": {
+  "name": "Irezumi Waves",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Irezumi Waves"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3253F479": {
+  "name": "Skull & Crossbones",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Skull & Crossbones"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "32EFE17B": {
+  "name": "Reaper & Raven",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Reaper & Raven"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "331E200D": {
+  "name": "Wreath",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Wreath"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "34058D07": {
+  "name": "Martini",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Martini"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "34E9BB0D": {
+  "name": "Jet Black",
+  "variant": "#2",
+  "was": [
+   "Jet Black",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "34F8BFDE": {
+  "name": "Do It Anyway",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Do It Anyway"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "355FEEA5": {
+  "name": "Dagger Through Hearts",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Dagger Through Hearts"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "35ABC64B": {
+  "name": "Earthy Mix 'N' Match",
+  "variant": "Short",
+  "was": [
+   "Earthy Mix 'N' Match",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "35FD3442": {
+  "name": "Crane",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Crane"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "36A492F0": {
+  "name": "Snake",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "36B1C3B5": {
+  "name": "Ornate Symbol",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Ornate Symbol"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "36D983ED": {
+  "name": "Scythe",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Scythe"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "36F433DA": {
+  "name": "Kitsch Illustration",
+  "variant": "Long",
+  "was": [
+   "Kitsch Illustration",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "388B7CBB": {
+  "name": "Donut Glaze & Strawberries",
+  "variant": "Short",
+  "was": [
+   "Donut Glaze & Strawberries",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "39FE6C0D": {
+  "name": "Iridescent White",
+  "variant": "Short",
+  "was": [
+   "Iridescent White",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "3A7A2F01": {
+  "name": "Vivid Copper Brown",
+  "variant": "#2",
+  "was": [
+   "Vivid Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "3A818339": {
+  "name": "Celestial",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Celestial"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3AE6F9CF": {
+  "name": "Cherry Red Gel",
+  "variant": "Short",
+  "was": [
+   "Cherry Red Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "3B22EB37": {
+  "name": "Twin Tigers",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Twin Tigers"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3B72C2F0": {
+  "name": "Sailor Knot",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Sailor Knot"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3B95C06B": {
+  "name": "Bulldog",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Bulldog"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3C18CB66": {
+  "name": "Winged Skull",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Winged Skull"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3C67F4ED": {
+  "name": "Man's Ruin",
+  "variant": "#3",
+  "was": [
+   "Man's Ruin",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "3E49CB9B": {
+  "name": "Swallow",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Swallow"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3E4FE578": {
+  "name": "Milk Gel",
+  "variant": "Long",
+  "was": [
+   "Milk Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "3F335B1B": {
+  "name": "Flaming 8-Ball",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Flaming 8-Ball"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "3F365C26": {
+  "name": "Spider",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Spider"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "40117C3E": {
+  "name": "Chrome Fawn",
+  "variant": "Long",
+  "was": [
+   "Chrome Fawn",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "4024532F": {
+  "name": "Barbed Wire",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Barbed Wire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "4096EF86": {
+  "name": "Angel Wings",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Angel Wings"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "40CB2E40": {
+  "name": "Four Suits",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Four Suits"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "416ACA84": {
+  "name": "Ash Blonde",
+  "variant": "#2",
+  "was": [
+   "Ash Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "4185261F": {
+  "name": "Butterfly",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Butterfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "41E384C0": {
+  "name": "Henley T-Shirt",
+  "variant": "White #2",
+  "was": [
+   "Henley T-Shirt",
+   "White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "427802A4": {
+  "name": "Milk Sessanta Nove Knuckle",
+  "variant": "Long",
+  "was": [
+   "Milk Sessanta Nove Knuckle",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "4314CA46": {
+  "name": "Novak Laurent Argonaut",
+  "variant": "Steel & Gray",
+  "was": [
+   "Novak Laurent Argonaut",
+   null
+  ],
+  "why": "colour/variant label resolves in text_en_all.json"
+ },
+ "438EFE82": {
+  "name": "Irezumi Waves",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Irezumi Waves"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "440392AE": {
+  "name": "Flaming Dice",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Flaming Dice"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "443CD0C1": {
+  "name": "Crane",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Crane"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "444BC268": {
+  "name": "Wreath",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Wreath"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "44FC2032": {
+  "name": "Scythe",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Scythe"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "458F434E": {
+  "name": "Intense Light Blonde",
+  "variant": "#2",
+  "was": [
+   "Intense Light Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "45B9173D": {
+  "name": "Pale Blue Mix 'n' Match",
+  "variant": "Short",
+  "was": [
+   "Pale Blue Mix 'n' Match",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "45D17A9B": {
+  "name": "Copper Brown",
+  "variant": "#2",
+  "was": [
+   "Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "47216470": {
+  "name": "Butterfly Dagger",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Butterfly Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "47F299D2": {
+  "name": "Eagle & Snake",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Eagle & Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "47F36638": {
+  "name": "Ornate Symbol",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Ornate Symbol"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "482AEB49": {
+  "name": "White & Black Ornamental Dots",
+  "variant": "Short",
+  "was": [
+   "White & Black Ornamental Dots",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "487E402D": {
+  "name": "Bow",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Bow"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "499917F1": {
+  "name": "Siren",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Siren"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "4A020D97": {
+  "name": "Sin Miedo",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Sin Miedo"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "4A2EC742": {
+  "name": "Tiger",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Tiger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "4B104AAC": {
+  "name": "Parrot",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Parrot"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "4BFEE705": {
+  "name": "Swallow",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Swallow"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "4CD5987F": {
+  "name": "Black & Silver Snakeskin",
+  "variant": "Long",
+  "was": [
+   "Black & Silver Snakeskin",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "4E39964C": {
+  "name": "Chrysanthemum",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Chrysanthemum"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "50266205": {
+  "name": "Liberty City Swingers Jacket",
+  "variant": "Navy Zipped #2",
+  "was": [
+   "Liberty City Swingers Jacket",
+   "Navy Zipped"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "515B6E97": {
+  "name": "Gorilla",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Gorilla"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "516A5860": {
+  "name": "Scorpion",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Scorpion"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "517FFFB4": {
+  "name": "Flaming 8-Ball",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Flaming 8-Ball"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5255F792": {
+  "name": "Barbed Wire",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Barbed Wire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "52E0C3A4": {
+  "name": "Dragonfly",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Dragonfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "535F0BED": {
+  "name": "Tribal Butterfly",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Tribal Butterfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "539303B2": {
+  "name": "Flaming 8-Ball",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Flaming 8-Ball"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5632912E": {
+  "name": "Nautical Star",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Nautical Star"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5645D187": {
+  "name": "Martini",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Martini"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "56557E79": {
+  "name": "Bigness Shorts",
+  "variant": "Cinnamon Gothic Script #2",
+  "was": [
+   "Bigness Shorts",
+   "Cinnamon Gothic Script"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "566D7928": {
+  "name": "Cherub",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Cherub"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "57A81E4C": {
+  "name": "Vivid Copper Brown",
+  "variant": "#3",
+  "was": [
+   "Vivid Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "580EFB3E": {
+  "name": "Intense Platinum",
+  "variant": "#2",
+  "was": [
+   "Intense Platinum",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "583EF5FE": {
+  "name": "90s Gothic",
+  "variant": null,
+  "was": [
+   "90~case_lower~s~case_end~ Gothic",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "5AB17B54": {
+  "name": "Luxe Gold Floral",
+  "variant": "Long",
+  "was": [
+   "Luxe Gold Floral",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "5B204000": {
+  "name": "Balayage Blonde",
+  "variant": "#2",
+  "was": [
+   "Balayage Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "5B396320": {
+  "name": "Four Suits",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Four Suits"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5C0CEAFE": {
+  "name": "Tiger",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Tiger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5C7532C3": {
+  "name": "Chrysanthemum",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Chrysanthemum"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5D725405": {
+  "name": "Ship & Anchor",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Ship & Anchor"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5D789E06": {
+  "name": "Man's Ruin",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Man's Ruin"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5DABFB45": {
+  "name": "Red Heart French Tips",
+  "variant": "Long",
+  "was": [
+   "Red Heart French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "5DC7F8D4": {
+  "name": "Jet Black",
+  "variant": "#3",
+  "was": [
+   "Jet Black",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "5EA43C1C": {
+  "name": "Black & White Moons",
+  "variant": "Long",
+  "was": [
+   "Black & White Moons",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "5F0F2930": {
+  "name": "Fire",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Fire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "5F17BCA2": {
+  "name": "Barbed Wire",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Barbed Wire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "60F85E8E": {
+  "name": "Blonde Ash",
+  "variant": "#2",
+  "was": [
+   "Blonde Ash",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "622E5027": {
+  "name": "Pale Brown Gel",
+  "variant": "Short",
+  "was": [
+   "Pale Brown Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "629ECF2A": {
+  "name": "Eagle & Snake",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Eagle & Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "635A4B4C": {
+  "name": "Snake",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "637514CF": {
+  "name": "Vivid Copper Brown",
+  "variant": "#4",
+  "was": [
+   "Vivid Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "638C9A59": {
+  "name": "Patriot Beer",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Patriot Beer"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "63B8FCFD": {
+  "name": "Scorpion",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Scorpion"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "646DAC8E": {
+  "name": "Copper Brown",
+  "variant": "#3",
+  "was": [
+   "Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "649A1AFE": {
+  "name": "Bigness Shorts",
+  "variant": "Red Gothic Script #2",
+  "was": [
+   "Bigness Shorts",
+   "Red Gothic Script"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "66BA7CA5": {
+  "name": "Bow",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Bow"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "66C6C720": {
+  "name": "Sin Miedo",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Sin Miedo"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "66DFCB73": {
+  "name": "Black Gel",
+  "variant": "Long",
+  "was": [
+   "Black Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "67215A51": {
+  "name": "Dollar Sign",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Dollar Sign"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "6732E94C": {
+  "name": "Pale Peach Iridescent",
+  "variant": "Long",
+  "was": [
+   "Pale Peach Iridescent",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "68C6D000": {
+  "name": "Barbed Wire",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Barbed Wire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "68E9182D": {
+  "name": "Boxer",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Boxer"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "6A260E5D": {
+  "name": "Embellished Line",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Embellished Line"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "6A97658E": {
+  "name": "Regular Ringer Tank",
+  "variant": "Black #2",
+  "was": [
+   "Regular Ringer Tank",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "6C4B3BAB": {
+  "name": "Man's Ruin",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Man's Ruin"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "6C4B9D76": {
+  "name": "Abstract Silver",
+  "variant": "Short",
+  "was": [
+   "Abstract Silver",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "6D0DC655": {
+  "name": "Balayage Blonde",
+  "variant": "#3",
+  "was": [
+   "Balayage Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "6D7538A3": {
+  "name": "Spider",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Spider"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "6E086A46": {
+  "name": "Celestial",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Celestial"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "6EBEC92D": {
+  "name": "Slim Fit Long Sleeve Shirt",
+  "variant": "Black #2",
+  "was": [
+   "Slim Fit Long Sleeve Shirt",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "6F409E6E": {
+  "name": "Ruby Red Gel",
+  "variant": "Long",
+  "was": [
+   "Ruby Red Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "6F6B8D20": {
+  "name": "Cherry Red Gel",
+  "variant": "Long",
+  "was": [
+   "Cherry Red Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "6FE778EF": {
+  "name": "Ship & Anchor",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Ship & Anchor"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "70120709": {
+  "name": "Dolphin",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Dolphin"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "70C5ACD5": {
+  "name": "Vivid Copper Brown",
+  "variant": "#5",
+  "was": [
+   "Vivid Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "71CAB6D5": {
+  "name": "Patriot Beer",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Patriot Beer"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "73BF50CD": {
+  "name": "Panther",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Panther"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "73BFF34A": {
+  "name": "Milk Gel & Gold Hearts",
+  "variant": "Short",
+  "was": [
+   "Milk Gel & Gold Hearts",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "74470EC5": {
+  "name": "Sword",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Sword"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "745AA15B": {
+  "name": "Ornate Line",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Ornate Line"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "747A2E80": {
+  "name": "80s Soft Smoky Glam",
+  "variant": null,
+  "was": [
+   "80~case_lower~s~case_end~ Soft Smoky Glam",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "7486532F": {
+  "name": "Single Breasted Blazer",
+  "variant": "Black #2",
+  "was": [
+   "Single Breasted Blazer",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "748B7F50": {
+  "name": "Scythe",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Scythe"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "753596B6": {
+  "name": "Oxblood Hearts",
+  "variant": "Short",
+  "was": [
+   "Oxblood Hearts",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "7535B8E4": {
+  "name": "Fast Life",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Fast Life"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "76561BE0": {
+  "name": "Bow",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Bow"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "76568A8F": {
+  "name": "Dragonfly",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Dragonfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "76730B25": {
+  "name": "Black Gel",
+  "variant": "Short",
+  "was": [
+   "Black Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "76C3156A": {
+  "name": "Flaming Torch",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Flaming Torch"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "77043472": {
+  "name": "Spider",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Spider"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7743F346": {
+  "name": "Siren",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Siren"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "774D4C53": {
+  "name": "Spider",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Spider"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7800E9DA": {
+  "name": "Chrysanthemum",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Chrysanthemum"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "78593818": {
+  "name": "Rose & Dagger",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Rose & Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7863F0C2": {
+  "name": "Skinny Thong Flip Flops",
+  "variant": "White #2",
+  "was": [
+   "Skinny Thong Flip Flops",
+   "White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "78D8ABC2": {
+  "name": "Embellished Line",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Embellished Line"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7959DBFE": {
+  "name": "Panther",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Panther"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7ABE50CA": {
+  "name": "Dusty Pink French Tips",
+  "variant": "Long",
+  "was": [
+   "Dusty Pink French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "7B2ABCB0": {
+  "name": "Boxer",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Boxer"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7C015D31": {
+  "name": "Tribal Butterfly",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Tribal Butterfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7C124C61": {
+  "name": "Skull & Crossbones",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Skull & Crossbones"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7C24B4F3": {
+  "name": "Liberty City",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Liberty City"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7CACD44C": {
+  "name": "Black & Silver Snakeskin",
+  "variant": "Short",
+  "was": [
+   "Black & Silver Snakeskin",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "7CC9849D": {
+  "name": "Embellished Design",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Embellished Design"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7CCE4201": {
+  "name": "Gentleman Skull",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Gentleman Skull"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7D551142": {
+  "name": "Eastern Dragon",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Eastern Dragon"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7D5EAA53": {
+  "name": "Sakura Branch",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Sakura Branch"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7D85FB29": {
+  "name": "Skeleton Hand",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Skeleton Hand"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7DAC9887": {
+  "name": "Griffin Range Adept",
+  "variant": "#2",
+  "was": [
+   "Griffin Range Adept",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "7E4E6756": {
+  "name": "Spider Web",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Spider Web"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7E7D48BC": {
+  "name": "Skinny Thong Flip Flops",
+  "variant": "Coral #2",
+  "was": [
+   "Skinny Thong Flip Flops",
+   "Coral"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "7E926C2D": {
+  "name": "Light Brown",
+  "variant": "#2",
+  "was": [
+   "Light Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "7EF9C3A4": {
+  "name": "Palm Tree",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Palm Tree"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "7F2549E1": {
+  "name": "Balayage Blonde",
+  "variant": "#4",
+  "was": [
+   "Balayage Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "7FBEE292": {
+  "name": "Man's Ruin",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Man's Ruin"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "80C18D95": {
+  "name": "Dollar Sign",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Dollar Sign"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8126E940": {
+  "name": "Short Cargo Shorts",
+  "variant": "Leafy Camo #2",
+  "was": [
+   "Short Cargo Shorts",
+   "Leafy Camo"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "826D3D7E": {
+  "name": "Square Shades",
+  "variant": "White & Purple #2",
+  "was": [
+   "Square Shades",
+   "White & Purple"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "827F3C8C": {
+  "name": "Chrome Fawn",
+  "variant": "Short",
+  "was": [
+   "Chrome Fawn",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "82B54BD4": {
+  "name": "Spider",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Spider"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "83AA2AEA": {
+  "name": "Dark Chestnut Brown",
+  "variant": "#2",
+  "was": [
+   "Dark Chestnut Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "83DBCDA8": {
+  "name": "Milk Gel & Gold Hearts",
+  "variant": "Long",
+  "was": [
+   "Milk Gel & Gold Hearts",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "84529DC9": {
+  "name": "90s Neutral",
+  "variant": null,
+  "was": [
+   "90~case_lower~s~case_end~ Neutral",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "84947373": {
+  "name": "Light Blonde",
+  "variant": "#2",
+  "was": [
+   "Light Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "8531F3B2": {
+  "name": "Panther",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Panther"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "85F70AC1": {
+  "name": "Monochrome Striped",
+  "variant": "Long",
+  "was": [
+   "Monochrome Striped",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "860AFCEB": {
+  "name": "Seahorse",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Seahorse"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "862D8ACD": {
+  "name": "Barbed Wire",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Barbed Wire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "86488775": {
+  "name": "Stars",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Stars"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "869C45DE": {
+  "name": "Ornate Line",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Ornate Line"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8726645B": {
+  "name": "Leaves",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Leaves"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "87FD07BB": {
+  "name": "White Tiger French Tips",
+  "variant": "Short",
+  "was": [
+   "White Tiger French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "886638B0": {
+  "name": "Flaming Torch",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Flaming Torch"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "88B22352": {
+  "name": "Vivid Copper Brown",
+  "variant": "#6",
+  "was": [
+   "Vivid Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "8919512D": {
+  "name": "Flail",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Flail"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "896F9092": {
+  "name": "Black Lace",
+  "variant": "Long",
+  "was": [
+   "Black Lace",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "89AFC761": {
+  "name": "Eastern Dragon",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Eastern Dragon"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8A9290C3": {
+  "name": "Reaper & Raven",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Reaper & Raven"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8AC4DCEF": {
+  "name": "Rose & Dagger",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Rose & Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8B0EE567": {
+  "name": "Regular Fit Jeans",
+  "variant": "Dark Faded Indigo #2",
+  "was": [
+   "Regular Fit Jeans",
+   "Dark Faded Indigo"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "8B1E5C97": {
+  "name": "Boxer",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Boxer"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8BAA1011": {
+  "name": "Paradise",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Paradise"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8BEF110E": {
+  "name": "Dagger",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8C5C952B": {
+  "name": "Drama Masks",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Drama Masks"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8CD09E38": {
+  "name": "Snake",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8D04F557": {
+  "name": "Tiger Print French Tips",
+  "variant": "Long",
+  "was": [
+   "Tiger Print French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "8F06DAB7": {
+  "name": "Liberty City",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Liberty City"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8FC0EC78": {
+  "name": "Slim Crew Neck T-Shirt",
+  "variant": "Stained Rich Blue",
+  "was": [
+   "Slim Crew Neck T-Shirt",
+   null
+  ],
+  "why": "colour/variant label resolves in text_en_all.json"
+ },
+ "8FD09FBE": {
+  "name": "Skeleton Hand",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Skeleton Hand"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "8FEE824D": {
+  "name": "Iridescent Crocodile",
+  "variant": "Short",
+  "was": [
+   "Iridescent Crocodile",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "8FFBF352": {
+  "name": "Glossy Red Stars",
+  "variant": "Special",
+  "was": [
+   "Glossy Red Stars",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "90AB2C00": {
+  "name": "Flaming Dice",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Flaming Dice"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "90D5675B": {
+  "name": "Palm Tree",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Palm Tree"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "916CC9BE": {
+  "name": "Dolphin",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Dolphin"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "918168F3": {
+  "name": "Pale Blue Mix 'n' Match",
+  "variant": "Long",
+  "was": [
+   "Pale Blue Mix 'n' Match",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "91DBF383": {
+  "name": "Silver Stars",
+  "variant": "Short",
+  "was": [
+   "Silver Stars",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "91EFC21E": {
+  "name": "Milk Sessanta Nove Knuckle",
+  "variant": "Short",
+  "was": [
+   "Milk Sessanta Nove Knuckle",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "922B201D": {
+  "name": "Intense Jet Black",
+  "variant": "#2",
+  "was": [
+   "Intense Jet Black",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "9232927D": {
+  "name": "Takio Digital Sports Watch",
+  "variant": "Silver & Black #2",
+  "was": [
+   "Takio Digital Sports Watch",
+   "Silver & Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "92501C6A": {
+  "name": "Body Armor",
+  "variant": "Brown Camo #2",
+  "was": [
+   "Body Armor",
+   "Brown Camo"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "92534A3C": {
+  "name": "Snake",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "92786AE5": {
+  "name": "Pale Brown Gel",
+  "variant": "Long",
+  "was": [
+   "Pale Brown Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "932A3CEC": {
+  "name": "Eastern Dragon",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Eastern Dragon"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "933EB7B1": {
+  "name": "Wolf",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Wolf"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "93C4985E": {
+  "name": "Seahorse",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Seahorse"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9511B635": {
+  "name": "Dollar Sign",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Dollar Sign"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "957580F5": {
+  "name": "Leaves",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Leaves"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "95CAF4D4": {
+  "name": "Bulldog",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Bulldog"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "95CCC8A7": {
+  "name": "Scoop Neck Tank",
+  "variant": "White #2",
+  "was": [
+   "Scoop Neck Tank",
+   "White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "95EEF727": {
+  "name": "Copper Brown",
+  "variant": "#4",
+  "was": [
+   "Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "964E87C0": {
+  "name": "Alligator",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Alligator"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "971F710A": {
+  "name": "Square Shades",
+  "variant": "Red & Black #2",
+  "was": [
+   "Square Shades",
+   "Red & Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "97BAF5DF": {
+  "name": "Spider",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Spider"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "980BAAFB": {
+  "name": "Stars",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Stars"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "98AC8891": {
+  "name": "Vice",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Vice"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9B18DE15": {
+  "name": "Flaming Torch",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Flaming Torch"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9B2E340F": {
+  "name": "Gold Tiger Print",
+  "variant": "Long",
+  "was": [
+   "Gold Tiger Print",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "9BB0432E": {
+  "name": "Ombré Blue & Clouds",
+  "variant": "Short",
+  "was": [
+   "Ombré Blue & Clouds",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "9BB799EA": {
+  "name": "Hannya Mask",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Hannya Mask"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9BE5EBCD": {
+  "name": "Eastern Dragon",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Eastern Dragon"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9C22F740": {
+  "name": "Flail",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Flail"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9D672B5D": {
+  "name": "Cherries & Tortoiseshell",
+  "variant": "Long",
+  "was": [
+   "Cherries & Tortoiseshell",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "9DE7B48C": {
+  "name": "Paradise",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Paradise"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9E99B663": {
+  "name": "Dagger",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "9F099A9C": {
+  "name": "Diamond",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Diamond"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A0AF7E08": {
+  "name": "Liberty City",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Liberty City"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A0F0D879": {
+  "name": "Eastern Dragon",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Eastern Dragon"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A15760ED": {
+  "name": "Black Checkered L Script",
+  "variant": "Short",
+  "was": [
+   "Black Checkered L Script",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "A1AB2E28": {
+  "name": "Merlot Red Gel",
+  "variant": "Long",
+  "was": [
+   "Merlot Red Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "A20BACF8": {
+  "name": "Jet Black",
+  "variant": "#4",
+  "was": [
+   "Jet Black",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "A28FBBB7": {
+  "name": "Sparkles",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Sparkles"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A2A76C33": {
+  "name": "Dolphin",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Dolphin"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A2CD9566": {
+  "name": "Pink & White Polka Dots",
+  "variant": "Short",
+  "was": [
+   "Pink & White Polka Dots",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "A36AFD77": {
+  "name": "Ruby Red Gel",
+  "variant": "Short",
+  "was": [
+   "Ruby Red Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "A3BF1460": {
+  "name": "Ornamental",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Ornamental"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A3F2CCA3": {
+  "name": "Siren",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Siren"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A4541110": {
+  "name": "Gentleman Skull",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Gentleman Skull"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A490DA55": {
+  "name": "Wolf",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Wolf"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A4A8F773": {
+  "name": "Light Blonde",
+  "variant": "#3",
+  "was": [
+   "Light Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "A4AB9D36": {
+  "name": "Hammerhead Shark",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Hammerhead Shark"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A4FDEF91": {
+  "name": "Snake",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A51741F8": {
+  "name": "Body Armor",
+  "variant": "Brown #2",
+  "was": [
+   "Body Armor",
+   "Brown"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "A66A80E2": {
+  "name": "Eastern Dragon",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Eastern Dragon"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A7316C3C": {
+  "name": "Jet Black",
+  "variant": "#5",
+  "was": [
+   "Jet Black",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "A79763E4": {
+  "name": "Old Flannel Shirt",
+  "variant": "Red & Black Plaid",
+  "was": [
+   "Old Flannel Shirt",
+   null
+  ],
+  "why": "colour/variant label resolves in text_en_all.json"
+ },
+ "A7BDC613": {
+  "name": "Sparkles",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Sparkles"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "A82B6E38": {
+  "name": "Dragonfly",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Dragonfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "AB3501B2": {
+  "name": "Reaper Head",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Reaper Head"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "AC0E3A97": {
+  "name": "Hannya Mask",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Hannya Mask"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "ACB2C476": {
+  "name": "Fire",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Fire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "AE0D59CD": {
+  "name": "Black Heart French Tips",
+  "variant": "Long",
+  "was": [
+   "Black Heart French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "AE13E7F5": {
+  "name": "Kitsch Illustration",
+  "variant": "Short",
+  "was": [
+   "Kitsch Illustration",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "AE5BCAD2": {
+  "name": "Stained T-Shirt",
+  "variant": "Light Gray Heather Melange #2",
+  "was": [
+   "Stained T-Shirt",
+   "Light Gray Heather Melange"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "AE661BC6": {
+  "name": "Flail",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Flail"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "AF0FC2F3": {
+  "name": "Nails",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Nails"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "AFA5CFDA": {
+  "name": "Celestial Gold French Tips",
+  "variant": "Long",
+  "was": [
+   "Celestial Gold French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "B0CEBCC0": {
+  "name": "Alligator",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Alligator"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B208EF1B": {
+  "name": "Embellished Design",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Embellished Design"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B28E41A5": {
+  "name": "Diamond",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Diamond"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B316B30F": {
+  "name": "Ornamental",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Ornamental"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B36F0089": {
+  "name": "Barracuda",
+  "variant": "#2",
+  "was": [
+   "Barracuda",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "B372101E": {
+  "name": "Merlot Red Gel",
+  "variant": "Short",
+  "was": [
+   "Merlot Red Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "B459D2F3": {
+  "name": "Sad Jester",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Sad Jester"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B48EB8E8": {
+  "name": "Silver French Tips",
+  "variant": "Short",
+  "was": [
+   "Silver French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "B54C9127": {
+  "name": "90s Preppy",
+  "variant": null,
+  "was": [
+   "90~case_lower~s~case_end~ Preppy",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "B5617CB0": {
+  "name": "Copper Brown",
+  "variant": "#5",
+  "was": [
+   "Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "B56B616E": {
+  "name": "Sparkles",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Sparkles"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B5B742A6": {
+  "name": "Vice",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Vice"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B6CD7ECE": {
+  "name": "Wolf",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Wolf"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B7795155": {
+  "name": "Hannya Mask",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Hannya Mask"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B796B8CC": {
+  "name": "Lotus",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Lotus"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B8CBE226": {
+  "name": "Black Flames",
+  "variant": "Long",
+  "was": [
+   "Black Flames",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "B994F1FC": {
+  "name": "White & Black Ornamental Dots",
+  "variant": "Long",
+  "was": [
+   "White & Black Ornamental Dots",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "B9C3FD77": {
+  "name": "Eagle & Snake",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Eagle & Snake"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "B9D49CB9": {
+  "name": "Feather",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Feather"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "BA972A76": {
+  "name": "Flames",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Flames"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "BABE3DBA": {
+  "name": "Crane",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Crane"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "BC7563FB": {
+  "name": "Fire",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Fire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "BD36EECF": {
+  "name": "Triple Chronograph Watch",
+  "variant": "Platinum Chainlink #2",
+  "was": [
+   "Triple Chronograph Watch",
+   "Platinum Chainlink"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "BD83D07C": {
+  "name": "Balayage Blonde",
+  "variant": "#5",
+  "was": [
+   "Balayage Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "BE9AEE47": {
+  "name": "Eris Elite Windbreaker",
+  "variant": "Black Ripstop #2",
+  "was": [
+   "Eris Elite Windbreaker",
+   "Black Ripstop"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "BF476E82": {
+  "name": "Rose",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Rose"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "BFAC0AFE": {
+  "name": "Sheer Milk Gel",
+  "variant": "Short",
+  "was": [
+   "Sheer Milk Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "BFDEFD70": {
+  "name": "Black Checkered L Script",
+  "variant": "Long",
+  "was": [
+   "Black Checkered L Script",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "C08754ED": {
+  "name": "Hammerhead Shark",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Hammerhead Shark"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "C34A93FD": {
+  "name": "Eagle",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Eagle"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "C45D63F4": {
+  "name": "Light Blonde",
+  "variant": "#4",
+  "was": [
+   "Light Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "C498014D": {
+  "name": "Light Blonde",
+  "variant": "#5",
+  "was": [
+   "Light Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "C58C715F": {
+  "name": "Classic Foam Slides",
+  "variant": "Black #2",
+  "was": [
+   "Classic Foam Slides",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "C59E596A": {
+  "name": "Cherry Blossoms & Clouds",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Cherry Blossoms & Clouds"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "C61BEEA7": {
+  "name": "Pink Aura",
+  "variant": "#2",
+  "was": [
+   "Pink Aura",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "C68CBD2B": {
+  "name": "Light Blonde",
+  "variant": "#6",
+  "was": [
+   "Light Blonde",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "C6CB47B6": {
+  "name": "Embellished Line",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Embellished Line"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "C8639692": {
+  "name": "Peacock",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Peacock"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "C8D4E969": {
+  "name": "Hooked Fish",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Hooked Fish"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "C8F2381A": {
+  "name": "Sword",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Sword"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "CA518555": {
+  "name": "Iridescent White",
+  "variant": "Long",
+  "was": [
+   "Iridescent White",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "CA93833D": {
+  "name": "Stained T-Shirt",
+  "variant": "Midnight Blue #2",
+  "was": [
+   "Stained T-Shirt",
+   "Midnight Blue"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "CAB3FBD3": {
+  "name": "Green",
+  "variant": "#2",
+  "was": [
+   "Green",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "CB2C952B": {
+  "name": "Earthy Mix 'N' Match",
+  "variant": "Long",
+  "was": [
+   "Earthy Mix 'N' Match",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "CDB118A2": {
+  "name": "Lilac-Brown 90s Beachy Waves",
+  "variant": null,
+  "was": [
+   "Lilac-Brown 90~case_lower~s~case_end~ Beachy Waves",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "CDF66351": {
+  "name": "Rose & Dagger",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Rose & Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "CEF8BC2F": {
+  "name": "Black Drip French Tips",
+  "variant": "Short",
+  "was": [
+   "Black Drip French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "CF57939E": {
+  "name": "Twin Tigers",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Twin Tigers"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D1FC1793": {
+  "name": "Flower",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Flower"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D34FA314": {
+  "name": "Drama Masks",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Drama Masks"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D3800BD3": {
+  "name": "Nails",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Nails"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D3BBAD42": {
+  "name": "Peacock",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Peacock"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D3E475F6": {
+  "name": "Cherry Blossoms & Clouds",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Cherry Blossoms & Clouds"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D4507FD8": {
+  "name": "Vice",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Vice"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D4D80399": {
+  "name": "Rose",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Rose"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D50D44FF": {
+  "name": "Silver Lines",
+  "variant": "Long",
+  "was": [
+   "Silver Lines",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "D5553650": {
+  "name": "White Gel",
+  "variant": "Short",
+  "was": [
+   "White Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "D5BDA4AA": {
+  "name": "Dagger",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D5E901F5": {
+  "name": "Butterfly Dagger",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Butterfly Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D624853A": {
+  "name": "Milk Gel",
+  "variant": "Short",
+  "was": [
+   "Milk Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "D6997A14": {
+  "name": "Ornamental",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Ornamental"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D7286217": {
+  "name": "80s Pop Shimmer",
+  "variant": null,
+  "was": [
+   "80~case_lower~s~case_end~ Pop Shimmer",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "D78BF30C": {
+  "name": "Iridescent Crocodile",
+  "variant": "Long",
+  "was": [
+   "Iridescent Crocodile",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "D7D5E850": {
+  "name": "Ornate Line",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Ornate Line"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D874BE51": {
+  "name": "Eagle",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Eagle"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "D9787A8D": {
+  "name": "Octagonal Shades",
+  "variant": "Sandstone & Brown #2",
+  "was": [
+   "Octagonal Shades",
+   "Sandstone & Brown"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "D9D2389E": {
+  "name": "Cobra",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Cobra"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DB0BFFB6": {
+  "name": "Lotus",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Lotus"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DB3F3DDC": {
+  "name": "Dotted Fan",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Dotted Fan"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DC09F658": {
+  "name": "Canvas High Tops",
+  "variant": "Black & White #2",
+  "was": [
+   "Canvas High Tops",
+   "Black & White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "DC474397": {
+  "name": "Embellished Design",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Embellished Design"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DC6CD1FC": {
+  "name": "Ship & Anchor",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Ship & Anchor"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DD56DBFA": {
+  "name": "Tribal",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Tribal"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DEBC90AF": {
+  "name": "Winged Skull",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Winged Skull"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "DFB9B30E": {
+  "name": "Flower",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Flower"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E05F6C06": {
+  "name": "Reaper Head",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Reaper Head"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E0674B77": {
+  "name": "Flaming Dice",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Flaming Dice"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E0C9B9A5": {
+  "name": "Celestial Gold",
+  "variant": "Short",
+  "was": [
+   "Celestial Gold",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "E0D55FE8": {
+  "name": "Gold Tiger Print",
+  "variant": "Short",
+  "was": [
+   "Gold Tiger Print",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "E1128B45": {
+  "name": "Pale Peach Iridescent",
+  "variant": "Short",
+  "was": [
+   "Pale Peach Iridescent",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "E11A1061": {
+  "name": "Cherry Blossoms & Clouds",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Cherry Blossoms & Clouds"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E1A4DCB9": {
+  "name": "Jet Black",
+  "variant": "#6",
+  "was": [
+   "Jet Black",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "E232732E": {
+  "name": "White Gel",
+  "variant": "Long",
+  "was": [
+   "White Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "E25D1C79": {
+  "name": "Hooked Fish",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Hooked Fish"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E27EBA45": {
+  "name": "Canvas Low Tops",
+  "variant": "Black & White #2",
+  "was": [
+   "Canvas Low Tops",
+   "Black & White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "E293E674": {
+  "name": "Tribal",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Tribal"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E2C5D158": {
+  "name": "French Manicure",
+  "variant": "Short",
+  "was": [
+   "French Manicure",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "E40E9604": {
+  "name": "Copper Brown",
+  "variant": "#6",
+  "was": [
+   "Copper Brown",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "E4A0614F": {
+  "name": "Single Breasted Blazer",
+  "variant": "Olive #2",
+  "was": [
+   "Single Breasted Blazer",
+   "Olive"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "E4AAAE20": {
+  "name": "Nautical Star",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Nautical Star"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E697C697": {
+  "name": "Cutout Thick Strap Sandals",
+  "variant": "Black Leather #2",
+  "was": [
+   "Cutout Thick Strap Sandals",
+   "Black Leather"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "E73F6963": {
+  "name": "Sky Ombré & Gold Flecks",
+  "variant": "Long",
+  "was": [
+   "Sky Ombré & Gold Flecks",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "E80D5518": {
+  "name": "Cobra",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Cobra"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "E84E5E50": {
+  "name": "Eris Cross Trainers",
+  "variant": "Black & White #2",
+  "was": [
+   "Eris Cross Trainers",
+   "Black & White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "E8E8AE61": {
+  "name": "Diamond",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Diamond"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "EAA1D92A": {
+  "name": "Dagger Through Hearts",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Dagger Through Hearts"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "EC4B2478": {
+  "name": "Gorilla",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Gorilla"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "ECAD5F25": {
+  "name": "Peacock",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Peacock"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "ECE9ACBB": {
+  "name": "Barbed Wire",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Barbed Wire"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "ED4842EA": {
+  "name": "Mahi Mahi",
+  "variant": "#2",
+  "was": [
+   "Mahi Mahi",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "EE273028": {
+  "name": "Hammerhead Shark",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Hammerhead Shark"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "EE626E1D": {
+  "name": "Pink & White Polka Dots",
+  "variant": "Long",
+  "was": [
+   "Pink & White Polka Dots",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "EE9BFB75": {
+  "name": "Black Lace",
+  "variant": "Short",
+  "was": [
+   "Black Lace",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "F004921B": {
+  "name": "Square Shades",
+  "variant": "Red & Black #2",
+  "was": [
+   "Square Shades",
+   "Red & Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "F045B84A": {
+  "name": "Hooked Fish",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Hooked Fish"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F05B36E5": {
+  "name": "Butterfly Dagger",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Butterfly Dagger"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F0A15FD6": {
+  "name": "Crystal Pixie Dust",
+  "variant": "#2",
+  "was": [
+   "Crystal Pixie Dust",
+   null
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "F11810F9": {
+  "name": "Sheer Milk Gel",
+  "variant": "Long",
+  "was": [
+   "Sheer Milk Gel",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "F15A973E": {
+  "name": "Parrot",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Parrot"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F19BCDC8": {
+  "name": "Scorpion",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Scorpion"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F28F5D30": {
+  "name": "Gold French Tips",
+  "variant": "Short",
+  "was": [
+   "Gold French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "F2FB1FC8": {
+  "name": "Wreath",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Wreath"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F3452FAA": {
+  "name": "Sky Ombré & Gold Flecks",
+  "variant": "Short",
+  "was": [
+   "Sky Ombré & Gold Flecks",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "F3C33AF1": {
+  "name": "Classic Joggers",
+  "variant": "Gray Heather Melange #2",
+  "was": [
+   "Classic Joggers",
+   "Gray Heather Melange"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "F3DEA7AC": {
+  "name": "Donut Glaze & Strawberries",
+  "variant": "Long",
+  "was": [
+   "Donut Glaze & Strawberries",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "F420BE98": {
+  "name": "Ornate Symbol",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Ornate Symbol"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F427741B": {
+  "name": "Black French Tips",
+  "variant": "Short",
+  "was": [
+   "Black French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "F64192FA": {
+  "name": "Cherries",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Cherries"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F6537F60": {
+  "name": "Off-Road Motorcycle Helmet",
+  "variant": "Black #2",
+  "was": [
+   "Off-Road Motorcycle Helmet",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "F76B5ECD": {
+  "name": "Rose",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Rose"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F79C593B": {
+  "name": "Sad Jester",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Sad Jester"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F7D38711": {
+  "name": "Rib Knit Polo Shirt",
+  "variant": "Black #2",
+  "was": [
+   "Rib Knit Polo Shirt",
+   "Black"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "F837BF7B": {
+  "name": "Life's a Gamble",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Life's a Gamble"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "F849DEA9": {
+  "name": "Stained T-Shirt",
+  "variant": "Warm Taupe #2",
+  "was": [
+   "Stained T-Shirt",
+   "Warm Taupe"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "F9C51622": {
+  "name": "Delights Cap",
+  "variant": "Black & Pink #2",
+  "was": [
+   "Delights Cap",
+   "Black & Pink"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "FA151267": {
+  "name": "Black Flames",
+  "variant": "Short",
+  "was": [
+   "Black Flames",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "FAF7ED59": {
+  "name": "Irezumi Waves",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Irezumi Waves"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FB5899C7": {
+  "name": "Butterfly",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Butterfly"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FB7850E1": {
+  "name": "Rose",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Rose"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FBE074E4": {
+  "name": "90s Beachy Waves",
+  "variant": null,
+  "was": [
+   "90~case_lower~s~case_end~ Beachy Waves",
+   null
+  ],
+  "why": "strip ~case_lower~..~case_end~ markup"
+ },
+ "FBE2F3DE": {
+  "name": "Key Lento Palms Tank",
+  "variant": "White #2",
+  "was": [
+   "Key Lento Palms Tank",
+   "White"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "FD639D5A": {
+  "name": "Relentless Script",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Relentless Script"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FD9D0C96": {
+  "name": "Silver French Tips",
+  "variant": "Long",
+  "was": [
+   "Silver French Tips",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "FE17F8A4": {
+  "name": "Drama Masks",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Drama Masks"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FE6BFB6B": {
+  "name": "Tiger Print",
+  "variant": "Short",
+  "was": [
+   "Tiger Print",
+   null
+  ],
+  "why": "nail length from the game's salon section (Long Nails / Short Nails)"
+ },
+ "FE99D855": {
+  "name": "Alligator",
+  "variant": "Outline",
+  "was": [
+   "Outline",
+   "Alligator"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FF5B6947": {
+  "name": "Scorpion",
+  "variant": "Shaded",
+  "was": [
+   "Shaded",
+   "Scorpion"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FF5E50AA": {
+  "name": "Delights Cap",
+  "variant": "Black & Pink #2",
+  "was": [
+   "Delights Cap",
+   "Black & Pink"
+  ],
+  "why": "identical name+colour as another piece in the same list; numbered (the shop-sold one keeps the plain label)"
+ },
+ "FF9B207A": {
+  "name": "Tribal",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Tribal"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ },
+ "FFC3F843": {
+  "name": "Paradise",
+  "variant": "Colored",
+  "was": [
+   "Colored",
+   "Paradise"
+  ],
+  "why": "tattoo: design name is label 1E32A1BB, 00DCA6E6 holds only the stage (Outline/Shaded/Colored) - show design first, stage as variant"
+ }
+}

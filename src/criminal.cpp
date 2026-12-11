@@ -160,11 +160,13 @@ int buildMenu() {
                              "screen too. Irredeemable, the profile the game never takes back, is set the same way, and picking "
                              "another profile takes it away again.").c_str(), w))
                 .noWrap()
-                .onEnter([who] { applyProfile(who, g[who].pick); });
+                .onEnter([who] { applyProfile(who, g[who].pick); })
+                .noSave();  // the game's own progress: never set back at a start (Remember Options)
             if (!ok) m.na();
             m.real(util::fmt(i18n::tr("%s's Score").c_str(), w), &g[who].score, kMinScore, kMaxScore, 1.f, "%.0f",
                    i18n::tr("The exact score behind the profile, set as you change it: above -11 Professional, -41 to -11 Hardened, "
-                            "-71 to -41 Violent, -100 to -71 Psycho."), [who] { applyScore(who); });
+                            "-71 to -41 Violent, -100 to -71 Psycho."), [who] { applyScore(who); })
+                .noSave();
             if (!ok) m.na();
             m.toggle(util::fmt(i18n::tr("Lock %s's Profile").c_str(), w), &g[who].lock,
                      util::fmt(i18n::tr("Keeps %s's profile and score where they are now (or where you set them here) whatever you "
@@ -175,7 +177,8 @@ int buildMenu() {
                          g[who].lockScore = score(who);
                          g[who].lockCondition = condition(who);
                          util::notify("%s's profile locked on %s", whoName(who).c_str(), nameOf(pickOf(who)).c_str());
-                     });
+                     })
+                .saveAs(std::string("Lock ") + kWho[who] + "'s Profile");  // English, whatever the menu's language
             if (!ok) m.na();
         }
     };

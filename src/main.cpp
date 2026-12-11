@@ -17,48 +17,65 @@ const char kerosene_version_marker[] = "KEROSENE-VERSION:" KEROSENE_VERSION_STRI
 #endif
 
 namespace {
+// The menu (0.11.0 reorganized): eleven pages on one screen, in the order they're reached for. Player holds what's about
+// you (Wardrobe, Model Changer and Animations too), Vehicle what's about the car you're in, Teleport every way to move
+// yourself, Spawner every way to make someone or something appear, World the world (Time & Weather too). Each feature
+// is in one place; Addons shows only while there's an addon.
 void buildMenus() {
     const int home = ui::create("Main Menu", "main_menu");  // id 0: where the menu opens
-    const int playerM = player::buildMenu();
-    const int spawner = vehicles::buildSpawner();
-    const int vopts = vehicles::buildOptions();
-    const int weaponsM = weapons::buildMenu();
-    const int pedM = peds::buildMenu();
     const int wardrobeM = wardrobe::buildMenu();
     const int animsM = anims::buildMenu();
-    const int npcM = npc::buildMenu();
-    const int guardsM = bodyguards::buildMenu();
-    const int creator = freecam::buildMenu();
+    const int modelChangerM = peds::buildMenu();
+    const int playerM = player::buildMenu(wardrobeM, modelChangerM, animsM);
+    const int weaponsM = weapons::buildMenu();
+    const int vehicleM = vehicles::buildOptions();
     const int locs = locations::buildMenu();
-    const int marks = bookmarks::buildMenu();
-    const int worldM = world::buildWorld();
-    const int visualsM = visuals::buildMenu();
+    const int teleportM = bookmarks::buildMenu();
+    const int vspawner = vehicles::buildSpawner();
+    const int guardsM = bodyguards::buildMenu();
+    const int spawnerM = ui::create("Spawner", "spawner");
     const int timeM = world::buildTime();
+    const int worldM = world::buildWorld(timeM);
+    const int npcM = npc::buildMenu();
+    const int visualsM = visuals::buildMenu();
+    const int creator = freecam::buildMenu();
     const int mission = world::buildMission();
     const int addonsM = addons::buildMenu();
     const int settingsM = settingsm::buildMenu();
+    (void)locs;
 
-    ui::get(creator).link("Saved Locations", marks, "Your named X, Y, Z bookmarks.");
-    ui::get(pedM).link("Animations", animsM, "Every scenario animation in the game, on you or the peds around you.");
-    ui::get(home)
-        .link("Player", playerM, "God mode, No Ragdoll, Run Speed up to 5x, noclip, first person, invisibility, wanted level up to 6 stars, cash and bank, Criminal Profile, Relationship, vitals.")
-        .link("Weapons", weaponsM, "Every weapon by name, loadouts, infinite ammo, explosive rounds and gun modes.")
-        .link("Vehicle Spawner", spawner, "Every vehicle in the game by category, police, coast guard, military and taxi versions, no trackers, spawn inside, despawn previous, placement.")
-        .link("Vehicle Options", vopts, "Speedometer, Vehicle Mods (paint, nitrous), repair, fuel, performance, indestructible, trackers, presets.")
-        .link("Wardrobe", wardrobeM, "Your clothes, hair, tattoos and accessories from the game's whole catalog (Jason's and Lucia's wardrobe, or the model you became in Peds), and Jason's and Lucia's Body Shape.")
-        .link("Animations", animsM, "Every scenario animation in the game (dance, smoke, sit, lean, phone, workout...), on you or nearby peds.")
-        .link("Peds", pedM, "Spawn any ped beside you, or become one. Story, police, gangs, animals and the rest.")
-        .link("NPC Inspector", npcM, "Director mode: scan, select, marker, command nearby peds, and dress them from the whole wardrobe.")
-        .link("Bodyguards", guardsM, "Armed guards that follow you, ride with you and fight anyone who comes for you.")
-        .link("Creator & Freecam", creator, "Ghost Observer, detached freecam, saved locations.")
-        .link("Locations", locs, "Teleport to 1,400+ named places: search, nearest, by region or category, interiors.")
-        .link("Teleport & Bookmarks", marks, "Waypoint, coordinates and your saved spots.")
-        .link("World", worldM, "Clear area, freeze traffic and peds, riot mode, density, gravity.")
-        .link("Visuals", visualsM, "ESP for peds and vehicles, waypoint marker, crosshair, game minimap blips, overlay radar, info panel, hide from capture.")
-        .link("Time & Weather", timeM, "Slow motion, time-of-day scrubber, every weather type of the game, rain, wind and snow.")
-        .link("Mission", mission, "Force a mission fail.")
-        .link("Addons", addonsM, "Pages added by other plugins that use Kerosene's addon API.")
-        .link("Menu Settings", settingsM, "Position, colours, themes, language (English or Simplified Chinese), hotkeys, clean recording mode, diagnostics.");
+    ui::get(spawnerM)
+        .link("Vehicle Spawner", vspawner, "Every vehicle in the game by category, police, coast guard, military and taxi versions, "
+              "no trackers, spawn inside, despawn previous, placement.")
+        .link("Ped Spawner", peds::spawnerMenu(), "Any ped in front of you: story characters, police, gangs, animals, by "
+              "category or by name, and dressed as you like.")
+        .link("Bodyguards", guardsM, "Armed guards that follow you, ride with you and fight anyone who comes for you.");
+    ui::get(creator)
+        .toggle("Clean Recording Mode", &ui::settings.cleanMode,
+                "For OBS: while the menu is closed, Kerosene draws nothing (no marker, freecam bar or notifications). Hotkey: "
+                "Settings > Hotkeys.")
+        .noSave();  // always starts off, so a fresh game never hides the menu's notifications
+    ui::get(home).rebuild = [=](ui::Menu& m) {
+        m.link("Player", playerM, "God mode, health and abilities, the wanted level and heat, movement (noclip, run speed, super "
+               "jump), your clothes, becoming anyone, animations, first person, cash, Jason and Lucia.")
+            .link("Weapons", weaponsM, "Every weapon by name, loadouts, infinite ammo, explosive rounds and gun modes.")
+            .link("Vehicle", vehicleM, "Repair and flip, Auto Drive, Vehicle Modifications (paint, presets, a police siren, nitrous), performance, "
+                  "Grip, Vehicle Jump, fuel and keys, the speedometer.")
+            .link("Teleport", teleportM, "The waypoint, Undo Last Teleport, 1,400+ named places, your saved locations, coordinates.")
+            .link("Spawner", spawnerM, "Vehicles, peds and bodyguards.")
+            .link("World", worldM, "Time and weather, clear the area, freeze traffic, riot mode, traffic and peds, gravity, "
+                  "reveal the map.")
+            .link("NPC Inspector", npcM, "Director mode: scan, select and mark the peds around you, then command them, give them "
+                  "weapons or dress them.")
+            .link("Visuals", visualsM, "ESP for peds and vehicles, waypoint marker, crosshair, game minimap blips, overlay radar, "
+                  "info panel, hide from capture.")
+            .link("Creator & Freecam", creator, "Ghost Observer, detached freecam, clean recording mode.")
+            .link("Mission", mission, "Force a mission fail.");
+        if (addons::known() > 0)
+            m.link("Addons", addonsM, "Pages added by other plugins that use Kerosene's addon API.");
+        m.link("Settings", settingsM, "Appearance, language, hotkeys (keyboard and controller), "
+               "Remember Options, NEW tags, experimental options, turn everything off.");
+    };
 }
 
 void uiMain() {
@@ -72,12 +89,15 @@ void uiMain() {
     instance::waitForTurn();  // another copy of Kerosene may already run this game: then nothing below runs
     srand(GetTickCount());
     settingsm::load();
+    keybinds::load();
+    remember::load();
     speedometer::load();
     visuals::load();
     models::load();
     bookmarks::load();
     locations::load();
     buildMenus();
+    remember::snapshotDefaults();  // every module has loaded its own settings: what the rows hold now is their default
 
     // One log line for the start (the notification says the same, so it isn't logged a second time).
     const uint32_t ver = getGameVersion();
@@ -87,7 +107,8 @@ void uiMain() {
     if (ver != KEROSENE_GAME_BUILD)
         util::toast("Kerosene v%s: untested game build %u (made for " KEROSENE_GAME_BUILD_STR ")", KEROSENE_VERSION_STRING, ver);
     else
-        util::toast("Kerosene v%s ready: %s opens the menu (pad: RB + d-pad left)", KEROSENE_VERSION_STRING, key.c_str());
+        util::toast("Kerosene v%s ready: %s opens the menu (pad: %s)", KEROSENE_VERSION_STRING, key.c_str(),
+                    ui::padComboName(ui::padCombo(ui::Hotkey::Menu)).c_str());
 
     bool recovered = false;
     double last = util::now();
@@ -108,23 +129,35 @@ void uiMain() {
             }
             pads::tick();       // the pad reader's log lines; the game's GameInput filter (pads.cpp)
             ui::tick(now, dt);  // input first: features below read this frame's keys
-            if (ui::keyPressed(ui::hotkey(ui::Hotkey::CleanMode)) && !ui::textInputActive() && !ui::capturingKey()) {
+            if (ui::hotkeyPressed(ui::Hotkey::CleanMode)) {
                 ui::settings.cleanMode = !ui::settings.cleanMode;
                 if (!ui::settings.cleanMode) util::notify("Clean recording mode off");
             }
+            // Reload Plugins' pad combo (0.11.0): its key is ViceHook's own, which reloads by itself.
+            if (ui::hotkeyPressed(ui::Hotkey::ReloadPlugins)) {
+                util::log("hotkeys: Reload Plugins (pad)");
+                if (!ui::vhReload())
+                    util::notify("This ViceHook.dll can't reload on a pad combo: install Kerosene 0.11.0's ViceHook.dll (update.bat)");
+            }
+            keybinds::tick(now);  // Key Bindings (0.11.0): after the menu, which had this frame's keys first
+            bookmarks::tickHotkeys();
             models::validateSome(40);
             game::learnRotationUnits();
             game::trackAim(now);
             player::tick(now);
             criminal::tick(now);
             relation::tick(now);
+            heat::tick(now);
+            remember::tick(now);
+            updates::tick(now);
             weapons::tick(now);
             vehicles::tick(now);
             wardrobe::tick(now);
             teleport::tick(now);
             speedometer::tick(now);
             visuals::tick(now);
-            peds::tick();
+            peds::tick(now);
+            wearlook::tick(now);  // Wear Their Look: the look put back when the game dresses Jason or Lucia again (0.11.0)
             game::transformTick(now);
             npc::tick(now);
             bodyguards::tick(now);

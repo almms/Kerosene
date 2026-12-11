@@ -13,10 +13,13 @@ void bodyshapeTest(int& pass, int& fail, void (*frames)(int)) {
         for (size_t i = 0; i < it.size(); ++i) if (it[i].label == label) return int(i);
         return -1;
     };
-    // Wardrobe > Body Shape
-    const int home = row(0, "Wardrobe");
-    CHECK(home >= 0, "the main menu links to the Wardrobe");
-    const int wardrobe = ui::get(0).items[home].target;
+    // Player > Wardrobe > Body Shape
+    const int playerRow = row(0, "Player");
+    const int player = playerRow >= 0 ? ui::get(0).items[playerRow].target : -1;
+    const int home = player >= 0 ? row(player, "Wardrobe") : -1;
+    CHECK(home >= 0, "Player links to the Wardrobe");
+    if (home < 0) return;
+    const int wardrobe = ui::get(player).items[home].target;
     ui::push(wardrobe);
     int link = row(wardrobe, "Body Shape");
     CHECK(link >= 0 && ui::get(wardrobe).items[link].type == ui::Type::Link && ui::get(wardrobe).items[link].badge == ui::Badge::Exp,

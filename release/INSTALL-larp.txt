@@ -15,10 +15,14 @@ you want to install:
    [1] Find my game for me (recommended): it finds larp's folder (the one with bin\larp.exe:
        GIMZZY's build and larp-amd too), Nerr, Vodka and MiniXS by itself, shows you what it found
        and asks before installing. If it finds more than one it asks which.
-   [2] I'll paste the folder: you paste the folder you start the game from (larp's folder with
-       its bin folder, Nerr-Windows-x64, the folder with vodka.exe or with MiniXS.exe). To copy a
-       folder's path: open it in File Explorer, click the address bar, press Ctrl+C, then Ctrl+V
-       in the installer's window. Or drag the folder onto the window.
+   [2] I'll show you where my game is: drag the file you start the game with onto the window and
+       press Enter: its launcher (vodka-launcher.exe, larp-dilih's larp-launcher.exe, Nerr
+       Launcher.exe), larp.exe, vodka.exe, MiniXS.exe, or series-x.cmd / play.cmd. Or paste the
+       folder it is in. To copy a folder's path: open it in File Explorer, click the address bar,
+       press Ctrl+C, then Ctrl+V in the installer's window.
+   Not found by [1]? Open your emulator's launcher or start the game, then run install.bat again
+   and press 1: a running emulator is found by itself (close the game when it asks). Or drop that
+   launcher or .exe straight onto install.bat.
 
 On Nerr it finds the Nerr-Windows-x64 folder and installs into its runtime folder (see NERR below).
 On Vodka it finds the folder with vodka.exe and puts the loader beside vodka.exe (see VODKA below).
@@ -42,7 +46,7 @@ INSTALL BY HAND (1 minute)
 3. Copy EVERYTHING in this zip's "bin" and "mods" folders into larp's folder, so you end up with:
 
       larp\bin\xinput1_4.dll         the loader: starts ViceHook when larp starts
-      larp\mods\ViceHook.dll         the script hook Kerosene runs on (larp-support build, reports 0.3.2)
+      larp\mods\ViceHook.dll         the script hook Kerosene runs on (larp-support build, reports 0.3.3)
       larp\mods\Kerosene.asi         the menu
       larp\mods\Kerosene\           its data folder (keep the name)
 
@@ -56,13 +60,14 @@ INSTALL BY HAND (1 minute)
       Open the menu:   F4
       Controller:      RB + d-pad left   (PlayStation: R1 + left)
 
-   You can change the keys in Menu Settings > Hotkeys. larp uses F5 (force on-foot: W and S stop
+   You can change the keys in Settings > Hotkeys. larp uses F5 (force on-foot: W and S stop
    driving), F6 (lets the mouse go), F7 (its first-person view), F8 (vehicle camera auto-center),
    F9 and F10 itself (GIMZZY's build also F2), so Kerosene doesn't take those (0.10.2: the menu was
    on F5 before, which turned larp's force on-foot on and off).
    The keyboard works too in GIMZZY's build with keyboard = on.
 
-   Chinese: Menu Settings > Language > 简体中文, then restart the game (English is the default).
+   Other languages: Settings > Language (简体中文, Français, Deutsch, Español (Latinoamérica),
+   Português (Brasil), Русский, Türkçe), then restart the game (English is the default).
 
 
 NERR
@@ -107,7 +112,7 @@ Start the game with Play in the Vodka launcher and press F4.
 
 Vodka uses F5 (force on foot), F6 (cursor lock), F7 (its first-person view), F8 (vehicle camera
 auto-center), F9 (performance HUD) and F10 (its settings menu) itself, so under Vodka Kerosene's keys
-are F4 menu, F3 clean recording, F2 Ghost Observer, F11 Noclip and F12 First Person. Menu Settings >
+are F4 menu, F3 clean recording, F2 Ghost Observer, F11 Noclip and F12 First Person. Settings >
 Hotkeys > Emulator should say Vodka.
 
 To uninstall from Vodka: delete xinput1_4.dll and the mods folder beside vodka.exe.
@@ -129,7 +134,7 @@ By hand: copy everything in this zip's "mods" folder (not the bin folder) into
 Start the game with MiniXS and press F4. MiniXS uses F1 and F10 (its menu), F3 (its panel), F5 (force
 on-foot), F6 (mouse), F7 (first person), F8 (camera auto-center) and F12 (screenshot) itself, so
 Kerosene's keys there are: menu F4, clean recording F2, Ghost Observer Home, Noclip F11, First Person
-End. Menu Settings > Hotkeys > Emulator should say MiniXS (larp).
+End. Settings > Hotkeys > Emulator should say MiniXS (larp).
 
 To uninstall from MiniXS: delete ViceHook.dll, Kerosene.asi and the Kerosene folder from
 %LOCALAPPDATA%\larp\mods.
@@ -173,7 +178,7 @@ CONTROLS
    Move               Up / Down
    Change a value     Left / Right   (also pages through long lists)
    Select             Enter          (controller: A / cross)
-   Back               Backspace      (controller: B / circle)
+   Back               Backspace or -   (controller: B / circle)
    Ghost Observer     F1             (Nerr and MiniXS: Home; Vodka: F2)
    Noclip             F11
    First Person       F12            (MiniXS: End)
@@ -187,7 +192,18 @@ SDL3.dll is never replaced). By hand: copy sdl3\SDL3.dll into bin only if bin ha
 read your pad gets it from Kerosene as an Xbox pad (only then, and never next to a real Xbox pad, DS4Windows or Steam
 Input): no DS4Windows or Steam Input needed. settings.ini: pad_emulation=0 turns that off.
 
-Keyboard: with the menu open only its own keys (arrows, Enter, Backspace, numpad) are kept from the game, so WASD still
+Since 0.11.0 every hotkey can also be two buttons on a controller (Settings > Hotkeys: select a row, hold one button
+and press another), and the controller still works the menu while another program (Discord on your other monitor) is
+in front, as long as it doesn't cover the game. Picking a key, Esc gives it no key (Backspace cancels).
+
+Key Bindings (0.11.0, Settings > Key Bindings): any key, a combination such as Alt+E, or two controller buttons run any
+row of the menu with the menu closed (Add Binding, go to the row, press Enter, then the key).
+
+OPTISCALER: its overlay opens on Insert, and so does ViceHook's plugin reload, so one press did both. Settings > Hotkeys >
+Reload Plugins moves the reload to another key, or switches it off (Esc on the row); it's kept in ViceHook.ini beside
+ViceHook.dll, so it holds from the next start's first frame (needs this zip's ViceHook.dll).
+
+Keyboard: with the menu open only its own keys (arrows, Enter, Backspace, -, numpad) are kept from the game, so WASD still
 walks and drives. In the driver's seat W and S are the throttle and brake on every larp build: where one leaves them
 as the stick (MiniXS), Kerosene adds them. settings.ini: menu_keys_only=0 and keyboard_driving=0 turn these off.
 
@@ -228,8 +244,9 @@ Addons add their own pages to Kerosene's menu, under Addons on the main menu.
 
 - To install one, copy its .asi file into the mods folder in larp's folder (Nerr: runtime\mods; Vodka: the mods
   folder beside vodka.exe), next to Kerosene.asi and ViceHook.dll.
-  Then start the game (or press Insert in game to reload plugins) and open Addons.
-- Addons > Addon Settings switches each addon on or off, shows if one has crashed, and has its
+  Then start the game (or press Insert in game to reload plugins: ViceHook's reload key, which
+  Settings > Hotkeys > Reload Plugins can move or switch off, for OptiScaler's Insert) and open Addons.
+- Settings > Advanced > Addon Settings switches each addon on or off, shows if one has crashed, and has its
   limits. An addon that crashes three times in 30 seconds is switched off until you switch it on.
 - To remove one, delete its .asi. Its saved settings are in Kerosene\addons\<its id>.
 - install.bat leaves your addons alone when you update Kerosene.
@@ -271,7 +288,7 @@ IF EVERYTHING HAPPENS TWICE
 Two cars per spawn, every message twice: there are two copies of Kerosene (or of ViceHook) in the game.
 install.bat moves extra copies out for you. Keep exactly one Kerosene.asi and one ViceHook.dll in the mods folder: an older Kerosene.asi kept under
 another name, or a menu repackaged from Kerosene, counts as a copy. From 0.9.1 only one copy runs: an
-older one is stopped, and a notification names its file so you can delete it. Menu Settings >
+older one is stopped, and a notification names its file so you can delete it. Settings > Advanced >
 Diagnostics > One Copy Check shows the state.
 
 
@@ -279,7 +296,7 @@ GOOD TO KNOW
 ------------
 
 - Rows marked EXP are experimental. Rows marked N/A can't work in this game build yet; the row
-  says what to use instead. Menu Settings > Diagnostics checks everything live.
+  says what to use instead. Settings > Advanced > Diagnostics checks everything live.
 - Not affiliated with Rockstar Games or Take-Two Interactive. This zip contains no game files.
 - Licences for Kerosene, ViceHook and the data they use are in the "licenses" folder.
 

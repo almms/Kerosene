@@ -5,6 +5,16 @@ node_modules/
 .astro/
 __pycache__/
 tests/sim/run/
+tests/sim/run_remember/
+tests/sim/run_heat/
+tests/sim/run_health/
+tests/sim/run_jump/
+tests/sim/run_drive/
+tests/sim/run_grip/
+tests/sim/run_vjump/
+tests/sim/run_padkeys/
+tests/sim/run_new/
+tests/sim/run_update/
 tests/sim/sim
 *.obj
 *.pdb
@@ -38,6 +48,8 @@ scripthook-vi-main/
 test_build.cmd
 test_build.cmd.*
 release_*.cmd
+build_vicehook_only.cmd
+_to_delete/
 research/*
 !research/*/
 research/*/*

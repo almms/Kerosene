@@ -114,7 +114,7 @@ std::string describe(const Loc& l) {
     std::string s = l.area.empty() ? i18n::name("category", l.region, l.region) : i18n::name("location", l.area, l.area);
     s += "  |  " + i18n::name("category", l.cat, l.cat);
     if (l.fixed) s += "  |  Exact spot (checked in game).";
-    else s += g_calPoints ? util::fmt("  |  Map position, calibrated from %d checked place%s.", g_calPoints, g_calPoints == 1 ? "" : "s")
+    else s += g_calPoints ? util::fmt("  |  Map position, calibrated from %d checked place%s.", g_calPoints, i18n::plural(g_calPoints))
                           : std::string("  |  Approximate map position: if you land off, go to the right spot and use Fix Last Location.");
     if (hasFlag(l, "enterable")) s += " Has an interior (you land outside or on the roof until fixed).";
     if (hasFlag(l, "unconfirmed") || hasFlag(l, "may-not-exist")) s += " Not confirmed by the mappers.";
@@ -292,6 +292,21 @@ std::string check(const std::string& category, int first, int count) {
                      category.c_str(), done, ok, water, failed, sank, ok ? int(totalMs / std::max(1, done - failed)) : 0, slowest, slowName.c_str());
 }
 
+std::vector<Place> find(const std::string& query, const Vector3& from, size_t max) {
+    const std::string q = util::lower(util::trim(query));
+    std::vector<std::pair<float, size_t>> hits;
+    for (size_t i = 0; i < g_locs.size(); ++i) {
+        if (!q.empty() && g_locs[i].key.find(q) == std::string::npos) continue;
+        const Vector3 t = target(g_locs[i]);
+        hits.push_back({std::hypot(t.x - from.x, t.y - from.y), i});
+    }
+    const size_t n = std::min(max, hits.size());  // only the nearest are needed: no full sort of 1,400
+    std::partial_sort(hits.begin(), hits.begin() + n, hits.end());
+    std::vector<Place> out;
+    for (size_t k = 0; k < n; ++k) out.push_back({displayName(g_locs[hits[k].second]), target(g_locs[hits[k].second])});
+    return out;
+}
+
 std::vector<std::string> ids(const std::string& category) {
     std::vector<std::string> out;
     const std::string c = util::lower(category);
@@ -358,7 +373,7 @@ int buildMenu() {
                 saveFixes();
                 calibrate();
                 util::notify("%s fixed (%.0f m from the map position). %d checked place%s now calibrate the rest.", shown.c_str(), off,
-                             g_calPoints, g_calPoints == 1 ? "" : "s");
+                             g_calPoints, i18n::plural(g_calPoints));
             })
             .val([] { return g_last >= 0 ? displayName(g_locs[size_t(g_last)]) : std::string(); })
             .action("Clear Fix for Last Location", "Back to its map position.", [] {

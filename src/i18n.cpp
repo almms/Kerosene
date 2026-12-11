@@ -11,15 +11,36 @@
 // shows at once instead of being hidden by an old copy. When another language loads, en-US.ini is read only to
 // check its format strings: a translation whose %d / %s don't match the English (it would crash a printf) is
 // dropped, and English shows in its place.
+//
+// More languages (0.11.0): one table of the languages Kerosene ships (kLanguages below), headings upper-cased the
+// way the selected language does it (Turkish i -> I with a dot, accents and Cyrillic kept), after the language list
+// of pull requests #80 (French, urattems), #73 (Brazilian Portuguese, Guilherme) and #51 (Turkish, akarakalp).
 #include "kerosene.h"
 
 #include <cctype>
 #include <cstring>
+#include <iterator>
 #include <map>
 #include <unordered_map>
 
 namespace i18n {
 namespace {
+// The languages in the Language list, in its order: settings.ini code, and the name in the language itself (so
+// anyone can find theirs whatever language the menu is in). A locale file is data/locales/<code>.ini.
+struct Language {
+    const char* code;
+    const char* name;
+};
+constexpr Language kLanguages[] = {
+    {"en-US", "English (US)"},
+    {"zh-CN", "\xE7\xAE\x80\xE4\xBD\x93\xE4\xB8\xAD\xE6\x96\x87"},  // 简体中文
+    {"fr-FR", "Fran\xC3\xA7" "ais"},                                          // Français
+    {"de-DE", "Deutsch"},
+    {"es-MX", "Espa\xC3\xB1ol (Latinoam\xC3\xA9rica)"},                     // Español (Latinoamérica)
+    {"pt-BR", "Portugu\xC3\xAAs (Brasil)"},                                   // Português (Brasil)
+    {"ru-RU", "\xD0\xA0\xD1\x83\xD1\x81\xD1\x81\xD0\xBA\xD0\xB8\xD0\xB9"},  // Русский
+    {"tr-TR", "T\xC3\xBCrk\xC3\xA7" "e"},                                   // Türkçe
+};
 std::string g_language = "en-US";
 std::unordered_map<std::string, std::string> g_active;  // the selected language's entries; empty for English
 
@@ -105,7 +126,7 @@ bool hasPercentN(const std::string& s) {
 }  // namespace
 
 bool setLanguage(const std::string& requested) {
-    const std::string selected = requested == "zh-CN" ? "zh-CN" : "en-US";
+    const std::string selected = languageCode(languageIndex(requested));
     g_active.clear();
     if (selected != "en-US") {
         const std::map<std::string, std::string> english = readLocale("en-US.ini");
@@ -137,7 +158,45 @@ bool load() {
 
 const std::string& language() { return g_language; }
 
-std::vector<std::string> languages() { return {"English (US)", "简体中文"}; }
+std::vector<std::string> languages() {
+    std::vector<std::string> names;
+    for (const Language& l : kLanguages) names.emplace_back(l.name);
+    return names;
+}
+
+int languageIndex(std::string_view code) {
+    for (int i = 0; i < int(std::size(kLanguages)); ++i)
+        if (code == kLanguages[i].code) return i;
+    return 0;
+}
+
+const char* languageCode(int index) {
+    return index >= 0 && index < int(std::size(kLanguages)) ? kLanguages[index].code : kLanguages[0].code;
+}
+
+// The "s" of an English plural ("%d piece%s"): other languages get "", and write the word in a form that suits any
+// count ("pièce(s)", "Teil(e)"), since their plurals aren't an added "s".
+const char* plural(long long n) { return g_language == "en-US" && n != 1 ? "s" : ""; }
+
+// A page title in capitals, the way the selected language writes them: Windows' linguistic casing for that locale
+// (French and German accents, Cyrillic, Turkish i -> \xC4\xB0), ASCII only for English and Chinese.
+std::string heading(std::string_view source) {
+    std::string title = tr(source);
+#ifdef _WIN32
+    if (g_language != "en-US" && g_language != "zh-CN" && !title.empty()) {
+        const std::wstring wide = util::toWide(title);
+        const std::wstring locale = util::toWide(g_language);
+        const DWORD how = LCMAP_UPPERCASE | LCMAP_LINGUISTIC_CASING;
+        const int n = LCMapStringEx(locale.c_str(), how, wide.data(), int(wide.size()), nullptr, 0, nullptr, nullptr, 0);
+        if (n > 0) {
+            std::wstring up(size_t(n), L'\0');
+            if (LCMapStringEx(locale.c_str(), how, wide.data(), int(wide.size()), up.data(), n, nullptr, nullptr, 0) > 0)
+                return util::toUtf8(up);
+        }
+    }
+#endif
+    return util::upper(title);
+}
 
 std::string tr(std::string_view source) {
     if (source.empty()) return {};
