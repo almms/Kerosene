@@ -378,6 +378,7 @@ int buildMenu() {
     ui::get(advancedM).remember = false;
     int diag = ui::create("Diagnostics", "diagnostics");
     int dev = ui::create("Developer & Debug", "developer");
+    int thumbsM = thumbs::buildMenu();
     int about = ui::create("About", "about");
     int keysM = ui::create("Hotkeys", "hotkeys");
     const int bindM = keybinds::buildMenu();  // Key Bindings (0.11.0, Gamen0ut's #109)
@@ -440,6 +441,7 @@ int buildMenu() {
         .link("Addon Settings", addons::settingsMenu(), "Switch addons on and off, rescan for new ones, their limits.")
         .link("Diagnostics", diag, "What this game build supports, checked live.")
         .link("Developer & Debug", dev, "Live performance metrics, runtime state, player/interior info and recent diagnostic logs.")
+        .link("Thumbnail Cache", thumbsM, "Automatic vehicle & clothing thumbnail generation, disk cache status, and preview cards.")
         .action("Reload Data Files", "Re-read vehicles.txt, peds.txt, bookmarks.txt and locations.txt from the Kerosene folder.", [] {
             models::load();
             bookmarks::load();

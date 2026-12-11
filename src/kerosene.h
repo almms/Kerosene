@@ -720,3 +720,18 @@ bool giveItem(const Ped& p, uint32_t item, int count, std::string* why);
 bool giveItemRaw(const Ped& p, uint32_t item, uint64_t c3, uint64_t c4, uint64_t c5, std::string* why);              // waits: worker fiber only
 int slot();
 }
+namespace thumbs {
+void load();
+void save();
+void tick(double now);
+void drawPreviewCard();
+void setHoveredVehicle(const std::string& modelName, const std::string& displayName);
+void setHoveredClothing(uint32_t itemId, const std::string& displayName, const std::string& catName);
+void clearHover();
+void onVehicleSpawned(const Vehicle& v, const std::string& modelName);
+void onClothingApplied(const Ped& p, uint32_t itemId);
+int buildMenu();
+bool& showCards();
+bool& autoCapture();
+void rescan();
+}

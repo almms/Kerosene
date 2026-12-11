@@ -640,7 +640,6 @@ void close() {
         util::notify("Key binding cancelled");
     }
 }
-}
 bool isOpen() { return g_open; }
 bool hidden() { return settings.cleanMode && !g_open; }
 

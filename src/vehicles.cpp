@@ -580,6 +580,8 @@ void spawnNow(uint64_t key, const std::string& label0, const std::string& setup)
 
     // 5. Its first second is watched (vehicles::tick): one that sinks through the ground is put back.
     g_watch.push_back({v, spot, label, util::now() + 1.0});
+    const models::Model* known = models::find(models::VEHICLES, key);
+    thumbs::onVehicleSpawned(v, known ? known->name : label);
 }
 
 // label: what to show (the typed text for typed spawns, the pretty name for list entries).
@@ -645,7 +647,10 @@ void captureCurrent() {
     });
 }
 
-void addModelItems(ui::Menu& menu, const std::vector<int>& idx, const std::string& filter) {
+struct HoverVehicle { std::string model; std::string display; };
+std::vector<HoverVehicle> g_catHover, g_searchHover;
+
+void addModelItems(ui::Menu& menu, const std::vector<int>& idx, const std::string& filter, std::vector<HoverVehicle>* hoverOut = nullptr) {
     auto& all = models::list(models::VEHICLES);
     std::string f = util::lower(filter);
     std::vector<std::string> seen;
@@ -665,6 +670,7 @@ void addModelItems(ui::Menu& menu, const std::vector<int>& idx, const std::strin
             const vpresets::Setup s = vpresets::decode(setup);
             pretty = !s.name.empty() && m.category != "Captured" ? variantName(m.name, s, s.name) : s.name.empty() ? util::fmt("%s (captured version)", pretty.c_str()) : s.name;
         }
+        if (hoverOut) hoverOut->push_back({m.name, pretty});
         menu.action(pretty, modelDesc(m), [key, pretty, setup] { spawn(key, pretty, setup); });
         if (m.state < 0) menu.na();
     }
@@ -758,21 +764,42 @@ int buildSpawner() {
     g_searchMenu = ui::create("Search Vehicles", "vehicle_search");
 
     ui::get(g_catMenu).rebuild = [](ui::Menu& m) {
+        g_catHover.clear();
         auto& cats = models::categories(models::VEHICLES);
         if (g_cat < 0 || g_cat >= int(cats.size())) return;
         m.title = i18n::name("category", cats[size_t(g_cat)].name, cats[size_t(g_cat)].name);
         m.action(util::fmt("Search in %s", i18n::tr(m.title).c_str()), "Filter this category by name.", [] { searchPrompt(ui::currentMenu()); });
-        if (!m.filter.empty()) m.action("Clear Search", "Show the whole category again.", [] { ui::get(ui::currentMenu()).filter.clear(); ui::refresh(); });
-        addModelItems(m, cats[size_t(g_cat)].items, m.filter);
+        g_catHover.push_back({});
+        if (!m.filter.empty()) {
+            m.action("Clear Search", "Show the whole category again.", [] { ui::get(ui::currentMenu()).filter.clear(); ui::refresh(); });
+            g_catHover.push_back({});
+        }
+        addModelItems(m, cats[size_t(g_cat)].items, m.filter, &g_catHover);
     };
+    ui::get(g_catMenu).onFocus = [](int sel) {
+        if (sel >= 0 && size_t(sel) < g_catHover.size() && !g_catHover[size_t(sel)].model.empty())
+            thumbs::setHoveredVehicle(g_catHover[size_t(sel)].model, g_catHover[size_t(sel)].display);
+        else
+            thumbs::clearHover();
+    };
+    ui::get(g_catMenu).onLeave = [] { thumbs::clearHover(); };
     ui::get(g_searchMenu).rebuild = [](ui::Menu& m) {
+        g_searchHover.clear();
         m.action("Search...", "Type part of a model name, e.g. \"dom\" for every Dominator.", [] { searchPrompt(g_searchMenu); })
             .val([] { return ui::get(g_searchMenu).filter.empty() ? std::string("(type)") : "\"" + ui::get(g_searchMenu).filter + "\""; });
+        g_searchHover.push_back({});
         if (ui::get(g_searchMenu).filter.empty()) return;
         std::vector<int> all(models::list(models::VEHICLES).size());
         for (size_t i = 0; i < all.size(); ++i) all[i] = int(i);
-        addModelItems(m, all, m.filter);
+        addModelItems(m, all, m.filter, &g_searchHover);
     };
+    ui::get(g_searchMenu).onFocus = [](int sel) {
+        if (sel >= 0 && size_t(sel) < g_searchHover.size() && !g_searchHover[size_t(sel)].model.empty())
+            thumbs::setHoveredVehicle(g_searchHover[size_t(sel)].model, g_searchHover[size_t(sel)].display);
+        else
+            thumbs::clearHover();
+    };
+    ui::get(g_searchMenu).onLeave = [] { thumbs::clearHover(); };
 
     ui::get(id).rebuild = [](ui::Menu& m) {
         m.toggle("Spawn Inside", &g_spawnInside, "Seat you in the driver's seat as soon as it spawns. Off: it appears in the "

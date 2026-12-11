@@ -93,6 +93,7 @@ void uiMain() {
     remember::load();
     speedometer::load();
     visuals::load();
+    thumbs::load();
     models::load();
     bookmarks::load();
     locations::load();
@@ -150,6 +151,7 @@ void uiMain() {
             heat::tick(now);
             remember::tick(now);
             updates::tick(now);
+            thumbs::tick(now);
             weapons::tick(now);
             vehicles::tick(now);
             wardrobe::tick(now);
@@ -176,6 +178,7 @@ void uiMain() {
             visuals::draw();
             speedometer::draw();
             ui::drawPerfOverlay();
+            thumbs::drawPreviewCard();
         }
         WAIT(0);
     }
