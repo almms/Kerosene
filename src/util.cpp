@@ -7,6 +7,8 @@
 
 #include <algorithm>
 #include <cstdlib>
+#include <deque>
+#include <mutex>
 
 extern HMODULE g_module;  // main.cpp
 
@@ -22,12 +24,37 @@ std::string fmt(const char* f, ...) {
     return buf;
 }
 
+namespace {
+constexpr size_t kMaxRecentLogs = 32;
+std::mutex g_logMu;
+std::deque<std::string> g_recentLogs;
+int g_logCount = 0;
+
+void pushRecentLog(const char* msg) {
+    std::lock_guard<std::mutex> lk(g_logMu);
+    ++g_logCount;
+    g_recentLogs.emplace_back(msg ? msg : "");
+    if (g_recentLogs.size() > kMaxRecentLogs) g_recentLogs.pop_front();
+}
+}  // namespace
+
+std::vector<std::string> recentLogs() {
+    std::lock_guard<std::mutex> lk(g_logMu);
+    return {g_recentLogs.begin(), g_recentLogs.end()};
+}
+
+int logCount() {
+    std::lock_guard<std::mutex> lk(g_logMu);
+    return g_logCount;
+}
+
 void log(const char* f, ...) {
     char buf[1024];
     va_list ap;
     va_start(ap, f);
     vsnprintf(buf, sizeof(buf), f, ap);
     va_end(ap);
+    pushRecentLog(buf);
     logLine((std::string("[Kerosene] ") + buf).c_str());
 }
 
@@ -38,6 +65,7 @@ void notify(const char* f, ...) {
     va_start(ap, f);
     vsnprintf(buf, sizeof(buf), translated.c_str(), ap);
     va_end(ap);
+    pushRecentLog(buf);
     logLine((std::string("[Kerosene] ") + buf).c_str());
     if (!ui::settings.cleanMode) showNotification(buf);
 }

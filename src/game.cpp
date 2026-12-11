@@ -534,6 +534,7 @@ static bool restoreOriginalImpl() {
     Ped cur = me();
     if (!g_original.valid()) return false;
     if (cur == g_original) { hide(g_original, false); clearOriginal(); return true; }
+    bool respawnedOriginal = false;
     if (!exists(g_original)) {  // the game dropped it: get the story character back from its persistent record
         Ped back = storyPed(g_originalChar);
         if (!exists(back)) {
@@ -541,6 +542,7 @@ static bool restoreOriginalImpl() {
             return false;
         }
         g_original = back;
+        respawnedOriginal = true;
     }
     // From a borrowed NPC you come back beside it (it stays in the world, in its seat if it has one); from a model copy,
     // where it is, and into its seat once the copy is gone.
@@ -552,7 +554,8 @@ static bool restoreOriginalImpl() {
     hide(g_original, false);
     teleport(g_original, pos);
     ENTITY::SET_ENTITY_HEADING(g_original, h);
-    if (!takeControl(g_original, wasBorrowed ? FALSE : TRUE)) {
+    // Keep g_original's own outfit and equipment when it already existed in the world (fresh=FALSE).
+    if (!takeControl(g_original, (wasBorrowed || !respawnedOriginal) ? FALSE : TRUE)) {
         hide(g_original, true);
         return false;
     }
@@ -564,6 +567,7 @@ static bool restoreOriginalImpl() {
     }
     show(g_original);
     clearOriginal();
+    bodyshape::invalidate();
     return true;
 }
 

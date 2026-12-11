@@ -57,6 +57,8 @@ std::string fmt(const char* f, ...);
 void notify(const char* f, ...);  // corner notification (skipped in clean recording mode) + one log line
 void toast(const char* f, ...);   // corner notification only: for when the same event already has its own log line
 void log(const char* f, ...);     // ViceHook.log, prefixed "[Kerosene]"
+std::vector<std::string> recentLogs();
+int logCount();
 std::string upper(std::string s);
 std::string lower(std::string s);
 std::string trim(const std::string& s);
@@ -202,6 +204,8 @@ struct Menu {
     int tex = -2;
     std::vector<Item> items;
     std::function<void(Menu&)> rebuild;  // dynamic menus: run on enter and on ui::refresh()
+    std::function<void(int)> onFocus;    // called when selected row changes (or menu opens/refreshes)
+    std::function<void()> onLeave;       // called when leaving or closing this menu
     std::string filter;                  // search text for long lists
 
     Menu& action(std::string label, std::string desc, std::function<void()> fn);
@@ -240,6 +244,9 @@ bool keyDown(int vk);
 bool keyPressed(int vk);  // went down this frame
 
 void tick(double now, float dt);  // input, navigation, menu drawing
+struct PerfStats { float fps = 0.f; float frameMs = 0.f; float uiMs = 0.f; float drawMs = 0.f; };
+const PerfStats& perfStats();
+void drawPerfOverlay();
 bool hidden();                    // clean recording mode: draw nothing
 // Hide From Capture: ask Windows to leave ViceHook's overlay window (the menu, HUDs and visuals) out of screen
 // capture (OBS display capture, screenshots, screen sharing) while you still see it. Windows 10 2004 or later.
@@ -266,6 +273,10 @@ struct Settings {
     bool cleanMode = false;     // clean recording: hide all Kerosene drawing and notifications
     bool showHints = true;      // footer key hints
     bool pricedown = true;      // page titles in Pricedown (Kerosene\pricedown letter images)
+    bool animations = true;     // fade and highlight slide animations
+    bool wrapNav = true;        // wrap from bottom to top and top to bottom
+    int navSpeed = 0;           // 0 Normal, 1 Fast, 2 Instant repeat
+    bool perfOverlay = false;   // compact FPS / frame-time HUD in the top-right corner
     std::string language = "en-US";  // locale file selected for the next plugin reload
     int keys[5] = {0, 0, 0, 0, 0}; // hotkeys by ui::Hotkey; 0: automatic (see hotkey())
 };

@@ -16,11 +16,12 @@
 #include <cctype>
 #include <cstring>
 #include <map>
+#include <unordered_map>
 
 namespace i18n {
 namespace {
 std::string g_language = "en-US";
-std::map<std::string, std::string> g_active;  // the selected language's entries; empty for English
+std::unordered_map<std::string, std::string> g_active;  // the selected language's entries; empty for English
 
 uint64_t fnv1a(std::string_view s) {
     uint64_t h = 14695981039346656037ull;
@@ -140,10 +141,12 @@ std::vector<std::string> languages() { return {"English (US)", "简体中文"}; 
 
 std::string tr(std::string_view source) {
     if (source.empty()) return {};
+    if (g_active.empty()) return std::string(source);
     return lookup(textKey(source), source);
 }
 
 std::string name(const char* domain, std::string_view id, std::string_view fallback) {
+    if (g_active.empty()) return std::string(fallback);
     std::string key = "name.";
     key += domain ? domain : "text";
     key += ".";
@@ -152,6 +155,7 @@ std::string name(const char* domain, std::string_view id, std::string_view fallb
 }
 
 std::string nameHash(const char* domain, uint32_t id, std::string_view fallback) {
+    if (g_active.empty()) return std::string(fallback);
     char b[16];
     snprintf(b, sizeof(b), "0X%08X", id);
     return name(domain, b, fallback);

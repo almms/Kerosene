@@ -1652,6 +1652,12 @@ void simSet(bool on, int who) {
     g_simWho = who == JASON ? JASON : LUCIA;
 }
 
+void invalidate() {
+    g_nextBind = 0;
+    g_bodyDirty = true;
+    g_boundSkel = 0;
+}
+
 void tick(double now) {
     load();
     if (g_dirtySave && now >= g_saveAt) {

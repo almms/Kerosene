@@ -142,6 +142,7 @@ void uiMain() {
             noclip::drawHud();
             visuals::draw();
             speedometer::draw();
+            ui::drawPerfOverlay();
         }
         WAIT(0);
     }

@@ -62,6 +62,11 @@ void load() {
     s.snow = ini.geti("snow", s.snow) != 0;
     s.showHints = ini.geti("show_hints", s.showHints) != 0;
     s.pricedown = ini.geti("pricedown_headings", s.pricedown) != 0;
+    s.animations = ini.geti("animations", s.animations) != 0;
+    s.wrapNav = ini.geti("wrap_nav", s.wrapNav) != 0;
+    s.navSpeed = std::max(0, std::min(2, ini.geti("nav_speed", s.navSpeed)));
+    s.perfOverlay = ini.geti("perf_overlay", s.perfOverlay) != 0;
+    wardrobe::hoverPreviewEnabled() = ini.geti("wardrobe_hover_preview", wardrobe::hoverPreviewEnabled() ? 1 : 0) != 0;
     s.textNudge = std::max(-0.3f, std::min(0.3f, ini.getf("text_nudge", s.textNudge)));
     s.experimental = ini.geti("experimental", s.experimental) != 0;
     for (int i = 0; i < int(ui::Hotkey::Count); ++i) {
@@ -102,6 +107,11 @@ void save() {
     ini.seti("snow", s.snow);
     ini.seti("show_hints", s.showHints);
     ini.seti("pricedown_headings", s.pricedown);
+    ini.seti("animations", s.animations);
+    ini.seti("wrap_nav", s.wrapNav);
+    ini.seti("nav_speed", s.navSpeed);
+    ini.seti("perf_overlay", s.perfOverlay);
+    ini.seti("wardrobe_hover_preview", wardrobe::hoverPreviewEnabled() ? 1 : 0);
     ini.set("language", s.language.empty() ? "en-US" : s.language);
     ini.setf("text_nudge", s.textNudge);
     ini.seti("experimental", s.experimental);
@@ -119,6 +129,7 @@ void save() {
 int buildMenu() {
     int id = ui::create("Menu Settings", "menu_settings");
     int diag = ui::create("Diagnostics", "diagnostics");
+    int dev = ui::create("Developer & Debug", "developer");
     int about = ui::create("About", "about");
     int keysM = ui::create("Hotkeys", "hotkeys");
     std::vector<std::string> accents = ui::themeNames();
@@ -141,6 +152,10 @@ int buildMenu() {
         .toggle("Snow", &s.snow, "Falling snow in the banner on the Christmas theme (and custom themes with snow=1). Off: the menu is completely still while you aren't moving through it.", persist)
         .toggle("Footer Key Hints", &s.showHints, "Show the controls under the menu.", persist)
         .toggle("Pricedown Headings", &s.pricedown, "Page titles in the GTA Pricedown font. Off: the overlay's Segoe UI.", persist)
+        .toggle("Menu Animations", &s.animations, "Fade and highlight slide animations. Off: instant menu response.", persist)
+        .toggle("Wrap Navigation", &s.wrapNav, "Wrap from the bottom of a list back to the top (and vice versa).", persist)
+        .list("Navigation Speed", &s.navSpeed, {"Normal", "Fast", "Instant"}, "How quickly held Up/Down/Left/Right keys repeat.", persist)
+        .toggle("Performance Overlay", &s.perfOverlay, "Show a compact FPS, frame-time and worker status box in the top-right corner.", persist)
         .list("Language", &g_languageChoice, i18n::languages(), "Saved to settings.ini; reload the plugin for the new language to take effect.", [] {
             ui::settings.language = g_languageChoice == 1 ? "zh-CN" : "en-US";
             save();
@@ -153,6 +168,7 @@ int buildMenu() {
                 "For OBS: while the menu is closed, Kerosene draws nothing (no marker, freecam bar or notifications). Hotkey: see Hotkeys.")
         .link("Hotkeys", keysM, "The keys that open the menu, toggle clean recording, Ghost Observer, Noclip and First Person. Press one, then the new key.")
         .link("Diagnostics", diag, "What this game build supports, checked live.")
+        .link("Developer & Debug", dev, "Live performance metrics, runtime state, player/interior info and recent diagnostic logs.")
         .action("Reload Data Files", "Re-read vehicles.txt, peds.txt, bookmarks.txt and locations.txt from the Kerosene folder.", [] {
             models::load();
             bookmarks::load();
@@ -294,6 +310,54 @@ int buildMenu() {
             m.info(util::fmt("%s: %s", c.feature, c.name), ok ? "Bound in this game build." : "NOT found in this game build: the feature can't work.",
                    [ok] { return i18n::tr(ok ? "bound" : "MISSING"); });
             if (!ok) m.na();
+        }
+    };
+
+    ui::get(dev).rebuild = [persist](ui::Menu& m) {
+        m.toggle("Performance Overlay", &ui::settings.perfOverlay, "Show compact FPS and frame-time overlay in the top-right corner.", persist)
+            .info("FPS / Frame Time", "Smoothed frame rate and frame delta.", [] {
+                const ui::PerfStats& p = ui::perfStats();
+                return util::fmt("%.0f FPS (%.2f ms)", p.fps, p.frameMs);
+            })
+            .info("UI Tick / Draw", "Time spent in Kerosene UI update and menu rendering.", [] {
+                const ui::PerfStats& p = ui::perfStats();
+                return util::fmt("%.2f / %.2f ms", p.uiMs, p.drawMs);
+            })
+            .info("Worker Fiber", "Background job queue state.", [] {
+                return jobs::busy() ? util::fmt("%s (%zu queued)", jobs::current(), jobs::queued()) : std::string("idle");
+            })
+            .info("Emulator / Session", "Detected host layer and current game session ID.", [] {
+                return util::fmt("%s (%s)", ui::layerName(), util::gameSessionId().c_str());
+            })
+            .info("Player Ped", "Current player ped handle and model key.", [] {
+                const Ped me = game::me();
+                if (!game::exists(me)) return std::string("none");
+                return util::fmt("0x%016llX (%s)", (unsigned long long)game::modelOf(me), peds::nameOf(game::modelOf(me)).c_str());
+            })
+            .info("Position / Interior", "Current world coordinates and interior handle (0 = outdoors).", [] {
+                const Ped me = game::me();
+                if (!game::exists(me)) return std::string("-");
+                const Vector3 c = game::coords(me);
+                const int intr = INTERIOR::GET_INTERIOR_FROM_ENTITY(me);
+                return util::fmt("%.1f, %.1f, %.1f (int %d)", c.x, c.y, c.z, intr);
+            })
+            .action("Dump Diagnostics to Log", "Write current performance, runtime and recent log summary to ViceHook.log.", [] {
+                const ui::PerfStats& p = ui::perfStats();
+                const Ped me = game::me();
+                const Vector3 c = game::exists(me) ? game::coords(me) : Vector3{};
+                const int intr = game::exists(me) ? INTERIOR::GET_INTERIOR_FROM_ENTITY(me) : 0;
+                util::log("dev: fps=%.1f frame=%.2fms ui=%.2fms draw=%.2fms layer=%s me=0x%016llX pos=(%.1f,%.1f,%.1f) interior=%d logs=%d",
+                          p.fps, p.frameMs, p.uiMs, p.drawMs, ui::layerName(),
+                          game::exists(me) ? (unsigned long long)game::modelOf(me) : 0ull, c.x, c.y, c.z, intr, util::logCount());
+                util::notify("Diagnostics written to ViceHook.log");
+            })
+            .action("Refresh View", "Reload recent log lines.", [] { ui::refresh(); });
+        const std::vector<std::string> logs = util::recentLogs();
+        m.info("Recent Logs", util::fmt("%d total log entries this session.", util::logCount()),
+               [n = logs.size()] { return util::fmt("last %zu", n); });
+        for (size_t i = logs.size(); i > 0; --i) {
+            const std::string& line = logs[i - 1];
+            m.info(line, line, [] { return std::string(); });
         }
     };
 

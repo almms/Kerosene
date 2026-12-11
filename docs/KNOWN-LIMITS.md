@@ -160,3 +160,8 @@ marked **N/A**, and say what to use instead.
   turn it off: use one of the two.
 - Ped relationship groups (who likes or hates you) and wanted-level tuning: not in the menu yet. Their natives
   aren't verified in GTA VI and the game's own scripts don't call them. See `research\relationships\NOTES.md`.
+- Indoor weapon restrictions: not implemented. `sdk\vicehook\inc\natives.h` (build 1.0.2.1) has no verified native to
+  bypass interior/safehouse weapon restrictions (no `SET_PED_RESET_FLAG`, `SET_PED_CAN_SWITCH_WEAPON`, or interior
+  weapon-restriction override). Additionally, `PAD::ENABLE_CONTROL_ACTION` in GTA VI takes a 32-bit `Hash` action ID
+  rather than a sequential enum, and the weapon-wheel/aim/fire action hashes and engine interior-restriction flags in
+  `game_scarlett_master.exe` 1.0.2.1 are not yet mapped or verified in-game.

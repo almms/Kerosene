@@ -332,6 +332,29 @@ std::vector<Frame> g_nav;
 bool g_open = false, g_blockLinger = false;
 float g_fade = 0.f, g_hl = 0.f;
 bool g_snap = true;
+int g_focusMenu = -1, g_focusSel = -1;
+bool g_themesLoaded = false;
+FILETIME g_themesDirTime{};
+
+void notifyFocus() {
+    if (!g_open || g_nav.empty()) return;
+    const Frame& f = g_nav.back();
+    if (f.menu == g_focusMenu && f.sel == g_focusSel) return;
+    g_focusMenu = f.menu;
+    g_focusSel = f.sel;
+    Menu& m = get(f.menu);
+    if (m.onFocus) m.onFocus(f.sel);
+}
+
+void notifyLeave(int menuId) {
+    if (menuId < 0 || menuId >= int(g_menus.size())) return;
+    Menu& m = get(menuId);
+    if (m.onLeave) m.onLeave();
+    if (g_focusMenu == menuId) {
+        g_focusMenu = -1;
+        g_focusSel = -1;
+    }
+}
 
 void clampScroll(Frame& f, int n) {
     int vis = std::min(n, th::MaxVisible);
@@ -418,16 +441,22 @@ static void runRebuild(int id) {
 
 void push(int id) {
     if (id < 0 || id >= int(g_menus.size())) return;
+    if (!g_nav.empty()) notifyLeave(g_nav.back().menu);
     runRebuild(id);
     g_nav.push_back({id, 0, 0});
     g_snap = true;
+    g_focusMenu = -1;
+    g_focusSel = -1;
 }
 void pop() {
     if (g_nav.size() > 1) {
+        notifyLeave(g_nav.back().menu);
         g_nav.pop_back();
         runRebuild(g_nav.back().menu);
         clampScroll(g_nav.back(), int(get(g_nav.back().menu).items.size()));
         g_snap = true;
+        g_focusMenu = -1;
+        g_focusSel = -1;
     } else {
         close();
     }
@@ -436,15 +465,28 @@ void refresh() {
     if (g_nav.empty()) return;
     runRebuild(g_nav.back().menu);
     clampScroll(g_nav.back(), int(get(g_nav.back().menu).items.size()));
+    g_focusMenu = -1;
+    g_focusSel = -1;
 }
 void open() {
     if (g_nav.empty()) push(0);
     else refresh();
     g_open = true;
-    reloadThemes();  // pick up theme files added while the menu was closed
+    g_focusMenu = -1;
+    g_focusSel = -1;
+    FILETIME t{};
+    if (!g_themesLoaded || (fileTime(themesDir(), &t) && CompareFileTime(&t, &g_themesDirTime) != 0)) {
+        reloadThemes();
+        g_themesLoaded = true;
+        g_themesDirTime = t;
+    }
     g_snap = true;
 }
-void close() { g_open = false; g_blockLinger = true; }
+void close() {
+    if (!g_nav.empty()) notifyLeave(g_nav.back().menu);
+    g_open = false;
+    g_blockLinger = true;
+}
 bool isOpen() { return g_open; }
 bool hidden() { return settings.cleanMode && !g_open; }
 
@@ -766,25 +808,32 @@ static void pollPad() {
 // in front, and the overlay still isn't showing, say why in the log (once per open): which window was in front,
 // whether it fills the screen, and which window the overlay covers.
 static void overlayWatch(double now, bool open) {
-    static double s_hiddenSince = 0;
+    static double s_hiddenSince = 0, s_nextCheck = 0;
     static bool s_logged = false;
+    static HWND s_cachedOverlay = nullptr;
     if (!open) { s_hiddenSince = 0; s_logged = false; return; }
+    if (now < s_nextCheck) return;
+    s_nextCheck = now + 0.5;
     HWND fg = GetForegroundWindow();
     DWORD pid = 0;
     if (fg) GetWindowThreadProcessId(fg, &pid);
     if (!fg || pid != GetCurrentProcessId()) { s_hiddenSince = 0; return; }
-    struct Find { HWND hwnd; } f{nullptr};
-    EnumWindows([](HWND h, LPARAM p) -> BOOL {
-        DWORD wp = 0;
-        GetWindowThreadProcessId(h, &wp);
-        wchar_t cls[32] = {};
-        if (wp == GetCurrentProcessId() && GetClassNameW(h, cls, 32) && wcscmp(cls, L"ViceHookOverlay") == 0) {
-            reinterpret_cast<Find*>(p)->hwnd = h;
-            return FALSE;
-        }
-        return TRUE;
-    }, reinterpret_cast<LPARAM>(&f));
-    if (f.hwnd && IsWindowVisible(f.hwnd)) { s_hiddenSince = 0; return; }
+    if (!s_cachedOverlay || !IsWindow(s_cachedOverlay)) {
+        s_cachedOverlay = nullptr;
+        struct Find { HWND hwnd; } f{nullptr};
+        EnumWindows([](HWND h, LPARAM p) -> BOOL {
+            DWORD wp = 0;
+            GetWindowThreadProcessId(h, &wp);
+            wchar_t cls[32] = {};
+            if (wp == GetCurrentProcessId() && GetClassNameW(h, cls, 32) && wcscmp(cls, L"ViceHookOverlay") == 0) {
+                reinterpret_cast<Find*>(p)->hwnd = h;
+                return FALSE;
+            }
+            return TRUE;
+        }, reinterpret_cast<LPARAM>(&f));
+        s_cachedOverlay = f.hwnd;
+    }
+    if (s_cachedOverlay && IsWindowVisible(s_cachedOverlay)) { s_hiddenSince = 0; return; }
     if (!s_hiddenSince) s_hiddenSince = now;
     if (s_logged || now - s_hiddenSince < 2.0) return;
     s_logged = true;
@@ -795,12 +844,12 @@ static void overlayWatch(double now, bool open) {
     wchar_t cls[64] = {};
     GetClassNameW(fg, cls, 64);
     const bool fills = wr.left <= mr.left && wr.top <= mr.top && wr.right >= mr.right && wr.bottom >= mr.bottom;
-    HWND owner = f.hwnd ? GetWindow(f.hwnd, GW_OWNER) : nullptr;
+    HWND owner = s_cachedOverlay ? GetWindow(s_cachedOverlay, GW_OWNER) : nullptr;
     util::log("menu open but ViceHook's overlay isn't showing: game window %p (class %ls, %ldx%ld%s, style 0x%08lX), "
               "overlay %s, drawn over window %p%s. Use the ViceHook.dll from the latest Kerosene download (its log has "
               "an \"overlay: ready\" line); with it, the overlay: lines above say why the menu is hidden.",
               (void*)fg, cls, wr.right - wr.left, wr.bottom - wr.top, fills ? ", fills the screen" : "",
-              (unsigned long)GetWindowLongW(fg, GWL_STYLE), f.hwnd ? "exists" : "not created", (void*)owner,
+              (unsigned long)GetWindowLongW(fg, GWL_STYLE), s_cachedOverlay ? "exists" : "not created", (void*)owner,
               owner && owner != fg ? " (not the window in front: ViceHook picked another window)" : "");
 }
 
@@ -839,6 +888,9 @@ static void updateInput(double now) {
         }
         return {false, false};
     };
+    const double repDelay = settings.navSpeed == 2 ? 0.14 : settings.navSpeed == 1 ? 0.22 : kRepeatDelay;
+    const double repRate = settings.navSpeed == 2 ? 0.032 : settings.navSpeed == 1 ? 0.050 : kRepeatRate;
+    const double repFast = settings.navSpeed == 2 ? 0.014 : settings.navSpeed == 1 ? 0.020 : kRepeatFast;
     for (int b = 0; b < B_COUNT; ++b) {
         auto [held, pressed] = raw(b);
         BtnState& s = g_btn[b];
@@ -846,10 +898,10 @@ static void updateInput(double now) {
         s.fired = false;
         if (pressed) {
             s.downAt = now;
-            s.nextAt = now + kRepeatDelay;
+            s.nextAt = now + repDelay;
             s.fired = true;
         } else if (held && s.down && now >= s.nextAt) {
-            s.nextAt = now + ((now - s.downAt) > kFastAfter ? kRepeatFast : kRepeatRate);
+            s.nextAt = now + ((now - s.downAt) > kFastAfter ? repFast : repRate);
             s.fired = true;  // one step per frame at most: holding never skips a row
         }
         s.down = held;
@@ -1124,11 +1176,18 @@ int titleTex(Menu& m) {
 // ---- Pricedown headings: one PNG per character from Kerosene\pricedown (tools\make_pricedown_glyphs.py) ----
 namespace pd {
 enum Set { White, Gold };
-struct Glyph { float adv = 0.f, width = 0.f; int tex[2] = {-1, -1}; };
+struct Glyph { float adv = 0.f, width = 0.f; int tex[2] = {-2, -2}; };
 Glyph g_glyphs[128];
 std::map<int, float> g_kern;  // (a << 8 | b) -> adjust
 float g_cap = 1.f, g_pad = 0.f, g_height = 1.f, g_baseline = 0.f;
 int g_state = 0;  // 0 not loaded, 1 ready, -1 missing
+
+int glyphTex(int code, Set set) {
+    Glyph& g = g_glyphs[code];
+    if (g.tex[set] == -2)
+        g.tex[set] = loadTexture(util::fmt("pricedown\\%c_%03d.png", set ? 'g' : 'w', code));
+    return g.tex[set];
+}
 
 bool ready() {
     if (!settings.pricedown) return false;
@@ -1148,10 +1207,7 @@ bool ready() {
             if (code < 32 || code > 126) continue;
             Glyph& g = g_glyphs[code];
             g.adv = adv; g.width = width;
-            if (code == 32) continue;
-            for (int s = 0; s < 2; ++s)
-                g.tex[s] = loadTexture(util::fmt("pricedown\\%c_%03d.png", s ? 'g' : 'w', code));
-            if (g.tex[0] >= 0 && g.tex[1] >= 0) ++glyphs;
+            if (code != 32) ++glyphs;
         } else if (kind == "k") {
             int a, b; float k;
             in >> a >> b >> k;
@@ -1160,7 +1216,7 @@ bool ready() {
             std::getline(in, kind);
         }
     }
-    if (glyphs >= 90) g_state = 1;
+    if (glyphs >= 90 && glyphTex('A', White) >= 0) g_state = 1;
     else util::log("Kerosene\\pricedown\\ letters missing: headings use the overlay font");
     return g_state > 0;
 }
@@ -1190,7 +1246,8 @@ void draw(const std::string& s, float x, float cy, float capH, Set set, float op
         const unsigned char c = (unsigned char)s[i];
         if (c < 32 || c > 126) continue;
         const Glyph& g = g_glyphs[c];
-        if (g.tex[set] >= 0) drawImage(g.tex[set], pen - g_pad * sx, top, g.width * sx, g_height * sy, opacity * g_alpha);
+        const int t = c == 32 ? -1 : glyphTex(c, set);
+        if (t >= 0) drawImage(t, pen - g_pad * sx, top, g.width * sx, g_height * sy, opacity * g_alpha);
         pen += (g.adv + (i + 1 < s.size() ? kern(c, (unsigned char)s[i + 1]) : 0.f)) * sx;
     }
 }
@@ -1285,12 +1342,19 @@ void navigate() {
     if (n > 0) {
         if (g_btn[B_UP].fired) {
             if (f.sel > 0) f.sel--;
-            else if (g_btn[B_UP].pressed) { f.sel = n - 1; g_snap = true; }
+            else if (settings.wrapNav && g_btn[B_UP].pressed) { f.sel = n - 1; g_snap = true; }
         }
         if (g_btn[B_DOWN].fired) {
             if (f.sel < n - 1) f.sel++;
-            else if (g_btn[B_DOWN].pressed) { f.sel = 0; g_snap = true; }
+            else if (settings.wrapNav && g_btn[B_DOWN].pressed) { f.sel = 0; g_snap = true; }
         }
+        auto isBoundHotkey = [](int vk) {
+            for (int i = 0; i < int(Hotkey::Count); ++i)
+                if (hotkey(Hotkey(i)) == vk) return true;
+            return false;
+        };
+        if (g_pressedNow[VK_HOME] && !isBoundHotkey(VK_HOME)) { f.sel = 0; g_snap = true; }
+        if (g_pressedNow[VK_END] && !isBoundHotkey(VK_END)) { f.sel = n - 1; g_snap = true; }
         clampScroll(f, n);
         Item& it = items[size_t(f.sel)];
         // A row with a second action (Menu::right): one press of Right runs it, held Right doesn't repeat it, and Right
@@ -1761,7 +1825,24 @@ void hideFromCapture(bool on) {
 }
 int captureState() { return g_capState; }
 
+namespace {
+PerfStats g_perf;
+}
+
+const PerfStats& perfStats() { return g_perf; }
+
+void drawPerfOverlay() {
+    if (!settings.perfOverlay || hidden()) return;
+    const float w = PX(195), h = PY(44), x = 1.f - w - PX(14), y = PY(14);
+    rect(x, y, w, h, 0x0B0814D8);
+    rect(x, y, w, PY(2), accent());
+    text(util::fmt("%.0f FPS  |  %.2f ms", g_perf.fps, g_perf.frameMs), x + PX(8), y + PY(14), th::TextSmall, th::TextSel, 0);
+    const std::string job = jobs::busy() ? util::fmt("Job: %s", jobs::current()) : util::fmt("UI %.2f ms  Draw %.2f ms", g_perf.uiMs, g_perf.drawMs);
+    text(fit(job, w - PX(16), th::TextFooter), x + PX(8), y + PY(31), th::TextFooter, th::TextDim, 0);
+}
+
 void tick(double now, float dt) {
+    const double t0 = util::now();
     displayCaptureTick(now);
     updateInput(now);
     captureTick(now);
@@ -1780,10 +1861,16 @@ void tick(double now, float dt) {
             g_blockLinger = false;
         }
     }
+    notifyFocus();
 
     // Animation
-    float target = g_open ? 1.f : 0.f, step = dt / 0.14f;
-    g_fade = g_fade < target ? std::min(target, g_fade + step) : std::max(target, g_fade - step);
+    if (!settings.animations) {
+        g_fade = g_open ? 1.f : 0.f;
+        g_snap = true;
+    } else {
+        float target = g_open ? 1.f : 0.f, step = dt / 0.14f;
+        g_fade = g_fade < target ? std::min(target, g_fade + step) : std::max(target, g_fade - step);
+    }
     if (!g_nav.empty()) {
         Frame& f = g_nav.back();
         clampScroll(f, int(get(f.menu).items.size()));
@@ -1794,7 +1881,17 @@ void tick(double now, float dt) {
     }
     static double nextMetrics = 0;
     if (now >= nextMetrics) { updateWindowMetrics(); nextMetrics = now + 0.5; }
+    const double tDraw0 = util::now();
     if (g_fade > 0.001f) drawMenu();
+    const double tEnd = util::now();
+    const float rawFrameMs = dt > 0.f ? dt * 1000.f : 0.f;
+    const float rawFps = dt > 0.0001f ? 1.f / dt : 0.f;
+    const float rawUiMs = float((tEnd - t0) * 1000.0);
+    const float rawDrawMs = float((tEnd - tDraw0) * 1000.0);
+    g_perf.fps = g_perf.fps <= 0.f ? rawFps : g_perf.fps * 0.9f + rawFps * 0.1f;
+    g_perf.frameMs = g_perf.frameMs <= 0.f ? rawFrameMs : g_perf.frameMs * 0.9f + rawFrameMs * 0.1f;
+    g_perf.uiMs = g_perf.uiMs <= 0.f ? rawUiMs : g_perf.uiMs * 0.9f + rawUiMs * 0.1f;
+    g_perf.drawMs = g_perf.drawMs <= 0.f ? rawDrawMs : g_perf.drawMs * 0.9f + rawDrawMs * 0.1f;
 }
 
 }  // namespace ui

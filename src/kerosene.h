@@ -431,6 +431,7 @@ bool clearSavedNpc(int slot);                              // empties the slot (
 void wearCharacterLook(const Ped& p, int index);  // worker fiber: look `index` of p's model on p (Character Looks)
 void becomeInLook(uint64_t model, int index);     // worker fiber: you become `model`, in its look `index`
 void becomeCopyOf(const Ped p);                            // worker fiber: you become a copy of p (its model and outfit); p stays
+bool& hoverPreviewEnabled();                               // Wardrobe hover-to-preview toggle (settings.ini)
 int testPedLastLook(const Ped& p);          // the look Kerosene last put on it (-1 none since)
 std::string testStoryOutfit();                         // what Save Current As Outfit saves for Jason / Lucia
 void testApplyStoryList(const std::string& list);      // Wear Outfit with that list (posts the job)
@@ -495,6 +496,7 @@ int buildMenu();                       // the Body Shape page (linked from the W
 bool supported(std::string* why = nullptr);
 void tick(double now);                 // UI fiber, every frame: holds what is set (nothing when nothing is)
 void off();                            // Unload Kerosene: the character's own body back, settings saved
+void invalidate();                     // re-check skeleton/pose after a wardrobe or model change
 void shutdown(bool processExit);       // DllMain detach: our pose callbacks off (no game calls; waits unless the game is exiting)
 void simSet(bool on, int who);         // the simulator only: the menu acts as if the game were there (who 0 Jason, 1 Lucia)
 }  // namespace bodyshape
