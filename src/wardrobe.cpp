@@ -153,9 +153,11 @@ struct HoverPreview {
     Ped ped;
     uint64_t model = 0;
     uint32_t appliedId = 0;
+    std::vector<uint32_t> appliedCats;
     std::vector<metaped::Worn> baselineWorn;
     std::vector<metaped::Worn> removedBaseline;
     // Debounce / pending state (UI fiber)
+    uint64_t seq = 0;
     uint32_t pendingId = 0;
     bool pendingStory = false;
     Ped pendingPed;
@@ -2020,6 +2022,7 @@ void buildLiveMenus() {
             m.action(l, util::fmt(i18n::tr(wearing ? "Wearing it now: select to take it off. Item 0x%08X.%s" : "Select to put it on. Item 0x%08X.%s").c_str(), idv,
                                   c.gender == 1 ? i18n::tr(" Men's.").c_str() : c.gender == 2 ? i18n::tr(" Women's.").c_str() : ""),
                      [idv, l, wearing] {
+                         ++g_hover.seq;
                          g_hover.pendingId = 0;
                          g_hover.pendingAt = 0;
                          g_hover.wantRestore = false;
@@ -2028,6 +2031,7 @@ void buildLiveMenus() {
                                  metaped::removeItem(g_hover.ped, g_hover.appliedId, nullptr);
                              g_hover.active = false;
                              g_hover.appliedId = 0;
+                             g_hover.appliedCats.clear();
                              g_hover.removedBaseline.clear();
                              g_hover.baselineWorn.clear();
                          }
@@ -2330,11 +2334,13 @@ int buildMenu() {
                 g_catRowIds.push_back(idv);
                 m.action(l, util::fmt(i18n::tr("Put on by Kerosene, not in the wardrobe (the game wouldn't add it). Select to take it off. Item 0x%08X.").c_str(), idv),
                          [idv, liveCat, l] {
+                             ++g_hover.seq;
                              g_hover.pendingId = 0; g_hover.pendingAt = 0; g_hover.wantRestore = false;
                              if (g_hover.active) {
                                  if (g_hover.appliedId && g_hover.appliedId != idv && game::exists(g_hover.ped))
                                      metaped::removeItem(g_hover.ped, g_hover.appliedId, nullptr);
                                  g_hover.active = false; g_hover.appliedId = 0;
+                                 g_hover.appliedCats.clear();
                                  g_hover.removedBaseline.clear(); g_hover.baselineWorn.clear();
                              }
                              storyLiveOff(idv, liveCat, l);
@@ -2355,11 +2361,13 @@ int buildMenu() {
                                                                                                           : "Not in the wardrobe yet: select to add it and put it on",
                                idv, c.gender == 1 ? " Men's." : c.gender == 2 ? " Women's." : ""),
                      [idv, l, worn] {
+                         ++g_hover.seq;
                          g_hover.pendingId = 0; g_hover.pendingAt = 0; g_hover.wantRestore = false;
                          if (g_hover.active) {
                              if (g_hover.appliedId && g_hover.appliedId != idv && game::exists(g_hover.ped))
                                  metaped::removeItem(g_hover.ped, g_hover.appliedId, nullptr);
                              g_hover.active = false; g_hover.appliedId = 0;
+                             g_hover.appliedCats.clear();
                              g_hover.removedBaseline.clear(); g_hover.baselineWorn.clear();
                          }
                          setPiece(idv, l, !worn);
@@ -2372,6 +2380,7 @@ int buildMenu() {
             const auto& ids = isStory ? g_catRowIds : g_liveCatRowIds;
             const uint32_t id = (sel >= 0 && size_t(sel) < ids.size()) ? ids[size_t(sel)] : 0;
             if (!g_hoverPreview || id == 0) {
+                ++g_hover.seq;
                 g_hover.pendingId = 0;
                 g_hover.pendingAt = 0;
                 if (g_hover.active) g_hover.wantRestore = true;
@@ -2383,13 +2392,15 @@ int buildMenu() {
                 g_hover.wantRestore = false;
                 return;
             }
+            ++g_hover.seq;
             g_hover.pendingId = id;
             g_hover.pendingStory = isStory;
             g_hover.pendingPed = isStory ? storyPed() : liveTarget();
-            g_hover.pendingAt = util::now() + 0.18;
+            g_hover.pendingAt = util::now() + 0.25;
             g_hover.wantRestore = false;
         };
         ui::get(menuId).onLeave = [] {
+            ++g_hover.seq;
             g_hover.pendingId = 0;
             g_hover.pendingAt = 0;
             if (g_hover.active) g_hover.wantRestore = true;
@@ -2483,53 +2494,77 @@ int buildMenu() {
 // Stay Undressed: UI fiber, no waiting. A look is a few pointer reads under SEH; a removal is only made when clothes are
 // really on the character, and never while a wardrobe job is running.
 namespace {
+void removePreviewPiece(const Ped& p, uint32_t id, const std::vector<uint32_t>& cats) {
+    if (!id || !alive(p)) return;
+    metaped::removeItem(p, id, nullptr);
+    WAIT(0);
+    // If removeItem left the piece on (common for clothing/accessories), remove the categories it occupied.
+    std::vector<uint32_t> stillCats;
+    std::vector<metaped::Worn> cur;
+    if (metaped::worn(p, &cur, nullptr)) {
+        for (const metaped::Worn& w : cur) {
+            if (w.item == id && std::find(stillCats.begin(), stillCats.end(), w.cat) == stillCats.end())
+                stillCats.push_back(w.cat);
+        }
+    }
+    if (stillCats.empty()) stillCats = cats;
+    if (!stillCats.empty()) {
+        metaped::remove(p, stillCats, nullptr);
+        WAIT(0);
+    }
+}
+
 void restoreHoverJob() {
     if (!g_hover.active) return;
     const Ped p = g_hover.ped;
     const uint32_t prevId = g_hover.appliedId;
+    const std::vector<uint32_t> prevCats = g_hover.appliedCats;
     const bool isStory = g_hover.isStory;
     const std::vector<metaped::Worn> restoreItems = g_hover.removedBaseline;
     g_hover.active = false;
     g_hover.appliedId = 0;
+    g_hover.appliedCats.clear();
     g_hover.removedBaseline.clear();
     g_hover.baselineWorn.clear();
     if (!alive(p)) return;
-    jobs::post("Restoring preview", [p, prevId, isStory, restoreItems] {
+    jobs::post("Restoring preview", [p, prevId, prevCats, isStory, restoreItems] {
         if (!alive(p)) return;
-        if (prevId) metaped::removeItem(p, prevId, nullptr);
-        bool needStoryDress = false;
+        if (prevId) removePreviewPiece(p, prevId, prevCats);
+        bool needStoryDress = isStory && !restoreItems.empty();
         std::vector<metaped::PieceKey> keys;
         for (const metaped::Worn& w : restoreItems) {
             if (w.keyAt >= 0) keys.push_back(allLods(w.key));
             else if (isStory) needStoryDress = true;
         }
-        if (!keys.empty()) {
+        if (needStoryDress) {
+            std::vector<uint32_t> pieces;
+            for (const Owned& o : g_c.items)
+                if (o.worn && !isBody(o.item)) pieces.push_back(o.item);
+            if (!pieces.empty()) {
+                std::vector<metaped::Component> before, after;
+                metaped::look(p, &before, nullptr);
+                if (metaped::dress(p, pieces, nullptr)) settle(p, before, &after);
+            }
+        } else if (!keys.empty()) {
             loadAll(keys, 1.5, p, nullptr);
             for (const metaped::PieceKey& k : keys) {
                 if (!alive(p)) break;
                 metaped::wearPiece(p, k);
             }
         }
-        if (needStoryDress && isStory) {
-            std::vector<uint32_t> pieces;
-            for (const Owned& o : g_c.items)
-                if (o.worn && !isBody(o.item)) pieces.push_back(o.item);
-            if (!pieces.empty()) metaped::dress(p, pieces, nullptr);
-        }
         bodyshape::invalidate();
     });
 }
 
-void applyHoverJob(Ped p, uint32_t id, bool isStory) {
-    jobs::post("Previewing item", [p, id, isStory] {
-        // If the user already moved to another item or left the menu while queued, skip stale work.
-        if (g_hover.wantRestore || (g_hover.pendingId != 0 && g_hover.pendingId != id)) return;
+void applyHoverJob(Ped p, uint32_t id, bool isStory, uint64_t seq) {
+    jobs::post("Previewing item", [p, id, isStory, seq] {
+        if (g_hover.seq != seq || g_hover.wantRestore) return;
         if (!alive(p) || !metaped::canWear(nullptr)) return;
         metaped::PieceKey k;
         if (!metaped::pieceKey(p, id, &k, nullptr)) return;
         const metaped::PieceKey key = allLods(k);
         if (!loadAll({key}, 1.5, p, nullptr)[0]) return;
-        if (g_hover.wantRestore || (g_hover.pendingId != 0 && g_hover.pendingId != id) || !alive(p)) return;
+        if (g_hover.seq != seq || g_hover.wantRestore || !alive(p)) return;
 
         if (!g_hover.active || g_hover.ped != p || g_hover.model != game::modelOf(p)) {
             if (!isStory) snapshot(p);  // keep true pre-preview outfit for Put Clothes Back on live peds
@@ -2537,13 +2572,16 @@ void applyHoverJob(Ped p, uint32_t id, bool isStory) {
             metaped::worn(p, &g_hover.baselineWorn, nullptr);
             g_hover.removedBaseline.clear();
             g_hover.appliedId = 0;
+            g_hover.appliedCats.clear();
             g_hover.ped = p;
             g_hover.model = game::modelOf(p);
             g_hover.isStory = isStory;
             g_hover.active = true;
         }
         if (g_hover.appliedId && g_hover.appliedId != id)
-            metaped::removeItem(p, g_hover.appliedId, nullptr);
+            removePreviewPiece(p, g_hover.appliedId, g_hover.appliedCats);
+
+        if (g_hover.seq != seq || g_hover.wantRestore || !alive(p)) return;
 
         const std::vector<uint32_t> off = coveredBy(p, id, isStory || storyPedNow(p));
         if (!off.empty()) {
@@ -2557,8 +2595,16 @@ void applyHoverJob(Ped p, uint32_t id, bool isStory) {
             metaped::remove(p, off, nullptr);
             WAIT(0);
         }
+        if (g_hover.seq != seq || g_hover.wantRestore || !alive(p)) return;
         if (metaped::wearPiece(p, key)) {
             g_hover.appliedId = id;
+            g_hover.appliedCats = off;
+            std::vector<metaped::Worn> nowWorn;
+            if (metaped::worn(p, &nowWorn, nullptr)) {
+                for (const metaped::Worn& nw : nowWorn)
+                    if (nw.item == id && std::find(g_hover.appliedCats.begin(), g_hover.appliedCats.end(), nw.cat) == g_hover.appliedCats.end())
+                        g_hover.appliedCats.push_back(nw.cat);
+            }
             bodyshape::invalidate();
         }
     });
@@ -2575,9 +2621,10 @@ void hoverTick(double now) {
         const uint32_t id = g_hover.pendingId;
         const Ped p = g_hover.pendingPed;
         const bool isStory = g_hover.pendingStory;
+        const uint64_t seq = g_hover.seq;
         g_hover.pendingId = 0;
         g_hover.pendingAt = 0;
-        if (g_hoverPreview && alive(p)) applyHoverJob(p, id, isStory);
+        if (g_hoverPreview && alive(p)) applyHoverJob(p, id, isStory, seq);
     }
 }
 }  // namespace
